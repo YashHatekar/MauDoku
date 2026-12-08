@@ -244,6 +244,43 @@
     notes.forEach((f, i) => playTone(f, 0.24, 'sine', 0.09, i * 0.09));
   }
 
+  // --- Haptic / Vibration Feedback (Android Vibration API + iOS 17.4+ switch Taptic fallback) ---
+  let iosHapticLabel = null;
+  function pulseIosHaptic() {
+    try {
+      if (!iosHapticLabel) {
+        const label = document.createElement('label');
+        label.setAttribute('aria-hidden', 'true');
+        label.style.cssText =
+          'position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;overflow:hidden;top:-10px;left:-10px;';
+        const input = document.createElement('input');
+        input.type = 'checkbox';
+        input.setAttribute('switch', '');
+        label.appendChild(input);
+        document.body.appendChild(label);
+        iosHapticLabel = label;
+      }
+      iosHapticLabel.click();
+    } catch (_) {}
+  }
+
+  function triggerHaptic(kind) {
+    try {
+      if (typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function') {
+        if (kind === 'win') {
+          navigator.vibrate([35, 55, 35, 55, 95]);
+        } else if (kind === 'cat') {
+          navigator.vibrate(18);
+        }
+        return;
+      }
+      // Fallback for iOS 17.4+ Safari Taptic Engine
+      if (kind === 'cat' || kind === 'win') {
+        pulseIosHaptic();
+      }
+    } catch (_) {}
+  }
+
   // --- Formatting & Toast ---
   function formatTime(sec) {
     const m = Math.floor(sec / 60);
@@ -717,6 +754,7 @@
     hasWon = true;
     stopTimer();
     sfxWin();
+    triggerHaptic('win');
     launchConfetti();
 
     const diffLabel = P.DIFFICULTIES[currentPuzzle.difficulty].label;
@@ -937,6 +975,9 @@
         sfxConflict();
       } else {
         sfxPlaceCat();
+        if (!evalRes.isSolved) {
+          triggerHaptic('cat');
+        }
       }
     } else {
       sfxClear();

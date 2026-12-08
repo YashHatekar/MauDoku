@@ -3,7 +3,7 @@
 An original, ad-free, OS-independent cat placement logic puzzle web app and offline PWA built for iOS Safari, Android, and desktop browsers.
 
 **Play Live:** https://yashhatekar.github.io/MauDoku/  
-**Current Version:** `v1.5.0`
+**Current Version:** `v1.6.0`
 
 ## Rules
 1. Place exactly **1 cat** in every **row**, every **column**, and every **colored region**.
@@ -23,7 +23,7 @@ An original, ad-free, OS-independent cat placement logic puzzle web app and offl
   - **Cosmic (`13×13`):** 300 levels
 - **14 Distinct Cat Faces:** Every cat placed on a board (up to 13×13) renders with a unique inline SVG cat face (`public/cats.js`), plus a top **Cat Progress Tab** showing solved cats and remaining colored region silhouettes.
 - **Tactile Cozy UI & Light/Dark Mode:** Borderless rounded-square textured matte tiles, pure white chonky `✕` marks, and automatic/toggleable Light & Dark mode.
-- **Smart Controls:** **Auto-X** enabled by default, tap cycling (`✕` → Cat → Empty), drag-to-mark `✕`, **Undo**, **Hint**, **Restart**, synthesized Web Audio sound effects, and victory confetti.
+- **Smart Controls:** **Auto-X** enabled by default, tap cycling (`✕` → Cat → Empty), drag-to-mark `✕`, **Undo**, **Hint**, **Restart**, synthesized Web Audio sound effects, haptic/vibration feedback on correct cat placements & wins, and victory confetti.
 - **Automatic Local & Mid-Puzzle Auto-Save:** Completed levels, best times, preferences, and unfinished mid-puzzle boards (marks, cat faces, remaining lives, and elapsed timer) are saved automatically in `localStorage`.
 - **iPhone Offline PWA:** Real `180×180` (`apple-touch-icon.png`) and `512×512` (`icon-512.png`) split Ginger-Tabby / Cat-Skull icons + Service Worker (`public/sw.js`) for full-screen offline play after tapping **Share → Add to Home Screen** in iOS Safari.
 

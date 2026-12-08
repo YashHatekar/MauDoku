@@ -1,6 +1,6 @@
 {
   "name": "maudoku",
-  "version": "1.5.0",
+  "version": "1.6.0",
   "description": "Ad-free, OS-independent cat placement logic puzzle web app and offline PWA.",
   "private": true,
   "scripts": {
