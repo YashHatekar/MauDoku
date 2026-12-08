@@ -40,7 +40,6 @@
   const modalGameOver = document.getElementById('modalGameOver');
   const gameOverSkull = document.getElementById('gameOverSkull');
   const btnGameOverRestart = document.getElementById('btnGameOverRestart');
-  const btnGameOverContinue = document.getElementById('btnGameOverContinue');
   const modalWin = document.getElementById('modalWin');
   const winSubtitle = document.getElementById('winSubtitle');
   const btnNextLevel = document.getElementById('btnNextLevel');
@@ -977,14 +976,6 @@
   if (btnGameOverRestart) {
     btnGameOverRestart.addEventListener('click', () => {
       restartCurrentLevelFresh();
-    });
-  }
-
-  if (btnGameOverContinue) {
-    btnGameOverContinue.addEventListener('click', () => {
-      isGameOver = false;
-      closeModal(modalGameOver);
-      startTimer();
     });
   }
 

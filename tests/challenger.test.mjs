@@ -875,7 +875,7 @@ test('6. 3-lives system, wrong-cat red-X/skull animation, game-over restart, cho
     })()`);
 
     assert.equal(choiceCheck.stillOpen, true, 'Game Over modal should wait for user choice');
-    assert.equal(choiceCheck.hasContinueBtn, true, 'Game Over modal should offer Keep Playing option');
+    assert.equal(choiceCheck.hasContinueBtn, false, 'Game Over modal should not have Keep Playing button');
     assert.equal(choiceCheck.closedAfterClick, true);
     assert.equal(choiceCheck.lives, '3');
     assert.equal(choiceCheck.marks, 0);
