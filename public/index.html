@@ -124,9 +124,12 @@
     <!-- Toast / Feedback Banner -->
     <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-    <!-- Puzzle Board -->
+    <!-- Puzzle Board with Top Cat Progress Tab -->
     <main class="board-stage">
-      <div id="board" class="board" role="grid" aria-label="MauDoku puzzle grid"></div>
+      <div class="board-card-wrap">
+        <div id="catTray" class="cat-tray" aria-label="Region cat progress"></div>
+        <div id="board" class="board" role="grid" aria-label="MauDoku puzzle grid"></div>
+      </div>
     </main>
 
     <!-- Controls Bar -->
@@ -231,9 +234,9 @@
     <div class="modal-card gameover-card">
       <div class="gameover-badge" id="gameOverSkull"></div>
       <h2 id="gameOverTitle">The Kitties ran away!!!</h2>
-      <p class="win-subtitle">All 3 lives lost.</p>
+      <p class="win-subtitle">All 3 lives lost — restarting level…</p>
       <div class="win-actions">
-        <button id="btnGameOverRestart" class="primary-btn" type="button">Try Again</button>
+        <button id="btnGameOverRestart" class="primary-btn" type="button">Try Again Now</button>
       </div>
     </div>
   </div>

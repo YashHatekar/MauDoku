@@ -859,17 +859,24 @@ test('6. 3-lives system, wrong-cat red-X/skull animation, game-over restart, cho
     assert.equal(gameOverVisible.lives, '0');
     assert.equal(gameOverVisible.hasModalSkull, true);
 
-    // Click "Try Again" to restart the level with 3 fresh lives and empty board
-    await edge.evaluate(`document.getElementById('btnGameOverRestart').click()`);
-    const afterManualRestart = await edge.evaluate(`(() => ({
-      modalHidden: document.getElementById('modalGameOver').classList.contains('hidden'),
-      lives: document.getElementById('livesDisplay').dataset.lives,
-      marks: document.querySelectorAll('#board .cell[data-val="1"], #board .cell[data-val="2"]').length,
-    }))()`);
+    // Wait for automatic level restart with 3 fresh lives and empty board
+    const afterAutoRestart = await edge.evaluate(`(async () => {
+      for (let i = 0; i < 40; i++) {
+        const modal = document.getElementById('modalGameOver');
+        if (modal && modal.classList.contains('hidden')) {
+          return {
+            lives: document.getElementById('livesDisplay').dataset.lives,
+            marks: document.querySelectorAll('#board .cell[data-val="1"], #board .cell[data-val="2"]').length,
+          };
+        }
+        await new Promise((r) => setTimeout(r, 100));
+      }
+      return null;
+    })()`);
 
-    assert.equal(afterManualRestart.modalHidden, true);
-    assert.equal(afterManualRestart.lives, '3');
-    assert.equal(afterManualRestart.marks, 0);
+    assert.ok(afterAutoRestart, 'Level should auto-restart after Game Over message');
+    assert.equal(afterAutoRestart.lives, '3');
+    assert.equal(afterAutoRestart.marks, 0);
     assert.equal(edge.exceptions.length, 0);
   } finally {
     await edge.close();

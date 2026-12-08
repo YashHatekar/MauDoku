@@ -338,9 +338,21 @@
 
   const CHONKY_X_SVG =
     '<svg class="mark-x-svg" viewBox="0 0 100 100" aria-label="Excluded">' +
-    '<line x1="22" y1="22" x2="78" y2="78" stroke="currentColor" stroke-width="20" stroke-linecap="round"/>' +
-    '<line x1="78" y1="22" x2="22" y2="78" stroke="currentColor" stroke-width="20" stroke-linecap="round"/>' +
+    '<line x1="24" y1="24" x2="76" y2="76" stroke="currentColor" stroke-width="24" stroke-linecap="round"/>' +
+    '<line x1="76" y1="24" x2="24" y2="76" stroke="currentColor" stroke-width="24" stroke-linecap="round"/>' +
     '</svg>';
+
+  function getRegionSilhouetteSvg(regIdx) {
+    return (
+      '<svg class="tray-silhouette" viewBox="0 0 100 100" aria-hidden="true">' +
+      `<path d="M18 45 L14 14 L42 29 Z" fill="var(--reg-${regIdx})" stroke="var(--reg-${regIdx})" stroke-width="5" stroke-linejoin="round"/>` +
+      `<path d="M82 45 L86 14 L58 29 Z" fill="var(--reg-${regIdx})" stroke="var(--reg-${regIdx})" stroke-width="5" stroke-linejoin="round"/>` +
+      `<ellipse cx="50" cy="57" rx="37" ry="31" fill="var(--reg-${regIdx})"/>` +
+      '<path d="M26 56 Q34 49 42 56 M58 56 Q66 49 74 56" fill="none" stroke="rgba(255,255,255,0.38)" stroke-width="4" stroke-linecap="round"/>' +
+      '<circle cx="50" cy="65" r="4" fill="rgba(255,255,255,0.35)"/>' +
+      '</svg>'
+    );
+  }
 
   const RED_X_OVERLAY_SVG =
     '<svg class="mistake-red-x" viewBox="0 0 100 100" aria-hidden="true">' +
@@ -372,6 +384,7 @@
     RED_X_OVERLAY_SVG,
     SKULL_CAT_SVG,
     getCatSvg,
+    getRegionSilhouetteSvg,
     pickUnusedFaceId,
   };
 

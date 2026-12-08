@@ -1,6 +1,6 @@
 'use strict';
 
-const CACHE_NAME = 'maudoku-offline-v8';
+const CACHE_NAME = 'maudoku-offline-v9';
 const ASSETS = [
   './',
   './index.html',
