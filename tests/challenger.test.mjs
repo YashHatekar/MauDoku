@@ -582,8 +582,11 @@ test('3. Mobile viewport (320x568 & 375x667) 9x9 board and Levels modal range na
 });
 
 test('4. Offline SW caching under /MauDoku/ and build-offline.js $ pattern safety', async () => {
-  // 4a. Parse sw.js ASSETS and verify all return HTTP 200 under /MauDoku/
+  // 4a. Parse sw.js CACHE_NAME and ASSETS and verify all return HTTP 200 under /MauDoku/
   const swText = fs.readFileSync(path.join(PUBLIC_DIR, 'sw.js'), 'utf8');
+  const cacheNameMatch = swText.match(/const CACHE_NAME = '([^']+)';/);
+  assert.ok(cacheNameMatch, 'sw.js should define CACHE_NAME');
+  const cacheName = cacheNameMatch[1];
   const assetsMatch = swText.match(/const ASSETS = \[([\s\S]*?)\];/);
   assert.ok(assetsMatch, 'sw.js should define ASSETS array');
   const assets = [...assetsMatch[1].matchAll(/'([^']+)'/g)].map((m) => m[1]);
@@ -601,7 +604,7 @@ test('4. Offline SW caching under /MauDoku/ and build-offline.js $ pattern safet
     // 4b. Verify SW registration & cache contents under /MauDoku/, then offline reload
     const swInfo = await edge.evaluate(`(async () => {
       const reg = await navigator.serviceWorker.ready;
-      const cache = await caches.open('maudoku-offline-v1');
+      const cache = await caches.open(${JSON.stringify(cacheName)});
       const keys = await cache.keys();
       return {
         scope: new URL(reg.scope).pathname,
@@ -669,5 +672,57 @@ test('4. Offline SW caching under /MauDoku/ and build-offline.js $ pattern safet
     assert.ok(built.includes('/* css $& $$ $1 */'), 'build-offline.js must preserve $&/$$/$1 patterns in CSS');
   } finally {
     fs.rmSync(tempRoot, { recursive: true, force: true });
+  }
+});
+
+test('5. Mid-puzzle auto-save resumes board state & cat faces across reloads and clears on restart/win', async () => {
+  const { server, baseUrl } = await startDualMountServer();
+  const edge = await launchHeadlessEdge(`${baseUrl}/`);
+  try {
+    // Switch to Master (9x9) Level 1 and place 2 hints
+    await edge.evaluate(`(() => {
+      document.querySelector('[data-close="modalHelp"]')?.click();
+      document.querySelector('.diff-tab[data-diff="master"]').click();
+      document.getElementById('btnHint').click();
+      document.getElementById('btnHint').click();
+    })()`);
+
+    const beforeReload = await edge.evaluate(`(() => {
+      const cells = [...document.querySelectorAll('#board .cell')];
+      return {
+        cats: cells.filter((c) => c.dataset.val === '2').map((c) => [c.dataset.r, c.dataset.c, c.dataset.catFace]),
+        xCount: cells.filter((c) => c.dataset.val === '1').length,
+      };
+    })()`);
+    assert.equal(beforeReload.cats.length, 2);
+    assert.ok(beforeReload.xCount > 0);
+
+    // Reload the page and verify exact board state & cat faces restored
+    await edge.reload();
+    const afterReload = await edge.evaluate(`(() => {
+      const cells = [...document.querySelectorAll('#board .cell')];
+      return {
+        levelTitle: document.getElementById('levelTitle').textContent,
+        cats: cells.filter((c) => c.dataset.val === '2').map((c) => [c.dataset.r, c.dataset.c, c.dataset.catFace]),
+        xCount: cells.filter((c) => c.dataset.val === '1').length,
+      };
+    })()`);
+    assert.equal(afterReload.levelTitle, 'Level 1');
+    assert.deepEqual(afterReload.cats, beforeReload.cats);
+    assert.equal(afterReload.xCount, beforeReload.xCount);
+
+    // Restart clears saved in-progress entry
+    await edge.evaluate(`document.getElementById('btnRestart').click()`);
+    await edge.reload();
+    const afterRestartReload = await edge.evaluate(`(() => ({
+      cats: document.querySelectorAll('#board .cell[data-val="2"]').length,
+      xCount: document.querySelectorAll('#board .cell[data-val="1"]').length,
+    }))()`);
+    assert.equal(afterRestartReload.cats, 0);
+    assert.equal(afterRestartReload.xCount, 0);
+    assert.equal(edge.exceptions.length, 0);
+  } finally {
+    await edge.close();
+    server.close();
   }
 });

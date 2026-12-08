@@ -5,6 +5,7 @@
   const C = window.MauDokuCats;
   const STORAGE_KEY = 'maudoku_state_v1';
   const LEGACY_STORAGE_KEY = 'mewdoku_state_v1';
+  const PROGRESS_STORAGE_KEY = 'maudoku_progress_v1';
 
   // DOM elements
   const boardEl = document.getElementById('board');
@@ -112,7 +113,36 @@
     } catch (_) {}
   }
 
+  function loadProgressStore() {
+    try {
+      const raw = localStorage.getItem(PROGRESS_STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
+          return {
+            inProgress:
+              parsed.inProgress && typeof parsed.inProgress === 'object' && !Array.isArray(parsed.inProgress)
+                ? parsed.inProgress
+                : {},
+            activeRandom:
+              parsed.activeRandom && typeof parsed.activeRandom === 'object' && !Array.isArray(parsed.activeRandom)
+                ? parsed.activeRandom
+                : null,
+          };
+        }
+      }
+    } catch (_) {}
+    return { inProgress: {}, activeRandom: null };
+  }
+
+  function saveProgressStore() {
+    try {
+      localStorage.setItem(PROGRESS_STORAGE_KEY, JSON.stringify(progressStore));
+    } catch (_) {}
+  }
+
   const saved = loadSaved();
+  const progressStore = loadProgressStore();
 
   // Active game state
   let currentPuzzle = null; // { size, regions, solution, difficulty, level, isRandom }
@@ -221,6 +251,9 @@
       if (!document.hidden && !hasWon) {
         elapsedSec++;
         timerEl.textContent = formatTime(elapsedSec);
+        if (elapsedSec % 5 === 0) {
+          persistCurrentProgress();
+        }
       }
     }, 1000);
   }
@@ -299,33 +332,151 @@
     }
   }
 
+  // --- Mid-Puzzle Auto-Save ---
+  const MAX_SAVED_IN_PROGRESS = 20;
+
+  function getCurrentProgressKey() {
+    if (!currentPuzzle || currentPuzzle.isRandom) return null;
+    return `${currentPuzzle.difficulty}-${currentPuzzle.level}`;
+  }
+
+  function hasAnyBoardMarks(b) {
+    return b.some((row) => row.some((v) => v !== 0));
+  }
+
+  function isValidSavedGrid(grid, n, checkFn) {
+    if (!Array.isArray(grid) || grid.length !== n) return false;
+    for (let r = 0; r < n; r++) {
+      if (!Array.isArray(grid[r]) || grid[r].length !== n) return false;
+      for (let c = 0; c < n; c++) {
+        if (!checkFn(grid[r][c])) return false;
+      }
+    }
+    return true;
+  }
+
+  function pruneInProgress() {
+    const keys = Object.keys(progressStore.inProgress);
+    if (keys.length <= MAX_SAVED_IN_PROGRESS) return;
+    keys.sort(
+      (a, b) =>
+        (progressStore.inProgress[a]?.updatedAt || 0) - (progressStore.inProgress[b]?.updatedAt || 0)
+    );
+    while (keys.length > MAX_SAVED_IN_PROGRESS) {
+      const oldest = keys.shift();
+      delete progressStore.inProgress[oldest];
+    }
+  }
+
+  function persistCurrentProgress() {
+    if (!currentPuzzle) return;
+
+    if (currentPuzzle.isRandom) {
+      if (hasWon || !hasAnyBoardMarks(board)) {
+        if (progressStore.activeRandom !== null) {
+          progressStore.activeRandom = null;
+          saveProgressStore();
+        }
+      } else {
+        progressStore.activeRandom = {
+          difficulty: currentPuzzle.difficulty,
+          seed: currentPuzzle.seed,
+          board: cloneGrid(board),
+          catFaces: cloneGrid(catFaces),
+          elapsedSec,
+          updatedAt: Date.now(),
+        };
+        saveProgressStore();
+      }
+      return;
+    }
+
+    const key = getCurrentProgressKey();
+    if (!key) return;
+
+    if (hasWon || !hasAnyBoardMarks(board)) {
+      if (Object.prototype.hasOwnProperty.call(progressStore.inProgress, key)) {
+        delete progressStore.inProgress[key];
+        saveProgressStore();
+      }
+    } else {
+      progressStore.inProgress[key] = {
+        board: cloneGrid(board),
+        catFaces: cloneGrid(catFaces),
+        elapsedSec,
+        updatedAt: Date.now(),
+      };
+      pruneInProgress();
+      saveProgressStore();
+    }
+  }
+
+  function restoreInProgressEntry(entry, n) {
+    if (!entry || typeof entry !== 'object') return false;
+    const validBoard = isValidSavedGrid(entry.board, n, (v) => v === 0 || v === 1 || v === 2);
+    if (!validBoard || !hasAnyBoardMarks(entry.board)) return false;
+
+    board = cloneGrid(entry.board);
+    if (isValidSavedGrid(entry.catFaces, n, (v) => v === null || typeof v === 'string')) {
+      catFaces = cloneGrid(entry.catFaces);
+    } else {
+      catFaces = Array.from({ length: n }, () => new Array(n).fill(null));
+    }
+
+    const sec = Number(entry.elapsedSec);
+    if (Number.isFinite(sec) && sec > 0) {
+      elapsedSec = Math.floor(sec);
+      timerEl.textContent = formatTime(elapsedSec);
+    }
+    return true;
+  }
+
   // --- Load Puzzle ---
   function loadLevel(diffId, levelNum) {
     saved.difficulty = diffId;
     saved.levelByDiff[diffId] = levelNum;
     saveState();
+    if (progressStore.activeRandom !== null) {
+      progressStore.activeRandom = null;
+      saveProgressStore();
+    }
 
     currentPuzzle = {
       ...P.getLevelPuzzle(diffId, levelNum),
       isRandom: false,
     };
-    initBoardForCurrentPuzzle();
+    const key = `${diffId}-${levelNum}`;
+    const savedEntry = Object.prototype.hasOwnProperty.call(progressStore.inProgress, key)
+      ? progressStore.inProgress[key]
+      : null;
+    initBoardForCurrentPuzzle(savedEntry);
   }
 
-  function loadRandomPuzzle(diffId) {
+  function loadRandomPuzzle(diffId, resumeEntry = null) {
     const diff = P.DIFFICULTIES[diffId] || P.DIFFICULTIES.normal;
-    const randomSeed = (Date.now() ^ Math.floor(Math.random() * 1e9)) >>> 0;
+    const seed =
+      resumeEntry && Number.isFinite(Number(resumeEntry.seed))
+        ? Number(resumeEntry.seed) >>> 0
+        : (Date.now() ^ Math.floor(Math.random() * 1e9)) >>> 0;
+    saved.difficulty = diff.id;
+    saveState();
+    if (!resumeEntry && progressStore.activeRandom !== null) {
+      progressStore.activeRandom = null;
+      saveProgressStore();
+    }
     currentPuzzle = {
-      ...P.generatePuzzle(diff.size, randomSeed),
+      ...P.generatePuzzle(diff.size, seed),
       difficulty: diff.id,
       level: null,
       isRandom: true,
     };
-    initBoardForCurrentPuzzle();
-    showToast('Fresh random puzzle generated!');
+    initBoardForCurrentPuzzle(resumeEntry);
+    if (!resumeEntry) {
+      showToast('Fresh random puzzle generated!');
+    }
   }
 
-  function initBoardForCurrentPuzzle() {
+  function initBoardForCurrentPuzzle(resumeEntry = null) {
     const n = currentPuzzle.size;
     board = Array.from({ length: n }, () => new Array(n).fill(0));
     catFaces = Array.from({ length: n }, () => new Array(n).fill(null));
@@ -346,8 +497,14 @@
       levelTitleEl.textContent = `Level ${currentPuzzle.level}`;
     }
 
+    const restored = resumeEntry ? restoreInProgressEntry(resumeEntry, n) : false;
+
     buildBoardDOM();
     renderBoardState();
+
+    if (restored && !hasWon) {
+      showToast('Resumed saved puzzle', 1800);
+    }
   }
 
   function buildBoardDOM() {
@@ -432,6 +589,8 @@
 
     if (evalRes.isSolved && !hasWon) {
       handleWin();
+    } else {
+      persistCurrentProgress();
     }
 
     return evalRes;
@@ -447,6 +606,10 @@
     const diffLabel = P.DIFFICULTIES[currentPuzzle.difficulty].label;
     if (!currentPuzzle.isRandom) {
       const key = `${currentPuzzle.difficulty}-${currentPuzzle.level}`;
+      if (Object.prototype.hasOwnProperty.call(progressStore.inProgress, key)) {
+        delete progressStore.inProgress[key];
+        saveProgressStore();
+      }
       const prevBest = saved.solved[key];
       if (prevBest === undefined || elapsedSec < prevBest) {
         saved.solved[key] = elapsedSec;
@@ -455,6 +618,10 @@
       winSubtitle.textContent = `${diffLabel} Level ${currentPuzzle.level} solved in ${formatTime(elapsedSec)}`;
       btnNextLevel.classList.remove('hidden');
     } else {
+      if (progressStore.activeRandom !== null) {
+        progressStore.activeRandom = null;
+        saveProgressStore();
+      }
       winSubtitle.textContent = `${diffLabel} random puzzle solved in ${formatTime(elapsedSec)}`;
       btnNextLevel.classList.add('hidden');
     }
@@ -835,11 +1002,26 @@
     requestAnimationFrame(tick);
   }
 
+  // Flush elapsed timer & board state when iOS/browser hides the tab
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden && hasAnyBoardMarks(board) && !hasWon) {
+      persistCurrentProgress();
+    }
+  });
+
   // --- Boot ---
   syncHeaderToggles();
-  const initialDiff = saved.difficulty || 'normal';
-  const initialLvl = (saved.levelByDiff && saved.levelByDiff[initialDiff]) || 1;
-  loadLevel(initialDiff, initialLvl);
+  if (
+    progressStore.activeRandom &&
+    typeof progressStore.activeRandom.difficulty === 'string' &&
+    Object.prototype.hasOwnProperty.call(P.DIFFICULTIES, progressStore.activeRandom.difficulty)
+  ) {
+    loadRandomPuzzle(progressStore.activeRandom.difficulty, progressStore.activeRandom);
+  } else {
+    const initialDiff = saved.difficulty || 'normal';
+    const initialLvl = (saved.levelByDiff && saved.levelByDiff[initialDiff]) || 1;
+    loadLevel(initialDiff, initialLvl);
+  }
 
   if (!saved.seenHelp) {
     saved.seenHelp = true;
