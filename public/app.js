@@ -9,6 +9,7 @@
 
   // DOM elements
   const boardEl = document.getElementById('board');
+  const catTrayEl = document.getElementById('catTray');
   const levelTitleEl = document.getElementById('levelTitle');
   const catCounterEl = document.getElementById('catCounter');
   const timerEl = document.getElementById('timerDisplay');
@@ -608,6 +609,48 @@
     }
   }
 
+  function renderCatTray() {
+    if (!catTrayEl || !currentPuzzle) return;
+    const n = currentPuzzle.size;
+    catTrayEl.dataset.size = String(n);
+
+    // Map region -> placed cat faceId (if solved)
+    const solvedByReg = new Map();
+    for (let r = 0; r < n; r++) {
+      for (let c = 0; c < n; c++) {
+        if (board[r][c] === 2) {
+          const reg = currentPuzzle.regions[r][c];
+          if (!solvedByReg.has(reg)) {
+            solvedByReg.set(reg, catFaces[r][c]);
+          }
+        }
+      }
+    }
+
+    // Solved cats first, then remaining colored region silhouettes (matching reference UI)
+    const solvedHtml = [];
+    const remainingHtml = [];
+    for (let reg = 0; reg < n; reg++) {
+      if (solvedByReg.has(reg)) {
+        const faceId = solvedByReg.get(reg);
+        solvedHtml.push(
+          `<span class="tray-slot solved" data-reg="${reg}" title="Region solved">` +
+            `${C.getCatSvg(faceId)}` +
+            `<span class="tray-badge" style="background: var(--reg-${reg})"></span>` +
+          `</span>`
+        );
+      } else {
+        remainingHtml.push(
+          `<span class="tray-slot" data-reg="${reg}" title="Cat remaining">` +
+            `${C.getRegionSilhouetteSvg(reg)}` +
+          `</span>`
+        );
+      }
+    }
+
+    catTrayEl.innerHTML = solvedHtml.join('') + remainingHtml.join('');
+  }
+
   function renderBoardState() {
     const n = currentPuzzle.size;
     // Sync and heal catFaces invariant before rendering DOM
@@ -657,6 +700,8 @@
       const isConflict = evalRes.conflicts.has(`${r},${c}`);
       cell.classList.toggle('conflict', isConflict);
     }
+
+    renderCatTray();
 
     if (evalRes.isSolved && !hasWon) {
       handleWin();
@@ -998,7 +1043,7 @@
     }
     const metaTheme = document.querySelector('meta[name="theme-color"]');
     if (metaTheme) {
-      metaTheme.setAttribute('content', mode === 'dark' ? '#111014' : '#FFFBF5');
+      metaTheme.setAttribute('content', mode === 'dark' ? '#111014' : '#F5F0EB');
     }
   }
 
