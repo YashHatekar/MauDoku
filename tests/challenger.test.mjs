@@ -859,24 +859,26 @@ test('6. 3-lives system, wrong-cat red-X/skull animation, game-over restart, cho
     assert.equal(gameOverVisible.lives, '0');
     assert.equal(gameOverVisible.hasModalSkull, true);
 
-    // Wait for automatic level restart with 3 fresh lives and empty board
-    const afterAutoRestart = await edge.evaluate(`(async () => {
-      for (let i = 0; i < 40; i++) {
-        const modal = document.getElementById('modalGameOver');
-        if (modal && modal.classList.contains('hidden')) {
-          return {
-            lives: document.getElementById('livesDisplay').dataset.lives,
-            marks: document.querySelectorAll('#board .cell[data-val="1"], #board .cell[data-val="2"]').length,
-          };
-        }
-        await new Promise((r) => setTimeout(r, 100));
-      }
-      return null;
+    // Verify modal stays open until user chooses, then test Restart Level button
+    const choiceCheck = await edge.evaluate(`(async () => {
+      await new Promise((r) => setTimeout(r, 300));
+      const stillOpen = !document.getElementById('modalGameOver').classList.contains('hidden');
+      const hasContinueBtn = Boolean(document.getElementById('btnGameOverContinue'));
+      document.getElementById('btnGameOverRestart').click();
+      return {
+        stillOpen,
+        hasContinueBtn,
+        closedAfterClick: document.getElementById('modalGameOver').classList.contains('hidden'),
+        lives: document.getElementById('livesDisplay').dataset.lives,
+        marks: document.querySelectorAll('#board .cell[data-val="1"], #board .cell[data-val="2"]').length,
+      };
     })()`);
 
-    assert.ok(afterAutoRestart, 'Level should auto-restart after Game Over message');
-    assert.equal(afterAutoRestart.lives, '3');
-    assert.equal(afterAutoRestart.marks, 0);
+    assert.equal(choiceCheck.stillOpen, true, 'Game Over modal should wait for user choice');
+    assert.equal(choiceCheck.hasContinueBtn, true, 'Game Over modal should offer Keep Playing option');
+    assert.equal(choiceCheck.closedAfterClick, true);
+    assert.equal(choiceCheck.lives, '3');
+    assert.equal(choiceCheck.marks, 0);
     assert.equal(edge.exceptions.length, 0);
   } finally {
     await edge.close();

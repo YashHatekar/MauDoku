@@ -40,6 +40,7 @@
   const modalGameOver = document.getElementById('modalGameOver');
   const gameOverSkull = document.getElementById('gameOverSkull');
   const btnGameOverRestart = document.getElementById('btnGameOverRestart');
+  const btnGameOverContinue = document.getElementById('btnGameOverContinue');
   const modalWin = document.getElementById('modalWin');
   const winSubtitle = document.getElementById('winSubtitle');
   const btnNextLevel = document.getElementById('btnNextLevel');
@@ -770,10 +771,6 @@
     }
     persistCurrentProgress();
     openModal(modalGameOver);
-    gameOverTimer = setTimeout(() => {
-      gameOverTimer = null;
-      restartCurrentLevelFresh();
-    }, 1800);
   }
 
   function triggerWrongCatPlacement(r, c) {
@@ -782,6 +779,7 @@
     const cellEl = boardEl.children[idx];
     if (!cellEl || cellEl.classList.contains('mistake')) return;
 
+    const prevLives = lives;
     lives = Math.max(0, lives - 1);
     renderLives(lives);
     sfxConflict();
@@ -800,12 +798,15 @@
       `${C.SKULL_CAT_SVG}` +
       `</div>`;
 
+    const justLostLastLife = prevLives > 0 && lives === 0;
     if (lives > 0) {
       showToast(`Wrong spot! ${lives} ${lives === 1 ? 'life' : 'lives'} left`, 2200);
-    } else {
+    } else if (justLostLastLife) {
       isGameOver = true;
       stopTimer();
       showToast('The Kitties ran away!!!', 2400);
+    } else {
+      showToast('Wrong spot! Try another cell', 1800);
     }
 
     const t = setTimeout(() => {
@@ -813,12 +814,11 @@
       if (!cellEl.isConnected) return;
       cellEl.classList.remove('mistake');
       delete cellEl.dataset.val;
-      if (lives <= 0) {
+      board[r][c] = 1;
+      catFaces[r][c] = null;
+      renderBoardState();
+      if (justLostLastLife) {
         handleGameOver();
-      } else {
-        board[r][c] = 1;
-        catFaces[r][c] = null;
-        renderBoardState();
       }
     }, 900);
     mistakeTimers.add(t);
@@ -977,6 +977,14 @@
   if (btnGameOverRestart) {
     btnGameOverRestart.addEventListener('click', () => {
       restartCurrentLevelFresh();
+    });
+  }
+
+  if (btnGameOverContinue) {
+    btnGameOverContinue.addEventListener('click', () => {
+      isGameOver = false;
+      closeModal(modalGameOver);
+      startTimer();
     });
   }
 
