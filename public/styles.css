@@ -1,36 +1,36 @@
 :root {
-  --bg: #F5F0EB;
+  --bg: #FFFBF5;
   --board-gap: #FFFFFF;
   --surface: #FFFFFF;
-  --surface-soft: #ECE5DD;
+  --surface-soft: #F7EFE5;
   --ink: #3D2C2E;
   --ink-muted: #7C6A6C;
-  --border-soft: #E5DCD2;
+  --border-soft: #E8DDD1;
   --accent: #E07A5F;
   --accent-dark: #C8644A;
   --accent-soft: #FDECE7;
   --danger: #D94E4E;
   --danger-bg: rgba(217, 78, 78, 0.22);
   --success: #4F9A6A;
-  --x-color: #FFFFFF;
+  --x-color: rgba(61, 44, 46, 0.72);
   --radius: 16px;
-  --shadow: 0 8px 26px rgba(61, 44, 46, 0.08);
+  --shadow: 0 8px 28px rgba(61, 44, 46, 0.08);
   --font: -apple-system, BlinkMacSystemFont, "SF Pro Rounded", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
 
-  /* 13 rich cozy matte region colors (high contrast for pure white chonky X marks) */
-  --reg-0: #5A77B0;  /* Cobalt Blue */
-  --reg-1: #45ACA5;  /* Teal */
-  --reg-2: #DD7AA9;  /* Berry Pink */
-  --reg-3: #ED9D5C;  /* Warm Tangerine */
-  --reg-4: #9B7AD1;  /* Lavender Purple */
-  --reg-5: #BD645D;  /* Terracotta Red */
-  --reg-6: #DBB850;  /* Mustard Gold */
-  --reg-7: #95C97B;  /* Sage Green */
-  --reg-8: #EBA8C4;  /* Soft Rose Pink */
-  --reg-9: #9BB4CF;  /* Dusty Slate Blue */
-  --reg-10: #E57E6D; /* Warm Coral */
-  --reg-11: #A86E9E; /* Muted Plum */
-  --reg-12: #67B398; /* Seafoam Jade */
+  /* 13 distinct cozy pastel region colors */
+  --reg-0: #FFD6D6; /* Blush Pink */
+  --reg-1: #FFE4B8; /* Warm Apricot */
+  --reg-2: #FFF5B8; /* Buttercream */
+  --reg-3: #D2F2D4; /* Mint Sage */
+  --reg-4: #CBE9FF; /* Sky Blue */
+  --reg-5: #DFD4FF; /* Lavender */
+  --reg-6: #F9D2F0; /* Rose Lilac */
+  --reg-7: #C9F0EB; /* Seafoam */
+  --reg-8: #E6F0C2; /* Soft Olive */
+  --reg-9: #F5DCC3; /* Soft Peach Sand */
+  --reg-10: #D4DEFF; /* Periwinkle Mist */
+  --reg-11: #FAD4DE; /* Cotton Candy */
+  --reg-12: #D8F5E8; /* Glacier Mint */
 }
 
 :root[data-theme="dark"] {
@@ -47,23 +47,23 @@
   --danger: #FF6B6B;
   --danger-bg: rgba(255, 107, 107, 0.25);
   --success: #6CC48B;
-  --x-color: #FFFFFF;
-  --shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  --x-color: rgba(25, 20, 24, 0.75);
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
 
-  /* Rich dark-mode-tuned region colors */
-  --reg-0: #4C68A0;
-  --reg-1: #3B9690;
-  --reg-2: #C96A97;
-  --reg-3: #D98B4C;
-  --reg-4: #8A6BC0;
-  --reg-5: #AD5852;
-  --reg-6: #C8A642;
-  --reg-7: #81B668;
-  --reg-8: #D691AF;
-  --reg-9: #849EB9;
-  --reg-10: #D16D5D;
-  --reg-11: #965F8D;
-  --reg-12: #56A086;
+  /* Cozy dark-mode-tuned region colors (bright enough for dark cat outlines & chonky X) */
+  --reg-0: #E5989B;
+  --reg-1: #EAB676;
+  --reg-2: #E5D47A;
+  --reg-3: #8EC998;
+  --reg-4: #84BCE8;
+  --reg-5: #B3A0E8;
+  --reg-6: #DE9AD0;
+  --reg-7: #7ECAC0;
+  --reg-8: #B8C97E;
+  --reg-9: #DCA984;
+  --reg-10: #95A8EA;
+  --reg-11: #E39BB0;
+  --reg-12: #8CD4B5;
 }
 
 *,
@@ -94,10 +94,10 @@ body {
   min-height: 100dvh;
   max-width: 500px;
   margin: 0 auto;
-  padding: max(10px, env(safe-area-inset-top)) 14px max(12px, env(safe-area-inset-bottom));
+  padding: max(12px, env(safe-area-inset-top)) 14px max(16px, env(safe-area-inset-bottom));
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 10px;
 }
 
 /* Header */
@@ -406,8 +406,8 @@ body {
   aspect-ratio: 1 / 1;
   display: grid;
   gap: 5px;
-  padding: 8px;
-  border-radius: 20px;
+  padding: 6px;
+  border-radius: 18px;
   overflow: hidden;
   border: none;
   background: var(--board-gap);
@@ -420,19 +420,19 @@ body {
 .board[data-size="8"],
 .board[data-size="9"] {
   gap: 4px;
-  padding: 7px;
+  padding: 5px;
 }
 
 .board[data-size="10"],
 .board[data-size="11"] {
   gap: 3px;
-  padding: 6px;
+  padding: 4px;
 }
 
 .board[data-size="12"],
 .board[data-size="13"] {
   gap: 2.5px;
-  padding: 5px;
+  padding: 3.5px;
 }
 
 .cell {
@@ -441,13 +441,13 @@ body {
   place-items: center;
   cursor: pointer;
   border: none;
-  border-radius: 9px;
+  border-radius: 10px;
   transition: filter 0.12s ease, transform 0.12s ease;
 }
 
 .board[data-size="8"] .cell,
 .board[data-size="9"] .cell {
-  border-radius: 7px;
+  border-radius: 8px;
 }
 
 .board[data-size="10"] .cell,
@@ -461,10 +461,10 @@ body {
 }
 
 .cell:active {
-  filter: brightness(0.93);
+  filter: brightness(0.94);
 }
 
-/* Solid rich matte region colors (no patterns/designs) */
+/* Region colors */
 .cell[data-reg="0"] { background-color: var(--reg-0); }
 .cell[data-reg="1"] { background-color: var(--reg-1); }
 .cell[data-reg="2"] { background-color: var(--reg-2); }
@@ -489,16 +489,16 @@ body {
 
 /* Marks */
 .cell-mark {
-  width: 76%;
-  height: 76%;
+  width: 72%;
+  height: 72%;
   display: grid;
   place-items: center;
   pointer-events: none;
 }
 
 .mark-x {
-  width: 74%;
-  height: 74%;
+  width: 68%;
+  height: 68%;
   color: var(--x-color);
   display: grid;
   place-items: center;
@@ -509,7 +509,7 @@ body {
   width: 100%;
   height: 100%;
   display: block;
-  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.14));
+  filter: drop-shadow(0 1px 0 rgba(255, 255, 255, 0.35));
 }
 
 .board[data-size="9"] .cell-mark,

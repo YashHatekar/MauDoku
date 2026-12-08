@@ -338,8 +338,8 @@
 
   const CHONKY_X_SVG =
     '<svg class="mark-x-svg" viewBox="0 0 100 100" aria-label="Excluded">' +
-    '<line x1="24" y1="24" x2="76" y2="76" stroke="currentColor" stroke-width="24" stroke-linecap="round"/>' +
-    '<line x1="76" y1="24" x2="24" y2="76" stroke="currentColor" stroke-width="24" stroke-linecap="round"/>' +
+    '<line x1="22" y1="22" x2="78" y2="78" stroke="currentColor" stroke-width="20" stroke-linecap="round"/>' +
+    '<line x1="78" y1="22" x2="22" y2="78" stroke="currentColor" stroke-width="20" stroke-linecap="round"/>' +
     '</svg>';
 
   const RED_X_OVERLAY_SVG =

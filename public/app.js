@@ -725,10 +725,6 @@
     }
     persistCurrentProgress();
     openModal(modalGameOver);
-    gameOverTimer = setTimeout(() => {
-      gameOverTimer = null;
-      restartCurrentLevelFresh();
-    }, 1800);
   }
 
   function triggerWrongCatPlacement(r, c) {
@@ -998,7 +994,7 @@
     }
     const metaTheme = document.querySelector('meta[name="theme-color"]');
     if (metaTheme) {
-      metaTheme.setAttribute('content', mode === 'dark' ? '#111014' : '#F5F0EB');
+      metaTheme.setAttribute('content', mode === 'dark' ? '#111014' : '#FFFBF5');
     }
   }
 
