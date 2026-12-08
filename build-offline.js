@@ -10,8 +10,10 @@ const catsJs = fs.readFileSync(path.join(pub, 'cats.js'), 'utf8');
 const puzzleJs = fs.readFileSync(path.join(pub, 'puzzle.js'), 'utf8');
 const appJs = fs.readFileSync(path.join(pub, 'app.js'), 'utf8');
 const svg = fs.readFileSync(path.join(pub, 'icon.svg'), 'utf8');
+const touchPng = fs.readFileSync(path.join(pub, 'apple-touch-icon.png'));
 
 const svgDataUri = 'data:image/svg+xml;base64,' + Buffer.from(svg).toString('base64');
+const touchPngDataUri = 'data:image/png;base64,' + touchPng.toString('base64');
 
 function replaceRequired(source, pattern, replacer, label) {
   let matched = false;
@@ -27,6 +29,12 @@ function replaceRequired(source, pattern, replacer, label) {
 
 css = replaceRequired(css, /url\("icon\.svg"\)/g, () => `url("${svgDataUri}")`, 'styles.css icon.svg');
 html = replaceRequired(html, /href="icon\.svg"/g, () => `href="${svgDataUri}"`, 'index.html href="icon.svg"');
+html = replaceRequired(
+  html,
+  /href="apple-touch-icon\.png"/g,
+  () => `href="${touchPngDataUri}"`,
+  'index.html href="apple-touch-icon.png"'
+);
 html = replaceRequired(html, /src="icon\.svg"/g, () => `src="${svgDataUri}"`, 'index.html src="icon.svg"');
 html = replaceRequired(
   html,

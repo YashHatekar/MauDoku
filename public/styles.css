@@ -841,6 +841,18 @@ body {
   color: var(--ink-muted);
 }
 
+.version-tag {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--surface-soft);
+  color: var(--ink-muted);
+  font-size: 0.68rem;
+  font-weight: 700;
+  vertical-align: middle;
+}
+
 /* Modals */
 .modal-backdrop {
   position: fixed;
