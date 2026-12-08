@@ -33,11 +33,15 @@
   const levelsGrid = document.getElementById('levelsGrid');
 
   const modalHelp = document.getElementById('modalHelp');
+  const modalGameOver = document.getElementById('modalGameOver');
+  const gameOverSkull = document.getElementById('gameOverSkull');
+  const btnGameOverRestart = document.getElementById('btnGameOverRestart');
   const modalWin = document.getElementById('modalWin');
   const winSubtitle = document.getElementById('winSubtitle');
   const btnNextLevel = document.getElementById('btnNextLevel');
   const btnWinRandom = document.getElementById('btnWinRandom');
   const confettiCanvas = document.getElementById('confettiCanvas');
+  const livesDisplayEl = document.getElementById('livesDisplay');
 
   // Persistent state
   function buildDefaultLevelByDiff() {
@@ -145,15 +149,20 @@
   const progressStore = loadProgressStore();
 
   // Active game state
+  const MAX_LIVES = 3;
   let currentPuzzle = null; // { size, regions, solution, difficulty, level, isRandom }
   let board = []; // 0 = empty, 1 = X, 2 = cat
   let catFaces = []; // string | null matching board[r][c] === 2
   let undoStack = [];
+  let lives = MAX_LIVES;
   let elapsedSec = 0;
   let timerHandle = null;
   let timerRunning = false;
   let hasWon = false;
+  let isGameOver = false;
   let toastTimer = null;
+  let mistakeTimers = new Set();
+  let gameOverTimer = null;
 
   // Pointer drag state for smooth touch/mouse X-painting
   let pointerState = {
@@ -368,11 +377,44 @@
     }
   }
 
+  function renderLives(popIndex = -1) {
+    if (!livesDisplayEl) return;
+    livesDisplayEl.dataset.lives = String(lives);
+    livesDisplayEl.setAttribute(
+      'aria-label',
+      `${lives} ${lives === 1 ? 'life' : 'lives'} remaining`
+    );
+    const hearts = livesDisplayEl.querySelectorAll('.heart');
+    hearts.forEach((h, i) => {
+      const isLost = i >= lives;
+      h.classList.toggle('lost', isLost);
+      h.classList.remove('heart-pop');
+      if (i === popIndex) {
+        void h.offsetWidth;
+        h.classList.add('heart-pop');
+      }
+    });
+  }
+
+  function clearPendingAnimations() {
+    for (const t of mistakeTimers) clearTimeout(t);
+    mistakeTimers.clear();
+    if (gameOverTimer) {
+      clearTimeout(gameOverTimer);
+      gameOverTimer = null;
+    }
+    const mistakeCells = boardEl.querySelectorAll('.cell.mistake');
+    mistakeCells.forEach((cell) => {
+      cell.classList.remove('mistake');
+      delete cell.dataset.val;
+    });
+  }
+
   function persistCurrentProgress() {
     if (!currentPuzzle) return;
 
     if (currentPuzzle.isRandom) {
-      if (hasWon || !hasAnyBoardMarks(board)) {
+      if (hasWon || isGameOver || (!hasAnyBoardMarks(board) && lives === MAX_LIVES)) {
         if (progressStore.activeRandom !== null) {
           progressStore.activeRandom = null;
           saveProgressStore();
@@ -384,6 +426,7 @@
           board: cloneGrid(board),
           catFaces: cloneGrid(catFaces),
           elapsedSec,
+          lives,
           updatedAt: Date.now(),
         };
         saveProgressStore();
@@ -394,7 +437,7 @@
     const key = getCurrentProgressKey();
     if (!key) return;
 
-    if (hasWon || !hasAnyBoardMarks(board)) {
+    if (hasWon || isGameOver || (!hasAnyBoardMarks(board) && lives === MAX_LIVES)) {
       if (Object.prototype.hasOwnProperty.call(progressStore.inProgress, key)) {
         delete progressStore.inProgress[key];
         saveProgressStore();
@@ -404,6 +447,7 @@
         board: cloneGrid(board),
         catFaces: cloneGrid(catFaces),
         elapsedSec,
+        lives,
         updatedAt: Date.now(),
       };
       pruneInProgress();
@@ -414,13 +458,19 @@
   function restoreInProgressEntry(entry, n) {
     if (!entry || typeof entry !== 'object') return false;
     const validBoard = isValidSavedGrid(entry.board, n, (v) => v === 0 || v === 1 || v === 2);
-    if (!validBoard || !hasAnyBoardMarks(entry.board)) return false;
+    const savedLives = Number(entry.lives);
+    const hasCustomLives = Number.isFinite(savedLives) && savedLives >= 1 && savedLives < MAX_LIVES;
+    if (!validBoard || (!hasAnyBoardMarks(entry.board) && !hasCustomLives)) return false;
 
     board = cloneGrid(entry.board);
     if (isValidSavedGrid(entry.catFaces, n, (v) => v === null || typeof v === 'string')) {
       catFaces = cloneGrid(entry.catFaces);
     } else {
       catFaces = Array.from({ length: n }, () => new Array(n).fill(null));
+    }
+
+    if (Number.isFinite(savedLives) && savedLives >= 1 && savedLives <= MAX_LIVES) {
+      lives = Math.floor(savedLives);
     }
 
     const sec = Number(entry.elapsedSec);
@@ -477,11 +527,15 @@
   }
 
   function initBoardForCurrentPuzzle(resumeEntry = null) {
+    clearPendingAnimations();
+    closeModal(modalGameOver);
     const n = currentPuzzle.size;
     board = Array.from({ length: n }, () => new Array(n).fill(0));
     catFaces = Array.from({ length: n }, () => new Array(n).fill(null));
     undoStack = [];
+    lives = MAX_LIVES;
     hasWon = false;
+    isGameOver = false;
     btnUndo.disabled = true;
     resetTimer();
 
@@ -498,6 +552,7 @@
     }
 
     const restored = resumeEntry ? restoreInProgressEntry(resumeEntry, n) : false;
+    renderLives();
 
     buildBoardDOM();
     renderBoardState();
@@ -563,6 +618,7 @@
     const cells = boardEl.children;
     for (let i = 0; i < cells.length; i++) {
       const cell = cells[i];
+      if (cell.classList.contains('mistake')) continue;
       const r = Number(cell.dataset.r);
       const c = Number(cell.dataset.c);
       const val = board[r][c];
@@ -576,7 +632,7 @@
           markWrap.innerHTML = '';
         } else if (val === 1) {
           delete cell.dataset.catFace;
-          markWrap.innerHTML = '<span class="mark-x" aria-label="Excluded">✕</span>';
+          markWrap.innerHTML = `<span class="mark-x">${C.CHONKY_X_SVG}</span>`;
         } else if (val === 2) {
           cell.dataset.catFace = faceId;
           markWrap.innerHTML = C.getCatSvg(faceId);
@@ -631,6 +687,83 @@
     }, 450);
   }
 
+  // --- Mistake & Game Over Flow ---
+  function restartCurrentLevelFresh() {
+    clearPendingAnimations();
+    closeModal(modalGameOver);
+    const key = getCurrentProgressKey();
+    if (key && Object.prototype.hasOwnProperty.call(progressStore.inProgress, key)) {
+      delete progressStore.inProgress[key];
+      saveProgressStore();
+    } else if (currentPuzzle && currentPuzzle.isRandom && progressStore.activeRandom !== null) {
+      progressStore.activeRandom = null;
+      saveProgressStore();
+    }
+    initBoardForCurrentPuzzle(null);
+  }
+
+  function handleGameOver() {
+    isGameOver = true;
+    stopTimer();
+    if (gameOverSkull) {
+      gameOverSkull.innerHTML = C.SKULL_CAT_SVG;
+    }
+    persistCurrentProgress();
+    openModal(modalGameOver);
+    gameOverTimer = setTimeout(() => {
+      gameOverTimer = null;
+      restartCurrentLevelFresh();
+    }, 1800);
+  }
+
+  function triggerWrongCatPlacement(r, c) {
+    const n = currentPuzzle.size;
+    const idx = r * n + c;
+    const cellEl = boardEl.children[idx];
+    if (!cellEl || cellEl.classList.contains('mistake')) return;
+
+    lives = Math.max(0, lives - 1);
+    renderLives(lives);
+    sfxConflict();
+
+    const used = collectUsedFaces(r, c);
+    const seedHint = ((currentPuzzle.seed || 0) + r * n + c) >>> 0;
+    const wrongFaceId = C.pickUnusedFaceId(used, seedHint);
+
+    cellEl.classList.add('mistake');
+    cellEl.dataset.val = 'mistake';
+    const markWrap = cellEl.firstElementChild;
+    markWrap.innerHTML =
+      `<div class="mistake-wrap">` +
+      `${C.getCatSvg(wrongFaceId)}` +
+      `${C.RED_X_OVERLAY_SVG}` +
+      `${C.SKULL_CAT_SVG}` +
+      `</div>`;
+
+    if (lives > 0) {
+      showToast(`Wrong spot! ${lives} ${lives === 1 ? 'life' : 'lives'} left`, 2200);
+    } else {
+      isGameOver = true;
+      stopTimer();
+      showToast('The Kitties ran away!!!', 2400);
+    }
+
+    const t = setTimeout(() => {
+      mistakeTimers.delete(t);
+      if (!cellEl.isConnected) return;
+      cellEl.classList.remove('mistake');
+      delete cellEl.dataset.val;
+      if (lives <= 0) {
+        handleGameOver();
+      } else {
+        board[r][c] = 1;
+        catFaces[r][c] = null;
+        renderBoardState();
+      }
+    }, 900);
+    mistakeTimers.add(t);
+  }
+
   // --- Pointer / Touch Interaction ---
   function getCellFromPoint(clientX, clientY) {
     const el = document.elementFromPoint(clientX, clientY);
@@ -641,11 +774,11 @@
   }
 
   boardEl.addEventListener('pointerdown', (e) => {
-    if (hasWon) return;
+    if (hasWon || isGameOver) return;
     if (e.button !== undefined && e.button !== 0) return;
 
     const hit = getCellFromPoint(e.clientX, e.clientY);
-    if (!hit) return;
+    if (!hit || hit.el.classList.contains('mistake')) return;
 
     e.preventDefault();
     startTimer();
@@ -719,6 +852,12 @@
     const { r, c } = ps.startCell;
     const prev = board[r][c];
     const next = (prev + 1) % 3;
+
+    if (next === 2 && currentPuzzle.solution[r] !== c) {
+      triggerWrongCatPlacement(r, c);
+      return;
+    }
+
     pushUndo(ps.snapshotBeforeDrag);
     board[r][c] = next;
 
@@ -759,16 +898,27 @@
 
   btnRestart.addEventListener('click', () => {
     const hasAnyMark = board.some((row) => row.some((v) => v !== 0));
-    if (!hasAnyMark) return;
+    if (!hasAnyMark && lives === MAX_LIVES && mistakeTimers.size === 0) return;
+    clearPendingAnimations();
+    closeModal(modalGameOver);
     pushUndo(makeSnapshot());
     const n = currentPuzzle.size;
     board = Array.from({ length: n }, () => new Array(n).fill(0));
     catFaces = Array.from({ length: n }, () => new Array(n).fill(null));
+    lives = MAX_LIVES;
     hasWon = false;
+    isGameOver = false;
+    renderLives();
     sfxClear();
     renderBoardState();
     showToast('Board cleared');
   });
+
+  if (btnGameOverRestart) {
+    btnGameOverRestart.addEventListener('click', () => {
+      restartCurrentLevelFresh();
+    });
+  }
 
   btnHint.addEventListener('click', () => {
     if (hasWon) return;

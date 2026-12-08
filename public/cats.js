@@ -288,8 +288,41 @@
     return CAT_FACES[start].id;
   }
 
+  const CHONKY_X_SVG =
+    '<svg class="mark-x-svg" viewBox="0 0 100 100" aria-label="Excluded">' +
+    '<line x1="22" y1="22" x2="78" y2="78" stroke="currentColor" stroke-width="20" stroke-linecap="round"/>' +
+    '<line x1="78" y1="22" x2="22" y2="78" stroke="currentColor" stroke-width="20" stroke-linecap="round"/>' +
+    '</svg>';
+
+  const RED_X_OVERLAY_SVG =
+    '<svg class="mistake-red-x" viewBox="0 0 100 100" aria-hidden="true">' +
+    '<line x1="16" y1="16" x2="84" y2="84" stroke="#E02D2D" stroke-width="18" stroke-linecap="round"/>' +
+    '<line x1="84" y1="16" x2="16" y2="84" stroke="#E02D2D" stroke-width="18" stroke-linecap="round"/>' +
+    '</svg>';
+
+  const SKULL_CAT_SVG =
+    '<svg class="mark-cat-skull" viewBox="0 0 100 100" data-cat-skull="true" aria-label="Cat skull">' +
+    '<path d="M21 44 L15 14 L41 29 Z" fill="#F9F6F0" stroke="#2D2224" stroke-width="4" stroke-linejoin="round"/>' +
+    '<path d="M79 44 L85 14 L59 29 Z" fill="#F9F6F0" stroke="#2D2224" stroke-width="4" stroke-linejoin="round"/>' +
+    '<path d="M24 38 L21 23 L35 31 Z" fill="#D8CFC6"/>' +
+    '<path d="M76 38 L79 23 L65 31 Z" fill="#D8CFC6"/>' +
+    '<path d="M16 54 C16 33 31 24 50 24 C69 24 84 33 84 54 C84 68 75 74 68 77 L66 87 C66 90 63 91 60 91 L40 91 C37 91 34 90 34 87 L32 77 C25 74 16 68 16 54 Z" fill="#F9F6F0" stroke="#2D2224" stroke-width="4" stroke-linejoin="round"/>' +
+    '<ellipse cx="35" cy="54" rx="9.5" ry="10.5" transform="rotate(-8 35 54)" fill="#2D2224"/>' +
+    '<ellipse cx="65" cy="54" rx="9.5" ry="10.5" transform="rotate(8 65 54)" fill="#2D2224"/>' +
+    '<circle cx="32.5" cy="50.5" r="2.2" fill="#F9F6F0" opacity="0.65"/>' +
+    '<circle cx="62.5" cy="50.5" r="2.2" fill="#F9F6F0" opacity="0.65"/>' +
+    '<path d="M50 61 L44.5 70 C44 71 45 72.5 46.5 72.5 L53.5 72.5 C55 72.5 56 71 55.5 70 Z" fill="#2D2224"/>' +
+    '<line x1="42" y1="81" x2="42" y2="90" stroke="#2D2224" stroke-width="3.2" stroke-linecap="round"/>' +
+    '<line x1="50" y1="81" x2="50" y2="90" stroke="#2D2224" stroke-width="3.2" stroke-linecap="round"/>' +
+    '<line x1="58" y1="81" x2="58" y2="90" stroke="#2D2224" stroke-width="3.2" stroke-linecap="round"/>' +
+    '<line x1="36" y1="81" x2="64" y2="81" stroke="#2D2224" stroke-width="2.6" stroke-linecap="round"/>' +
+    '</svg>';
+
   const api = {
     CAT_FACES,
+    CHONKY_X_SVG,
+    RED_X_OVERLAY_SVG,
+    SKULL_CAT_SVG,
     getCatSvg,
     pickUnusedFaceId,
   };

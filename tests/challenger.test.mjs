@@ -245,21 +245,32 @@ test('1. Undo, pointer-drag, Hint, Restart, and collision-healing cat face invar
         };
       }
 
-      // Place 3 cats via tap
-      tapCell(0, 0); tapCell(0, 0);
-      tapCell(2, 4); tapCell(2, 4);
-      tapCell(4, 8); tapCell(4, 8);
+      const sol = window.MauDokuPuzzle.getLevelPuzzle('master', 1).solution;
+      const p1 = [0, sol[0]];
+      const p2 = [2, sol[2]];
+      const p3 = [4, sol[4]];
+
+      // Place 3 valid cats via tap
+      tapCell(p1[0], p1[1]); tapCell(p1[0], p1[1]);
+      tapCell(p2[0], p2[1]); tapCell(p2[0], p2[1]);
+      tapCell(p3[0], p3[1]); tapCell(p3[0], p3[1]);
       const afterThree = catSnap();
 
       // Undo 3rd cat (2 -> 1), verify 2 remain with original faces; redo via single tap (1 -> 2)
       document.getElementById('btnUndo').click();
       const afterUndo = catSnap();
-      tapCell(4, 8);
+      tapCell(p3[0], p3[1]);
       const afterRedo = catSnap();
 
-      // Drag X across empty cells AND across cat at (2, 4)
-      dragCells([[2, 2], [2, 3], [2, 4], [2, 5]]);
-      const draggedXCount = [2, 3, 5].filter(
+      // Drag X across 3 empty cells AND across cat at p2
+      const emptyInRow2 = [];
+      for (let cc = 0; cc < 9 && emptyInRow2.length < 3; cc++) {
+        if (cc !== p2[1] && boardEl.querySelector(\`.cell[data-r="2"][data-c="\${cc}"]\`).dataset.val === '0') {
+          emptyInRow2.push(cc);
+        }
+      }
+      dragCells([[2, emptyInRow2[0]], [2, emptyInRow2[1]], p2, [2, emptyInRow2[2]]]);
+      const draggedXCount = emptyInRow2.filter(
         (c) => boardEl.querySelector(\`.cell[data-r="2"][data-c="\${c}"]\`).dataset.val === '1'
       ).length;
       const catsDuringDrag = catSnap();
@@ -267,7 +278,7 @@ test('1. Undo, pointer-drag, Hint, Restart, and collision-healing cat face invar
       // Undo drag: X marks reverted, all 3 cats preserved
       document.getElementById('btnUndo').click();
       const catsAfterUndoDrag = catSnap();
-      const xClearedAfterUndo = [2, 3, 5].every(
+      const xClearedAfterUndo = emptyInRow2.every(
         (c) => boardEl.querySelector(\`.cell[data-r="2"][data-c="\${c}"]\`).dataset.val === '0'
       );
 
@@ -281,12 +292,13 @@ test('1. Undo, pointer-drag, Hint, Restart, and collision-healing cat face invar
       document.getElementById('btnRestart').click();
       const origPick = window.MauDokuCats.pickUnusedFaceId;
       window.MauDokuCats.pickUnusedFaceId = () => 'cocoa';
-      tapCell(0, 0); tapCell(0, 0);
-      tapCell(0, 3); tapCell(0, 3);
+      tapCell(p1[0], p1[1]); tapCell(p1[0], p1[1]);
+      tapCell(p2[0], p2[1]); tapCell(p2[0], p2[1]);
       const corruptedSnap = catSnap();
       window.MauDokuCats.pickUnusedFaceId = origPick;
-      // Trigger renderBoardState() via tapping an empty cell
-      tapCell(8, 8);
+      // Trigger renderBoardState() via tapping an empty non-solution cell once (0 -> 1)
+      const emptyCol8 = sol[8] === 0 ? 1 : 0;
+      tapCell(8, emptyCol8);
       const healedSnap = catSnap();
 
       // Clear board, enable Auto-X, and solve entire 9x9 puzzle via Hint
@@ -405,7 +417,9 @@ test('2. Legacy mewdoku_state_v1 migration, explicit autoX: false persistence, a
 
     const explicitFalse = await edge.evaluate(`(() => {
       const boardEl = document.getElementById('board');
-      const cell = boardEl.querySelector('.cell[data-r="0"][data-c="0"]');
+      const s = JSON.parse(localStorage.getItem('maudoku_state_v1'));
+      const solCol = window.MauDokuPuzzle.getLevelPuzzle(s.difficulty, s.levelByDiff[s.difficulty]).solution[0];
+      const cell = boardEl.querySelector(\`.cell[data-r="0"][data-c="\${solCol}"]\`);
       const rect = cell.getBoundingClientRect();
       const x = rect.left + rect.width / 2;
       const y = rect.top + rect.height / 2;
@@ -720,6 +734,134 @@ test('5. Mid-puzzle auto-save resumes board state & cat faces across reloads and
     }))()`);
     assert.equal(afterRestartReload.cats, 0);
     assert.equal(afterRestartReload.xCount, 0);
+    assert.equal(edge.exceptions.length, 0);
+  } finally {
+    await edge.close();
+    server.close();
+  }
+});
+
+test('6. 3-lives system, wrong-cat red-X/skull animation, game-over restart, chonky X, and borderless inner cells', async () => {
+  const { server, baseUrl } = await startDualMountServer();
+  const edge = await launchHeadlessEdge(`${baseUrl}/`);
+  try {
+    await edge.evaluate(`document.querySelector('[data-close="modalHelp"]')?.click()`);
+
+    // Check initial 3 lives & borderless inner grid lines & chonky X SVG
+    const uiCheck = await edge.evaluate(`(() => {
+      const boardEl = document.getElementById('board');
+      const sol = window.MauDokuPuzzle.getLevelPuzzle('normal', 1).solution;
+      const wrongCol0 = sol[0] === 0 ? 1 : 0;
+      const cell = boardEl.querySelector(\`.cell[data-r="0"][data-c="\${wrongCol0}"]\`);
+      const rect = cell.getBoundingClientRect();
+      const x = rect.left + rect.width / 2;
+      const y = rect.top + rect.height / 2;
+      // Single tap -> chonky X
+      boardEl.dispatchEvent(new PointerEvent('pointerdown', { pointerId: 1, clientX: x, clientY: y, button: 0, bubbles: true }));
+      boardEl.dispatchEvent(new PointerEvent('pointerup', { pointerId: 1, clientX: x, clientY: y, button: 0, bubbles: true }));
+
+      // Find an inner cell edge that is NOT a region boundary
+      let nonBoundaryBorderWidth = null;
+      for (const el of boardEl.querySelectorAll('.cell')) {
+        if (!el.classList.contains('b-right') && Number(el.dataset.c) < 5) {
+          nonBoundaryBorderWidth = getComputedStyle(el).borderRightWidth;
+          break;
+        }
+      }
+
+      return {
+        lives: document.getElementById('livesDisplay').dataset.lives,
+        hasChonkyXSvg: Boolean(cell.querySelector('svg.mark-x-svg')),
+        nonBoundaryBorderWidth,
+      };
+    })()`);
+
+    assert.equal(uiCheck.lives, '3');
+    assert.equal(uiCheck.hasChonkyXSvg, true);
+    assert.equal(uiCheck.nonBoundaryBorderWidth, '0px');
+
+    // Place 1st wrong cat -> immediate red-X + cat skull animation & lives drops to 2
+    const mistake1 = await edge.evaluate(`(() => {
+      const boardEl = document.getElementById('board');
+      const sol = window.MauDokuPuzzle.getLevelPuzzle('normal', 1).solution;
+      const wrongCol0 = sol[0] === 0 ? 1 : 0;
+      const cell = boardEl.querySelector(\`.cell[data-r="0"][data-c="\${wrongCol0}"]\`);
+      const rect = cell.getBoundingClientRect();
+      const x = rect.left + rect.width / 2;
+      const y = rect.top + rect.height / 2;
+      // Cell is already val=1 (X), so 1 tap attempts cat placement
+      boardEl.dispatchEvent(new PointerEvent('pointerdown', { pointerId: 2, clientX: x, clientY: y, button: 0, bubbles: true }));
+      boardEl.dispatchEvent(new PointerEvent('pointerup', { pointerId: 2, clientX: x, clientY: y, button: 0, bubbles: true }));
+      return {
+        lives: document.getElementById('livesDisplay').dataset.lives,
+        hasMistakeClass: cell.classList.contains('mistake'),
+        hasRedX: Boolean(cell.querySelector('svg.mistake-red-x')),
+        hasSkull: Boolean(cell.querySelector('svg.mark-cat-skull')),
+      };
+    })()`);
+
+    assert.equal(mistake1.lives, '2');
+    assert.equal(mistake1.hasMistakeClass, true);
+    assert.equal(mistake1.hasRedX, true);
+    assert.equal(mistake1.hasSkull, true);
+
+    // Lose 2nd and 3rd lives on two more wrong cells
+    await edge.evaluate(`(() => {
+      const boardEl = document.getElementById('board');
+      const sol = window.MauDokuPuzzle.getLevelPuzzle('normal', 1).solution;
+      function tapTwice(r, c) {
+        const cell = boardEl.querySelector(\`.cell[data-r="\${r}"][data-c="\${c}"]\`);
+        const rect = cell.getBoundingClientRect();
+        const x = rect.left + rect.width / 2;
+        const y = rect.top + rect.height / 2;
+        for (let k = 0; k < 2; k++) {
+          boardEl.dispatchEvent(new PointerEvent('pointerdown', { pointerId: 10 + r * 2 + k, clientX: x, clientY: y, button: 0, bubbles: true }));
+          boardEl.dispatchEvent(new PointerEvent('pointerup', { pointerId: 10 + r * 2 + k, clientX: x, clientY: y, button: 0, bubbles: true }));
+        }
+      }
+      tapTwice(1, sol[1] === 0 ? 1 : 0);
+      tapTwice(2, sol[2] === 0 ? 1 : 0);
+    })()`);
+
+    // Wait for Game Over modal ("The Kitties ran away!!!")
+    const gameOverVisible = await edge.evaluate(`(async () => {
+      for (let i = 0; i < 40; i++) {
+        const modal = document.getElementById('modalGameOver');
+        if (modal && !modal.classList.contains('hidden')) {
+          return {
+            title: document.getElementById('gameOverTitle').textContent,
+            lives: document.getElementById('livesDisplay').dataset.lives,
+            hasModalSkull: Boolean(document.querySelector('#gameOverSkull svg.mark-cat-skull')),
+          };
+        }
+        await new Promise((r) => setTimeout(r, 100));
+      }
+      return null;
+    })()`);
+
+    assert.ok(gameOverVisible, 'Game Over modal should appear after 3 lost lives');
+    assert.equal(gameOverVisible.title, 'The Kitties ran away!!!');
+    assert.equal(gameOverVisible.lives, '0');
+    assert.equal(gameOverVisible.hasModalSkull, true);
+
+    // Wait for automatic level restart with 3 fresh lives and empty board
+    const afterAutoRestart = await edge.evaluate(`(async () => {
+      for (let i = 0; i < 40; i++) {
+        const modal = document.getElementById('modalGameOver');
+        if (modal && modal.classList.contains('hidden')) {
+          return {
+            lives: document.getElementById('livesDisplay').dataset.lives,
+            marks: document.querySelectorAll('#board .cell[data-val="1"], #board .cell[data-val="2"]').length,
+          };
+        }
+        await new Promise((r) => setTimeout(r, 100));
+      }
+      return null;
+    })()`);
+
+    assert.ok(afterAutoRestart, 'Level should auto-restart after Game Over message');
+    assert.equal(afterAutoRestart.lives, '3');
+    assert.equal(afterAutoRestart.marks, 0);
     assert.equal(edge.exceptions.length, 0);
   } finally {
     await edge.close();

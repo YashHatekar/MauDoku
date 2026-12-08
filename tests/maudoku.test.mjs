@@ -586,27 +586,30 @@ async function runFullE2ESuiteAtUrl(baseUrl, expectServiceWorker) {
       assert.ok(swInfo.scope.startsWith(baseUrl.replace(/index\.html$/, '')), `Unexpected SW scope: ${swInfo.scope}`);
     }
 
-    // Tap cell (0,0) twice -> places cat and Auto-X marks row/col/region/8-neighbors with X
-    await cdp.clickSelector('#board .cell[data-r="0"][data-c="0"]');
-    await cdp.waitFor('document.querySelector(\'#board .cell[data-r="0"][data-c="0"]\').dataset.val === "1"');
-    await cdp.clickSelector('#board .cell[data-r="0"][data-c="0"]');
-    await cdp.waitFor('document.querySelector(\'#board .cell[data-r="0"][data-c="0"]\').dataset.val === "2"');
+    // Tap a valid solution cell (row 0, sol[0]) twice -> places cat and Auto-X marks row/col/region/8-neighbors with X
+    const sol0 = await cdp.evaluate(`window.MauDokuPuzzle.getLevelPuzzle('normal', 1).solution[0]`);
+    const solSelector = `#board .cell[data-r="0"][data-c="${sol0}"]`;
+    await cdp.clickSelector(solSelector);
+    await cdp.waitFor(`document.querySelector('${solSelector}').dataset.val === "1"`);
+    await cdp.clickSelector(solSelector);
+    await cdp.waitFor(`document.querySelector('${solSelector}').dataset.val === "2"`);
 
     const autoXCheck = await cdp.evaluate(`(() => {
       const cells = Array.from(document.querySelectorAll('#board .cell'));
-      const origin = cells.find((el) => el.dataset.r === '0' && el.dataset.c === '0');
+      const solCol = ${sol0};
+      const origin = cells.find((el) => Number(el.dataset.r) === 0 && Number(el.dataset.c) === solCol);
       const originReg = origin.dataset.reg;
       const expectedX = [];
       const actualX = [];
       for (const el of cells) {
         const r = Number(el.dataset.r);
         const c = Number(el.dataset.c);
-        if (r === 0 && c === 0) continue;
+        if (r === 0 && c === solCol) continue;
         const shouldBeX =
           r === 0 ||
-          c === 0 ||
+          c === solCol ||
           el.dataset.reg === originReg ||
-          (Math.abs(r) <= 1 && Math.abs(c) <= 1);
+          (Math.abs(r) <= 1 && Math.abs(c - solCol) <= 1);
         if (shouldBeX) expectedX.push(r + ',' + c);
         if (el.dataset.val === '1') actualX.push(r + ',' + c);
       }

@@ -73,6 +73,12 @@
         </svg>
       </button>
 
+      <div class="stat-pill lives-pill" id="livesDisplay" title="Lives remaining" aria-label="3 lives remaining">
+        <span class="heart" aria-hidden="true">♥</span>
+        <span class="heart" aria-hidden="true">♥</span>
+        <span class="heart" aria-hidden="true">♥</span>
+      </div>
+
       <div class="stat-pill" title="Cats placed">
         <span class="mini-cat" aria-hidden="true"></span>
         <span id="catCounter">0 / 6</span>
@@ -185,10 +191,22 @@
         </div>
         <div class="rule-item">
           <span class="rule-num">4</span>
-          <p><strong>Auto-X</strong> is enabled by default to automatically cross out impossible cells whenever you place a cat. You can toggle it anytime at the top.</p>
+          <p>You have <strong>3 lives</strong> per level! Placing a cat in the wrong spot costs a life—lose all 3 and the kitties run away and the level restarts. <strong>Auto-X</strong> is enabled by default to cross out impossible cells.</p>
         </div>
       </div>
       <button class="primary-btn" data-close="modalHelp" type="button">Got it, let's play!</button>
+    </div>
+  </div>
+
+  <!-- Game Over Modal (All 3 lives lost) -->
+  <div id="modalGameOver" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="gameOverTitle">
+    <div class="modal-card gameover-card">
+      <div class="gameover-badge" id="gameOverSkull"></div>
+      <h2 id="gameOverTitle">The Kitties ran away!!!</h2>
+      <p class="win-subtitle">All 3 lives lost — restarting level…</p>
+      <div class="win-actions">
+        <button id="btnGameOverRestart" class="primary-btn" type="button">Try Again Now</button>
+      </div>
     </div>
   </div>
 

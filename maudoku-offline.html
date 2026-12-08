@@ -258,35 +258,86 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: 6px;
 }
 
 .level-badge {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: 4px;
   border: 1px solid var(--border-soft);
   background: var(--surface);
   color: var(--ink);
   font-family: inherit;
-  font-size: 0.92rem;
+  font-size: 0.88rem;
   font-weight: 800;
-  padding: 6px 12px;
+  padding: 6px 10px;
   border-radius: 999px;
   cursor: pointer;
+  white-space: nowrap;
 }
 
 .stat-pill {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
   background: var(--surface);
   border: 1px solid var(--border-soft);
-  padding: 6px 11px;
+  padding: 6px 9px;
   border-radius: 999px;
-  font-size: 0.86rem;
+  font-size: 0.82rem;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.lives-pill {
+  gap: 3px;
+  padding: 6px 9px;
+}
+
+.heart {
+  font-size: 0.98rem;
+  line-height: 1;
+  color: #E04F5F;
+  transition: transform 0.2s ease, opacity 0.2s ease, color 0.2s ease;
+}
+
+.heart.lost {
+  color: #CFC2B8;
+  opacity: 0.45;
+  transform: scale(0.82);
+}
+
+.heart.heart-pop {
+  animation: heartShake 0.4s ease;
+}
+
+@keyframes heartShake {
+  0%, 100% { transform: scale(1); }
+  25% { transform: scale(1.35) rotate(-12deg); }
+  60% { transform: scale(0.75) rotate(10deg); }
+}
+
+@media (max-width: 380px) {
+  .status-strip {
+    gap: 4px;
+  }
+
+  .level-badge {
+    font-size: 0.78rem;
+    padding: 5px 8px;
+  }
+
+  .stat-pill {
+    font-size: 0.74rem;
+    padding: 5px 7px;
+    gap: 3px;
+  }
+
+  .heart {
+    font-size: 0.85rem;
+  }
 }
 
 .mini-cat {
@@ -343,7 +394,7 @@ body {
   display: grid;
   place-items: center;
   cursor: pointer;
-  border: 0.5px solid rgba(61, 44, 46, 0.16);
+  border: none;
   transition: filter 0.12s ease;
 }
 
@@ -378,11 +429,19 @@ body {
 }
 
 .mark-x {
-  color: rgba(61, 44, 46, 0.5);
-  font-size: clamp(14px, 4.2vw, 22px);
-  font-weight: 800;
-  line-height: 1;
+  width: 68%;
+  height: 68%;
+  color: rgba(61, 44, 46, 0.72);
+  display: grid;
+  place-items: center;
   animation: popIn 0.14s ease-out;
+}
+
+.mark-x-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  filter: drop-shadow(0 1px 0 rgba(255, 255, 255, 0.45));
 }
 
 .board[data-size="9"] .cell-mark {
@@ -391,7 +450,8 @@ body {
 }
 
 .board[data-size="9"] .mark-x {
-  font-size: clamp(11px, 3.2vw, 18px);
+  width: 70%;
+  height: 70%;
 }
 
 .mark-cat {
@@ -399,6 +459,108 @@ body {
   height: 100%;
   animation: catPop 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
   filter: drop-shadow(0 2px 3px rgba(61, 44, 46, 0.18));
+}
+
+/* Mistake (wrong cat -> red X -> cat skull) animation */
+.cell.mistake {
+  background-color: #FFD1D1 !important;
+  box-shadow: inset 0 0 0 3px #E02D2D;
+  z-index: 3;
+}
+
+.mistake-wrap {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  animation: mistakeShake 0.45s ease-in-out;
+}
+
+.mistake-wrap .mark-cat {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  animation: catFadeToSkull 0.85s ease forwards;
+}
+
+.mistake-red-x {
+  position: absolute;
+  inset: 4%;
+  width: 92%;
+  height: 92%;
+  z-index: 2;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.25));
+  animation: redXFlash 0.85s ease forwards;
+}
+
+.mark-cat-skull {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  opacity: 0;
+  filter: drop-shadow(0 2px 4px rgba(45, 34, 36, 0.28));
+  animation: skullMorphIn 0.85s ease forwards;
+}
+
+@keyframes mistakeShake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-4px) rotate(-4deg); }
+  40% { transform: translateX(4px) rotate(4deg); }
+  60% { transform: translateX(-3px) rotate(-2deg); }
+  80% { transform: translateX(3px) rotate(2deg); }
+}
+
+@keyframes catFadeToSkull {
+  0%, 35% { opacity: 1; transform: scale(1); }
+  58%, 100% { opacity: 0; transform: scale(0.72); }
+}
+
+@keyframes redXFlash {
+  0% { opacity: 0; transform: scale(1.45); }
+  18%, 48% { opacity: 1; transform: scale(1); }
+  75%, 100% { opacity: 0.25; transform: scale(0.95); }
+}
+
+@keyframes skullMorphIn {
+  0%, 36% { opacity: 0; transform: scale(0.55) rotate(-10deg); }
+  62% { opacity: 1; transform: scale(1.08) rotate(3deg); }
+  78%, 100% { opacity: 1; transform: scale(1) rotate(0deg); }
+}
+
+/* Game Over Modal */
+.gameover-card {
+  text-align: center;
+  align-items: center;
+  padding: 26px 22px;
+}
+
+.gameover-badge {
+  width: 82px;
+  height: 82px;
+  border-radius: 24px;
+  background: #FDE5E5;
+  display: grid;
+  place-items: center;
+  padding: 10px;
+  box-shadow: 0 6px 18px rgba(217, 78, 78, 0.25);
+}
+
+.gameover-badge .mark-cat-skull {
+  position: static;
+  opacity: 1;
+  animation: none;
+  width: 62px;
+  height: 62px;
+}
+
+.gameover-card h2 {
+  margin: 4px 0 0;
+  font-size: 1.4rem;
+  color: var(--danger);
 }
 
 /* Conflict state */
@@ -805,6 +967,12 @@ body {
         </svg>
       </button>
 
+      <div class="stat-pill lives-pill" id="livesDisplay" title="Lives remaining" aria-label="3 lives remaining">
+        <span class="heart" aria-hidden="true">♥</span>
+        <span class="heart" aria-hidden="true">♥</span>
+        <span class="heart" aria-hidden="true">♥</span>
+      </div>
+
       <div class="stat-pill" title="Cats placed">
         <span class="mini-cat" aria-hidden="true"></span>
         <span id="catCounter">0 / 6</span>
@@ -917,10 +1085,22 @@ body {
         </div>
         <div class="rule-item">
           <span class="rule-num">4</span>
-          <p><strong>Auto-X</strong> is enabled by default to automatically cross out impossible cells whenever you place a cat. You can toggle it anytime at the top.</p>
+          <p>You have <strong>3 lives</strong> per level! Placing a cat in the wrong spot costs a life—lose all 3 and the kitties run away and the level restarts. <strong>Auto-X</strong> is enabled by default to cross out impossible cells.</p>
         </div>
       </div>
       <button class="primary-btn" data-close="modalHelp" type="button">Got it, let's play!</button>
+    </div>
+  </div>
+
+  <!-- Game Over Modal (All 3 lives lost) -->
+  <div id="modalGameOver" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="gameOverTitle">
+    <div class="modal-card gameover-card">
+      <div class="gameover-badge" id="gameOverSkull"></div>
+      <h2 id="gameOverTitle">The Kitties ran away!!!</h2>
+      <p class="win-subtitle">All 3 lives lost — restarting level…</p>
+      <div class="win-actions">
+        <button id="btnGameOverRestart" class="primary-btn" type="button">Try Again Now</button>
+      </div>
     </div>
   </div>
 
@@ -1230,8 +1410,41 @@ body {
     return CAT_FACES[start].id;
   }
 
+  const CHONKY_X_SVG =
+    '<svg class="mark-x-svg" viewBox="0 0 100 100" aria-label="Excluded">' +
+    '<line x1="22" y1="22" x2="78" y2="78" stroke="currentColor" stroke-width="20" stroke-linecap="round"/>' +
+    '<line x1="78" y1="22" x2="22" y2="78" stroke="currentColor" stroke-width="20" stroke-linecap="round"/>' +
+    '</svg>';
+
+  const RED_X_OVERLAY_SVG =
+    '<svg class="mistake-red-x" viewBox="0 0 100 100" aria-hidden="true">' +
+    '<line x1="16" y1="16" x2="84" y2="84" stroke="#E02D2D" stroke-width="18" stroke-linecap="round"/>' +
+    '<line x1="84" y1="16" x2="16" y2="84" stroke="#E02D2D" stroke-width="18" stroke-linecap="round"/>' +
+    '</svg>';
+
+  const SKULL_CAT_SVG =
+    '<svg class="mark-cat-skull" viewBox="0 0 100 100" data-cat-skull="true" aria-label="Cat skull">' +
+    '<path d="M21 44 L15 14 L41 29 Z" fill="#F9F6F0" stroke="#2D2224" stroke-width="4" stroke-linejoin="round"/>' +
+    '<path d="M79 44 L85 14 L59 29 Z" fill="#F9F6F0" stroke="#2D2224" stroke-width="4" stroke-linejoin="round"/>' +
+    '<path d="M24 38 L21 23 L35 31 Z" fill="#D8CFC6"/>' +
+    '<path d="M76 38 L79 23 L65 31 Z" fill="#D8CFC6"/>' +
+    '<path d="M16 54 C16 33 31 24 50 24 C69 24 84 33 84 54 C84 68 75 74 68 77 L66 87 C66 90 63 91 60 91 L40 91 C37 91 34 90 34 87 L32 77 C25 74 16 68 16 54 Z" fill="#F9F6F0" stroke="#2D2224" stroke-width="4" stroke-linejoin="round"/>' +
+    '<ellipse cx="35" cy="54" rx="9.5" ry="10.5" transform="rotate(-8 35 54)" fill="#2D2224"/>' +
+    '<ellipse cx="65" cy="54" rx="9.5" ry="10.5" transform="rotate(8 65 54)" fill="#2D2224"/>' +
+    '<circle cx="32.5" cy="50.5" r="2.2" fill="#F9F6F0" opacity="0.65"/>' +
+    '<circle cx="62.5" cy="50.5" r="2.2" fill="#F9F6F0" opacity="0.65"/>' +
+    '<path d="M50 61 L44.5 70 C44 71 45 72.5 46.5 72.5 L53.5 72.5 C55 72.5 56 71 55.5 70 Z" fill="#2D2224"/>' +
+    '<line x1="42" y1="81" x2="42" y2="90" stroke="#2D2224" stroke-width="3.2" stroke-linecap="round"/>' +
+    '<line x1="50" y1="81" x2="50" y2="90" stroke="#2D2224" stroke-width="3.2" stroke-linecap="round"/>' +
+    '<line x1="58" y1="81" x2="58" y2="90" stroke="#2D2224" stroke-width="3.2" stroke-linecap="round"/>' +
+    '<line x1="36" y1="81" x2="64" y2="81" stroke="#2D2224" stroke-width="2.6" stroke-linecap="round"/>' +
+    '</svg>';
+
   const api = {
     CAT_FACES,
+    CHONKY_X_SVG,
+    RED_X_OVERLAY_SVG,
+    SKULL_CAT_SVG,
     getCatSvg,
     pickUnusedFaceId,
   };
@@ -1829,11 +2042,15 @@ body {
   const levelsGrid = document.getElementById('levelsGrid');
 
   const modalHelp = document.getElementById('modalHelp');
+  const modalGameOver = document.getElementById('modalGameOver');
+  const gameOverSkull = document.getElementById('gameOverSkull');
+  const btnGameOverRestart = document.getElementById('btnGameOverRestart');
   const modalWin = document.getElementById('modalWin');
   const winSubtitle = document.getElementById('winSubtitle');
   const btnNextLevel = document.getElementById('btnNextLevel');
   const btnWinRandom = document.getElementById('btnWinRandom');
   const confettiCanvas = document.getElementById('confettiCanvas');
+  const livesDisplayEl = document.getElementById('livesDisplay');
 
   // Persistent state
   function buildDefaultLevelByDiff() {
@@ -1941,15 +2158,20 @@ body {
   const progressStore = loadProgressStore();
 
   // Active game state
+  const MAX_LIVES = 3;
   let currentPuzzle = null; // { size, regions, solution, difficulty, level, isRandom }
   let board = []; // 0 = empty, 1 = X, 2 = cat
   let catFaces = []; // string | null matching board[r][c] === 2
   let undoStack = [];
+  let lives = MAX_LIVES;
   let elapsedSec = 0;
   let timerHandle = null;
   let timerRunning = false;
   let hasWon = false;
+  let isGameOver = false;
   let toastTimer = null;
+  let mistakeTimers = new Set();
+  let gameOverTimer = null;
 
   // Pointer drag state for smooth touch/mouse X-painting
   let pointerState = {
@@ -2164,11 +2386,44 @@ body {
     }
   }
 
+  function renderLives(popIndex = -1) {
+    if (!livesDisplayEl) return;
+    livesDisplayEl.dataset.lives = String(lives);
+    livesDisplayEl.setAttribute(
+      'aria-label',
+      `${lives} ${lives === 1 ? 'life' : 'lives'} remaining`
+    );
+    const hearts = livesDisplayEl.querySelectorAll('.heart');
+    hearts.forEach((h, i) => {
+      const isLost = i >= lives;
+      h.classList.toggle('lost', isLost);
+      h.classList.remove('heart-pop');
+      if (i === popIndex) {
+        void h.offsetWidth;
+        h.classList.add('heart-pop');
+      }
+    });
+  }
+
+  function clearPendingAnimations() {
+    for (const t of mistakeTimers) clearTimeout(t);
+    mistakeTimers.clear();
+    if (gameOverTimer) {
+      clearTimeout(gameOverTimer);
+      gameOverTimer = null;
+    }
+    const mistakeCells = boardEl.querySelectorAll('.cell.mistake');
+    mistakeCells.forEach((cell) => {
+      cell.classList.remove('mistake');
+      delete cell.dataset.val;
+    });
+  }
+
   function persistCurrentProgress() {
     if (!currentPuzzle) return;
 
     if (currentPuzzle.isRandom) {
-      if (hasWon || !hasAnyBoardMarks(board)) {
+      if (hasWon || isGameOver || (!hasAnyBoardMarks(board) && lives === MAX_LIVES)) {
         if (progressStore.activeRandom !== null) {
           progressStore.activeRandom = null;
           saveProgressStore();
@@ -2180,6 +2435,7 @@ body {
           board: cloneGrid(board),
           catFaces: cloneGrid(catFaces),
           elapsedSec,
+          lives,
           updatedAt: Date.now(),
         };
         saveProgressStore();
@@ -2190,7 +2446,7 @@ body {
     const key = getCurrentProgressKey();
     if (!key) return;
 
-    if (hasWon || !hasAnyBoardMarks(board)) {
+    if (hasWon || isGameOver || (!hasAnyBoardMarks(board) && lives === MAX_LIVES)) {
       if (Object.prototype.hasOwnProperty.call(progressStore.inProgress, key)) {
         delete progressStore.inProgress[key];
         saveProgressStore();
@@ -2200,6 +2456,7 @@ body {
         board: cloneGrid(board),
         catFaces: cloneGrid(catFaces),
         elapsedSec,
+        lives,
         updatedAt: Date.now(),
       };
       pruneInProgress();
@@ -2210,13 +2467,19 @@ body {
   function restoreInProgressEntry(entry, n) {
     if (!entry || typeof entry !== 'object') return false;
     const validBoard = isValidSavedGrid(entry.board, n, (v) => v === 0 || v === 1 || v === 2);
-    if (!validBoard || !hasAnyBoardMarks(entry.board)) return false;
+    const savedLives = Number(entry.lives);
+    const hasCustomLives = Number.isFinite(savedLives) && savedLives >= 1 && savedLives < MAX_LIVES;
+    if (!validBoard || (!hasAnyBoardMarks(entry.board) && !hasCustomLives)) return false;
 
     board = cloneGrid(entry.board);
     if (isValidSavedGrid(entry.catFaces, n, (v) => v === null || typeof v === 'string')) {
       catFaces = cloneGrid(entry.catFaces);
     } else {
       catFaces = Array.from({ length: n }, () => new Array(n).fill(null));
+    }
+
+    if (Number.isFinite(savedLives) && savedLives >= 1 && savedLives <= MAX_LIVES) {
+      lives = Math.floor(savedLives);
     }
 
     const sec = Number(entry.elapsedSec);
@@ -2273,11 +2536,15 @@ body {
   }
 
   function initBoardForCurrentPuzzle(resumeEntry = null) {
+    clearPendingAnimations();
+    closeModal(modalGameOver);
     const n = currentPuzzle.size;
     board = Array.from({ length: n }, () => new Array(n).fill(0));
     catFaces = Array.from({ length: n }, () => new Array(n).fill(null));
     undoStack = [];
+    lives = MAX_LIVES;
     hasWon = false;
+    isGameOver = false;
     btnUndo.disabled = true;
     resetTimer();
 
@@ -2294,6 +2561,7 @@ body {
     }
 
     const restored = resumeEntry ? restoreInProgressEntry(resumeEntry, n) : false;
+    renderLives();
 
     buildBoardDOM();
     renderBoardState();
@@ -2359,6 +2627,7 @@ body {
     const cells = boardEl.children;
     for (let i = 0; i < cells.length; i++) {
       const cell = cells[i];
+      if (cell.classList.contains('mistake')) continue;
       const r = Number(cell.dataset.r);
       const c = Number(cell.dataset.c);
       const val = board[r][c];
@@ -2372,7 +2641,7 @@ body {
           markWrap.innerHTML = '';
         } else if (val === 1) {
           delete cell.dataset.catFace;
-          markWrap.innerHTML = '<span class="mark-x" aria-label="Excluded">✕</span>';
+          markWrap.innerHTML = `<span class="mark-x">${C.CHONKY_X_SVG}</span>`;
         } else if (val === 2) {
           cell.dataset.catFace = faceId;
           markWrap.innerHTML = C.getCatSvg(faceId);
@@ -2427,6 +2696,83 @@ body {
     }, 450);
   }
 
+  // --- Mistake & Game Over Flow ---
+  function restartCurrentLevelFresh() {
+    clearPendingAnimations();
+    closeModal(modalGameOver);
+    const key = getCurrentProgressKey();
+    if (key && Object.prototype.hasOwnProperty.call(progressStore.inProgress, key)) {
+      delete progressStore.inProgress[key];
+      saveProgressStore();
+    } else if (currentPuzzle && currentPuzzle.isRandom && progressStore.activeRandom !== null) {
+      progressStore.activeRandom = null;
+      saveProgressStore();
+    }
+    initBoardForCurrentPuzzle(null);
+  }
+
+  function handleGameOver() {
+    isGameOver = true;
+    stopTimer();
+    if (gameOverSkull) {
+      gameOverSkull.innerHTML = C.SKULL_CAT_SVG;
+    }
+    persistCurrentProgress();
+    openModal(modalGameOver);
+    gameOverTimer = setTimeout(() => {
+      gameOverTimer = null;
+      restartCurrentLevelFresh();
+    }, 1800);
+  }
+
+  function triggerWrongCatPlacement(r, c) {
+    const n = currentPuzzle.size;
+    const idx = r * n + c;
+    const cellEl = boardEl.children[idx];
+    if (!cellEl || cellEl.classList.contains('mistake')) return;
+
+    lives = Math.max(0, lives - 1);
+    renderLives(lives);
+    sfxConflict();
+
+    const used = collectUsedFaces(r, c);
+    const seedHint = ((currentPuzzle.seed || 0) + r * n + c) >>> 0;
+    const wrongFaceId = C.pickUnusedFaceId(used, seedHint);
+
+    cellEl.classList.add('mistake');
+    cellEl.dataset.val = 'mistake';
+    const markWrap = cellEl.firstElementChild;
+    markWrap.innerHTML =
+      `<div class="mistake-wrap">` +
+      `${C.getCatSvg(wrongFaceId)}` +
+      `${C.RED_X_OVERLAY_SVG}` +
+      `${C.SKULL_CAT_SVG}` +
+      `</div>`;
+
+    if (lives > 0) {
+      showToast(`Wrong spot! ${lives} ${lives === 1 ? 'life' : 'lives'} left`, 2200);
+    } else {
+      isGameOver = true;
+      stopTimer();
+      showToast('The Kitties ran away!!!', 2400);
+    }
+
+    const t = setTimeout(() => {
+      mistakeTimers.delete(t);
+      if (!cellEl.isConnected) return;
+      cellEl.classList.remove('mistake');
+      delete cellEl.dataset.val;
+      if (lives <= 0) {
+        handleGameOver();
+      } else {
+        board[r][c] = 1;
+        catFaces[r][c] = null;
+        renderBoardState();
+      }
+    }, 900);
+    mistakeTimers.add(t);
+  }
+
   // --- Pointer / Touch Interaction ---
   function getCellFromPoint(clientX, clientY) {
     const el = document.elementFromPoint(clientX, clientY);
@@ -2437,11 +2783,11 @@ body {
   }
 
   boardEl.addEventListener('pointerdown', (e) => {
-    if (hasWon) return;
+    if (hasWon || isGameOver) return;
     if (e.button !== undefined && e.button !== 0) return;
 
     const hit = getCellFromPoint(e.clientX, e.clientY);
-    if (!hit) return;
+    if (!hit || hit.el.classList.contains('mistake')) return;
 
     e.preventDefault();
     startTimer();
@@ -2515,6 +2861,12 @@ body {
     const { r, c } = ps.startCell;
     const prev = board[r][c];
     const next = (prev + 1) % 3;
+
+    if (next === 2 && currentPuzzle.solution[r] !== c) {
+      triggerWrongCatPlacement(r, c);
+      return;
+    }
+
     pushUndo(ps.snapshotBeforeDrag);
     board[r][c] = next;
 
@@ -2555,16 +2907,27 @@ body {
 
   btnRestart.addEventListener('click', () => {
     const hasAnyMark = board.some((row) => row.some((v) => v !== 0));
-    if (!hasAnyMark) return;
+    if (!hasAnyMark && lives === MAX_LIVES && mistakeTimers.size === 0) return;
+    clearPendingAnimations();
+    closeModal(modalGameOver);
     pushUndo(makeSnapshot());
     const n = currentPuzzle.size;
     board = Array.from({ length: n }, () => new Array(n).fill(0));
     catFaces = Array.from({ length: n }, () => new Array(n).fill(null));
+    lives = MAX_LIVES;
     hasWon = false;
+    isGameOver = false;
+    renderLives();
     sfxClear();
     renderBoardState();
     showToast('Board cleared');
   });
+
+  if (btnGameOverRestart) {
+    btnGameOverRestart.addEventListener('click', () => {
+      restartCurrentLevelFresh();
+    });
+  }
 
   btnHint.addEventListener('click', () => {
     if (hasWon) return;
