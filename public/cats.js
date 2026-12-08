@@ -338,18 +338,34 @@
 
   const CHONKY_X_SVG =
     '<svg class="mark-x-svg" viewBox="0 0 100 100" aria-label="Excluded">' +
-    '<line x1="24" y1="24" x2="76" y2="76" stroke="currentColor" stroke-width="24" stroke-linecap="round"/>' +
-    '<line x1="76" y1="24" x2="24" y2="76" stroke="currentColor" stroke-width="24" stroke-linecap="round"/>' +
+    '<line x1="24" y1="24" x2="76" y2="76" stroke="currentColor" stroke-width="26" stroke-linecap="round"/>' +
+    '<line x1="76" y1="24" x2="24" y2="76" stroke="currentColor" stroke-width="26" stroke-linecap="round"/>' +
     '</svg>';
 
+  const SILHOUETTE_MOTIFS = [
+    '<path d="M22 52 Q36 44 50 52 T78 52 M24 68 Q38 60 52 68 T76 68" fill="none" stroke="rgba(0,0,0,0.12)" stroke-width="5" stroke-linecap="round"/>',
+    '<circle cx="62" cy="64" r="9" fill="rgba(0,0,0,0.12)"/><circle cx="51" cy="52" r="4" fill="rgba(0,0,0,0.12)"/><circle cx="62" cy="49" r="4" fill="rgba(0,0,0,0.12)"/><circle cx="72" cy="54" r="4" fill="rgba(0,0,0,0.12)"/>',
+    '<circle cx="34" cy="62" r="10" fill="none" stroke="rgba(0,0,0,0.12)" stroke-width="5"/><circle cx="66" cy="62" r="10" fill="none" stroke="rgba(0,0,0,0.12)" stroke-width="5"/>',
+    '<polygon points="32,48 44,68 20,68" fill="rgba(0,0,0,0.11)"/><polygon points="56,48 68,68 44,68" fill="rgba(0,0,0,0.11)"/><polygon points="74,48 84,68 64,68" fill="rgba(0,0,0,0.11)"/>',
+    '<path d="M26 70 Q38 44 74 44 Q64 72 26 70 Z" fill="rgba(0,0,0,0.12)"/>',
+    '<polygon points="50,38 68,58 50,78 32,58" fill="none" stroke="rgba(0,0,0,0.12)" stroke-width="5"/>',
+    '<path d="M50 38 L55 52 L70 52 L58 61 L62 75 L50 66 L38 75 L42 61 L30 52 L45 52 Z" fill="rgba(0,0,0,0.11)"/>',
+    '<circle cx="50" cy="58" r="15" fill="rgba(0,0,0,0.1)"/>',
+    '<circle cx="50" cy="62" r="13" fill="rgba(0,0,0,0.11)"/><circle cx="50" cy="44" r="4.5" fill="rgba(0,0,0,0.11)"/>',
+    '<circle cx="36" cy="52" r="7" fill="rgba(0,0,0,0.11)"/><circle cx="64" cy="66" r="7" fill="rgba(0,0,0,0.11)"/>',
+    '<path d="M24 72 L72 34 M42 78 L80 48" stroke="rgba(0,0,0,0.11)" stroke-width="6" stroke-linecap="round"/>',
+    '<rect x="34" y="44" width="32" height="28" rx="8" fill="none" stroke="rgba(0,0,0,0.12)" stroke-width="5"/>',
+    '<path d="M50 42 V74 M34 58 H66" stroke="rgba(0,0,0,0.12)" stroke-width="6" stroke-linecap="round"/>',
+  ];
+
   function getRegionSilhouetteSvg(regIdx) {
+    const motif = SILHOUETTE_MOTIFS[regIdx % SILHOUETTE_MOTIFS.length];
     return (
       '<svg class="tray-silhouette" viewBox="0 0 100 100" aria-hidden="true">' +
-      `<path d="M18 45 L14 14 L42 29 Z" fill="var(--reg-${regIdx})" stroke="var(--reg-${regIdx})" stroke-width="5" stroke-linejoin="round"/>` +
-      `<path d="M82 45 L86 14 L58 29 Z" fill="var(--reg-${regIdx})" stroke="var(--reg-${regIdx})" stroke-width="5" stroke-linejoin="round"/>` +
-      `<ellipse cx="50" cy="57" rx="37" ry="31" fill="var(--reg-${regIdx})"/>` +
-      '<path d="M26 56 Q34 49 42 56 M58 56 Q66 49 74 56" fill="none" stroke="rgba(255,255,255,0.38)" stroke-width="4" stroke-linecap="round"/>' +
-      '<circle cx="50" cy="65" r="4" fill="rgba(255,255,255,0.35)"/>' +
+      `<path d="M18 46 L14 14 L42 30 Z" fill="var(--reg-${regIdx})" stroke="var(--reg-${regIdx})" stroke-width="6" stroke-linejoin="round"/>` +
+      `<path d="M82 46 L86 14 L58 30 Z" fill="var(--reg-${regIdx})" stroke="var(--reg-${regIdx})" stroke-width="6" stroke-linejoin="round"/>` +
+      `<ellipse cx="50" cy="58" rx="38" ry="31" fill="var(--reg-${regIdx})"/>` +
+      motif +
       '</svg>'
     );
   }
