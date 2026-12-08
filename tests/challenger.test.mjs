@@ -764,25 +764,36 @@ test('6. 3-lives system, wrong-cat red-X/skull animation, game-over restart, cho
       boardEl.dispatchEvent(new PointerEvent('pointerdown', { pointerId: 1, clientX: x, clientY: y, button: 0, bubbles: true }));
       boardEl.dispatchEvent(new PointerEvent('pointerup', { pointerId: 1, clientX: x, clientY: y, button: 0, bubbles: true }));
 
-      // Find an inner cell edge that is NOT a region boundary
-      let nonBoundaryBorderWidth = null;
-      for (const el of boardEl.querySelectorAll('.cell')) {
-        if (!el.classList.contains('b-right') && Number(el.dataset.c) < 5) {
-          nonBoundaryBorderWidth = getComputedStyle(el).borderRightWidth;
-          break;
-        }
-      }
+      // Verify borderless rounded-square tiles (no black borders between colors) & light/dark gap space
+      const firstCell = boardEl.querySelector('.cell');
+      const boundaryCell = boardEl.querySelector('.cell.b-right') || firstCell;
+      const themeA = document.documentElement.dataset.theme;
+      const bgA = getComputedStyle(boardEl).backgroundColor;
+      const boardGap = getComputedStyle(boardEl).gap;
+      const cellRadius = getComputedStyle(firstCell).borderRadius;
+      const boundaryBorderWidth = getComputedStyle(boundaryCell).borderRightWidth;
+
+      document.getElementById('btnTheme').click();
+      const themeB = document.documentElement.dataset.theme;
+      const bgB = getComputedStyle(boardEl).backgroundColor;
 
       return {
         lives: document.getElementById('livesDisplay').dataset.lives,
         hasChonkyXSvg: Boolean(cell.querySelector('svg.mark-x-svg')),
-        nonBoundaryBorderWidth,
+        boundaryBorderWidth,
+        cellRadius,
+        boardGap,
+        themes: { [themeA]: bgA, [themeB]: bgB },
       };
     })()`);
 
     assert.equal(uiCheck.lives, '3');
     assert.equal(uiCheck.hasChonkyXSvg, true);
-    assert.equal(uiCheck.nonBoundaryBorderWidth, '0px');
+    assert.equal(uiCheck.boundaryBorderWidth, '0px');
+    assert.notEqual(uiCheck.cellRadius, '0px');
+    assert.notEqual(uiCheck.boardGap, '0px');
+    assert.equal(uiCheck.themes.light, 'rgb(255, 255, 255)');
+    assert.equal(uiCheck.themes.dark, 'rgb(8, 8, 10)');
 
     // Place 1st wrong cat -> immediate red-X + cat skull animation & lives drops to 2
     const mistake1 = await edge.evaluate(`(() => {

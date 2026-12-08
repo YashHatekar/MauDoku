@@ -14,6 +14,9 @@
   const timerEl = document.getElementById('timerDisplay');
   const toastEl = document.getElementById('toast');
   const btnAutoX = document.getElementById('btnAutoX');
+  const btnTheme = document.getElementById('btnTheme');
+  const iconMoon = document.getElementById('iconMoon');
+  const iconSun = document.getElementById('iconSun');
   const btnSound = document.getElementById('btnSound');
   const iconSoundOn = document.getElementById('iconSoundOn');
   const iconSoundOff = document.getElementById('iconSoundOff');
@@ -86,12 +89,15 @@
         ? obj.solved
         : {};
 
+    const theme = obj.theme === 'dark' || obj.theme === 'light' ? obj.theme : null;
+
     return {
       difficulty,
       levelByDiff,
       solved,
       sound: typeof obj.sound === 'boolean' ? obj.sound : true,
       autoX: forceAutoX ? true : typeof obj.autoX === 'boolean' ? obj.autoX : true,
+      theme,
       seenHelp: typeof obj.seenHelp === 'boolean' ? obj.seenHelp : false,
     };
   }
@@ -975,11 +981,41 @@
     });
   });
 
-  // Auto-X & Sound toggles
+  // Auto-X, Theme & Sound toggles
+  function getEffectiveTheme() {
+    if (saved.theme === 'dark' || saved.theme === 'light') return saved.theme;
+    return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+      ? 'dark'
+      : 'light';
+  }
+
+  function applyTheme() {
+    const mode = getEffectiveTheme();
+    document.documentElement.dataset.theme = mode;
+    if (iconMoon && iconSun) {
+      iconMoon.classList.toggle('hidden', mode === 'dark');
+      iconSun.classList.toggle('hidden', mode !== 'dark');
+    }
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) {
+      metaTheme.setAttribute('content', mode === 'dark' ? '#111014' : '#FFFBF5');
+    }
+  }
+
   function syncHeaderToggles() {
     btnAutoX.setAttribute('aria-pressed', String(saved.autoX));
     iconSoundOn.classList.toggle('hidden', !saved.sound);
     iconSoundOff.classList.toggle('hidden', saved.sound);
+    applyTheme();
+  }
+
+  if (btnTheme) {
+    btnTheme.addEventListener('click', () => {
+      saved.theme = getEffectiveTheme() === 'dark' ? 'light' : 'dark';
+      saveState();
+      applyTheme();
+      if (saved.sound) sfxMarkX();
+    });
   }
 
   btnAutoX.addEventListener('click', () => {
