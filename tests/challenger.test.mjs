@@ -403,6 +403,10 @@ test('2. Legacy mewdoku_state_v1 migration, explicit autoX: false persistence, a
       hard: 300,
       ultra: 1,
       master: 1,
+      grand: 1,
+      legend: 1,
+      mythic: 1,
+      cosmic: 1,
     });
     assert.equal(migrated.stored.sound, false);
     assert.deepEqual(migrated.stored.solved, { 'normal-1': 19 });

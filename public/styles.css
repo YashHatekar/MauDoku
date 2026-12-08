@@ -15,7 +15,7 @@
   --shadow: 0 8px 28px rgba(61, 44, 46, 0.08);
   --font: -apple-system, BlinkMacSystemFont, "SF Pro Rounded", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
 
-  /* 9 distinct cozy pastel region colors */
+  /* 13 distinct cozy pastel region colors */
   --reg-0: #FFD6D6; /* Blush Pink */
   --reg-1: #FFE4B8; /* Warm Apricot */
   --reg-2: #FFF5B8; /* Buttercream */
@@ -25,6 +25,10 @@
   --reg-6: #F9D2F0; /* Rose Lilac */
   --reg-7: #C9F0EB; /* Seafoam */
   --reg-8: #E6F0C2; /* Soft Olive */
+  --reg-9: #F5DCC3; /* Soft Peach Sand */
+  --reg-10: #D4DEFF; /* Periwinkle Mist */
+  --reg-11: #FAD4DE; /* Cotton Candy */
+  --reg-12: #D8F5E8; /* Glacier Mint */
 }
 
 *,
@@ -399,6 +403,10 @@ body {
 .cell[data-reg="6"] { background-color: var(--reg-6); }
 .cell[data-reg="7"] { background-color: var(--reg-7); }
 .cell[data-reg="8"] { background-color: var(--reg-8); }
+.cell[data-reg="9"] { background-color: var(--reg-9); }
+.cell[data-reg="10"] { background-color: var(--reg-10); }
+.cell[data-reg="11"] { background-color: var(--reg-11); }
+.cell[data-reg="12"] { background-color: var(--reg-12); }
 
 /* Thick region boundaries */
 .cell.b-top    { border-top: 2.5px solid var(--ink); }
@@ -431,14 +439,44 @@ body {
   filter: drop-shadow(0 1px 0 rgba(255, 255, 255, 0.45));
 }
 
-.board[data-size="9"] .cell-mark {
-  width: 78%;
-  height: 78%;
+.board[data-size="9"] .cell-mark,
+.board[data-size="10"] .cell-mark,
+.board[data-size="11"] .cell-mark {
+  width: 80%;
+  height: 80%;
 }
 
-.board[data-size="9"] .mark-x {
-  width: 70%;
-  height: 70%;
+.board[data-size="12"] .cell-mark,
+.board[data-size="13"] .cell-mark {
+  width: 86%;
+  height: 86%;
+}
+
+.board[data-size="10"] .cell.b-top,
+.board[data-size="11"] .cell.b-top { border-top-width: 2px; }
+.board[data-size="10"] .cell.b-right,
+.board[data-size="11"] .cell.b-right { border-right-width: 2px; }
+.board[data-size="10"] .cell.b-bottom,
+.board[data-size="11"] .cell.b-bottom { border-bottom-width: 2px; }
+.board[data-size="10"] .cell.b-left,
+.board[data-size="11"] .cell.b-left { border-left-width: 2px; }
+
+.board[data-size="12"] .cell.b-top,
+.board[data-size="13"] .cell.b-top { border-top-width: 1.75px; }
+.board[data-size="12"] .cell.b-right,
+.board[data-size="13"] .cell.b-right { border-right-width: 1.75px; }
+.board[data-size="12"] .cell.b-bottom,
+.board[data-size="13"] .cell.b-bottom { border-bottom-width: 1.75px; }
+.board[data-size="12"] .cell.b-left,
+.board[data-size="13"] .cell.b-left { border-left-width: 1.75px; }
+
+.board[data-size="9"] .mark-x,
+.board[data-size="10"] .mark-x,
+.board[data-size="11"] .mark-x,
+.board[data-size="12"] .mark-x,
+.board[data-size="13"] .mark-x {
+  width: 72%;
+  height: 72%;
 }
 
 .mark-cat {

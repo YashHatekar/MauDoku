@@ -261,6 +261,54 @@
         '<circle cx="50" cy="87" r="1.3" fill="#3D2C2E"/>' +
         '</svg>',
     },
+    {
+      id: 'bengal',
+      name: 'Bengal',
+      svg:
+        '<svg class="mark-cat" viewBox="0 0 100 100" data-cat-face="bengal" aria-label="Bengal cat">' +
+        '<path d="M18 44 L14 13 L42 29 Z" fill="#D99B4E" stroke="#3D2C2E" stroke-width="3.5" stroke-linejoin="round"/>' +
+        '<path d="M82 44 L86 13 L58 29 Z" fill="#D99B4E" stroke="#3D2C2E" stroke-width="3.5" stroke-linejoin="round"/>' +
+        '<path d="M22 37 L20 21 L36 30 Z" fill="#F3D1A0"/>' +
+        '<path d="M78 37 L80 21 L64 30 Z" fill="#F3D1A0"/>' +
+        '<ellipse cx="50" cy="56" rx="36" ry="30" fill="#D99B4E" stroke="#3D2C2E" stroke-width="3.5"/>' +
+        '<circle cx="32" cy="36" r="3.5" fill="#6E441F"/>' +
+        '<circle cx="50" cy="33" r="3.8" fill="#6E441F"/>' +
+        '<circle cx="68" cy="36" r="3.5" fill="#6E441F"/>' +
+        '<circle cx="22" cy="58" r="3.2" fill="#6E441F"/>' +
+        '<circle cx="78" cy="58" r="3.2" fill="#6E441F"/>' +
+        '<ellipse cx="50" cy="66" rx="14" ry="10" fill="#FFF4E2"/>' +
+        '<ellipse cx="36" cy="51" rx="5.2" ry="5.2" fill="#77B955" stroke="#3D2C2E" stroke-width="2"/>' +
+        '<ellipse cx="64" cy="51" rx="5.2" ry="5.2" fill="#77B955" stroke="#3D2C2E" stroke-width="2"/>' +
+        '<ellipse cx="36" cy="51" rx="1.8" ry="3.4" fill="#2D2224"/>' +
+        '<ellipse cx="64" cy="51" rx="1.8" ry="3.4" fill="#2D2224"/>' +
+        '<circle cx="34.5" cy="49.2" r="1.2" fill="#FFFBF5"/>' +
+        '<circle cx="62.5" cy="49.2" r="1.2" fill="#FFFBF5"/>' +
+        '<polygon points="46,60 54,60 50,64" fill="#B55240"/>' +
+        '<path d="M43 68 Q50 73 50 64 Q50 73 57 68" fill="none" stroke="#3D2C2E" stroke-width="2.6" stroke-linecap="round"/>' +
+        '</svg>',
+    },
+    {
+      id: 'ragdoll',
+      name: 'Ragdoll',
+      svg:
+        '<svg class="mark-cat" viewBox="0 0 100 100" data-cat-face="ragdoll" aria-label="Ragdoll cat">' +
+        '<path d="M18 45 L14 14 L43 29 Z" fill="#8C7A74" stroke="#3D2C2E" stroke-width="3.2" stroke-linejoin="round"/>' +
+        '<path d="M82 45 L86 14 L57 29 Z" fill="#8C7A74" stroke="#3D2C2E" stroke-width="3.2" stroke-linejoin="round"/>' +
+        '<ellipse cx="50" cy="56" rx="37" ry="31" fill="#FCF9F4" stroke="#3D2C2E" stroke-width="3.2"/>' +
+        '<path d="M16 48 Q26 28 45 34 Q42 52 24 58 Z" fill="#A6958E" opacity="0.85"/>' +
+        '<path d="M84 48 Q74 28 55 34 Q58 52 76 58 Z" fill="#A6958E" opacity="0.85"/>' +
+        '<circle cx="36" cy="52" r="5.5" fill="#5CB8F6" stroke="#2D4A6B" stroke-width="1.8"/>' +
+        '<circle cx="64" cy="52" r="5.5" fill="#5CB8F6" stroke="#2D4A6B" stroke-width="1.8"/>' +
+        '<circle cx="36.5" cy="52" r="2.3" fill="#1D324D"/>' +
+        '<circle cx="64.5" cy="52" r="2.3" fill="#1D324D"/>' +
+        '<circle cx="34.7" cy="50.2" r="1.4" fill="#FFFFFF"/>' +
+        '<circle cx="62.7" cy="50.2" r="1.4" fill="#FFFFFF"/>' +
+        '<ellipse cx="26" cy="63" rx="5.5" ry="3.2" fill="#F4A29E" opacity="0.65"/>' +
+        '<ellipse cx="74" cy="63" rx="5.5" ry="3.2" fill="#F4A29E" opacity="0.65"/>' +
+        '<polygon points="46,60 54,60 50,64" fill="#F2949C"/>' +
+        '<path d="M43 68 Q50 74 50 64 Q50 74 57 68" fill="none" stroke="#3D2C2E" stroke-width="2.5" stroke-linecap="round"/>' +
+        '</svg>',
+    },
   ];
 
   const FACE_BY_ID = new Map(CAT_FACES.map((face) => [face.id, face]));

@@ -45,7 +45,16 @@
 
   // Persistent state
   function buildDefaultLevelByDiff() {
-    return { normal: 1, hard: 1, ultra: 1, master: 1 };
+    return {
+      normal: 1,
+      hard: 1,
+      ultra: 1,
+      master: 1,
+      grand: 1,
+      legend: 1,
+      mythic: 1,
+      cosmic: 1,
+    };
   }
 
   function sanitizeSavedState(rawObj, forceAutoX) {

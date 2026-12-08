@@ -14,6 +14,10 @@
     hard: { id: 'hard', label: 'Hard', size: 7, levels: 300, seedBase: 20000 },
     ultra: { id: 'ultra', label: 'Ultra', size: 8, levels: 300, seedBase: 30000 },
     master: { id: 'master', label: 'Master', size: 9, levels: 300, seedBase: 40000 },
+    grand: { id: 'grand', label: 'Grand', size: 10, levels: 300, seedBase: 50000 },
+    legend: { id: 'legend', label: 'Legend', size: 11, levels: 300, seedBase: 60000 },
+    mythic: { id: 'mythic', label: 'Mythic', size: 12, levels: 300, seedBase: 70000 },
+    cosmic: { id: 'cosmic', label: 'Cosmic', size: 13, levels: 300, seedBase: 80000 },
   };
 
   // Seeded PRNG (Mulberry32)
@@ -162,78 +166,103 @@
   }
 
   /**
-   * Exact solver using MRV (Minimum Remaining Values) over regions.
+   * Exact solver using bitmask MRV (Minimum Remaining Values) over regions.
    * Stops once `maxSolutions` are found.
    * Returns array of solutions, where each solution is an array `cols[row] = col`.
    */
   function solvePuzzle(regions, maxSolutions = 2) {
     const n = regions.length;
-    const regionCells = Array.from({ length: n }, () => []);
+    const regR = Array.from({ length: n }, () => []);
+    const regC = Array.from({ length: n }, () => []);
     for (let r = 0; r < n; r++) {
       for (let c = 0; c < n; c++) {
-        regionCells[regions[r][c]].push([r, c]);
+        const reg = regions[r][c];
+        regR[reg].push(r);
+        regC[reg].push(c);
       }
     }
 
-    const rowUsed = new Array(n).fill(false);
-    const colUsed = new Array(n).fill(false);
-    const regUsed = new Array(n).fill(false);
-    const placedColByRow = new Array(n).fill(-1);
+    const regLen = regR.map((a) => a.length);
+    let rowMask = 0;
+    let colMask = 0;
+    let regMask = 0;
+    const placedColByRow = new Int8Array(n).fill(-1);
     const solutions = [];
-
-    function canPlace(r, c) {
-      if (rowUsed[r] || colUsed[c]) return false;
-      if (r > 0 && placedColByRow[r - 1] !== -1 && Math.abs(placedColByRow[r - 1] - c) <= 1) {
-        return false;
-      }
-      if (r < n - 1 && placedColByRow[r + 1] !== -1 && Math.abs(placedColByRow[r + 1] - c) <= 1) {
-        return false;
-      }
-      return true;
-    }
 
     function backtrack(placedCount) {
       if (solutions.length >= maxSolutions) return;
       if (placedCount === n) {
-        solutions.push(placedColByRow.slice());
+        solutions.push(Array.from(placedColByRow));
         return;
       }
 
-      // MRV: pick unplaced region with fewest valid cells
+      // MRV: pick unplaced region with fewest valid cells (zero-allocation scan)
       let bestReg = -1;
-      let bestCells = null;
-      let bestCount = Infinity;
+      let bestCount = 9999;
 
       for (let reg = 0; reg < n; reg++) {
-        if (regUsed[reg]) continue;
-        const valid = [];
-        for (const [r, c] of regionCells[reg]) {
-          if (canPlace(r, c)) valid.push([r, c]);
+        if ((regMask & (1 << reg)) !== 0) continue;
+        const rs = regR[reg];
+        const cs = regC[reg];
+        const len = regLen[reg];
+        let cnt = 0;
+        for (let i = 0; i < len; i++) {
+          const r = rs[i];
+          if ((rowMask & (1 << r)) !== 0) continue;
+          const c = cs[i];
+          if ((colMask & (1 << c)) !== 0) continue;
+          if (r > 0) {
+            const pc = placedColByRow[r - 1];
+            if (pc !== -1 && (pc - c <= 1 && c - pc <= 1)) continue;
+          }
+          if (r < n - 1) {
+            const nc = placedColByRow[r + 1];
+            if (nc !== -1 && (nc - c <= 1 && c - nc <= 1)) continue;
+          }
+          cnt++;
+          if (cnt >= bestCount) break;
         }
-        if (valid.length === 0) return; // Dead end
-        if (valid.length < bestCount) {
-          bestCount = valid.length;
+        if (cnt === 0) return; // Dead end
+        if (cnt < bestCount) {
+          bestCount = cnt;
           bestReg = reg;
-          bestCells = valid;
           if (bestCount === 1) break;
         }
       }
 
-      regUsed[bestReg] = true;
-      for (const [r, c] of bestCells) {
-        rowUsed[r] = true;
-        colUsed[c] = true;
+      regMask |= 1 << bestReg;
+      const rs = regR[bestReg];
+      const cs = regC[bestReg];
+      const len = regLen[bestReg];
+
+      for (let i = 0; i < len; i++) {
+        const r = rs[i];
+        if ((rowMask & (1 << r)) !== 0) continue;
+        const c = cs[i];
+        if ((colMask & (1 << c)) !== 0) continue;
+        if (r > 0) {
+          const pc = placedColByRow[r - 1];
+          if (pc !== -1 && (pc - c <= 1 && c - pc <= 1)) continue;
+        }
+        if (r < n - 1) {
+          const nc = placedColByRow[r + 1];
+          if (nc !== -1 && (nc - c <= 1 && c - nc <= 1)) continue;
+        }
+
+        rowMask |= 1 << r;
+        colMask |= 1 << c;
         placedColByRow[r] = c;
 
         backtrack(placedCount + 1);
 
         placedColByRow[r] = -1;
-        colUsed[c] = false;
-        rowUsed[r] = false;
+        colMask &= ~(1 << c);
+        rowMask &= ~(1 << r);
 
         if (solutions.length >= maxSolutions) break;
       }
-      regUsed[bestReg] = false;
+
+      regMask &= ~(1 << bestReg);
     }
 
     backtrack(0);
@@ -314,7 +343,9 @@
       const regions = growRegions(n, solutionCols, rng);
 
       // Iteratively eliminate alternate solutions by nudging region boundaries
-      for (let refine = 0; refine < 60; refine++) {
+      const maxRefine = n <= 9 ? 60 : n * 35;
+      const maxSingletons = n <= 9 ? 1 : Math.floor(n / 4);
+      for (let refine = 0; refine < maxRefine; refine++) {
         const solutions = solvePuzzle(regions, 2);
         if (solutions.length === 1) {
           // Verify region sizes aren't overly trivial (too many 1-cell regions)
@@ -325,7 +356,6 @@
             }
           }
           const singletons = sizes.filter((s) => s === 1).length;
-          const maxSingletons = n === 6 ? 1 : 1;
           if (singletons > maxSingletons && attempts < maxAttempts - 20) {
             break; // Try another board for richer puzzle shapes
           }
@@ -384,6 +414,35 @@
           regions[r][c] = neighborRegs[0];
           tweaked = true;
           break;
+        }
+
+        if (!tweaked && n >= 10) {
+          // Fallback for larger boards: nudge any non-solution boundary cell belonging to a region in diffCells
+          const targetRegs = new Set(diffCells.map(([r, c]) => regions[r][c]));
+          const candidates = [];
+          for (let r = 0; r < n; r++) {
+            for (let c = 0; c < n; c++) {
+              if (solutionCols[r] === c) continue;
+              const reg = regions[r][c];
+              if (!targetRegs.has(reg)) continue;
+              for (const [dr, dc] of dirs) {
+                const nr = r + dr;
+                const nc = c + dc;
+                if (nr >= 0 && nr < n && nc >= 0 && nc < n && regions[nr][nc] !== reg) {
+                  candidates.push([r, c, regions[nr][nc]]);
+                  break;
+                }
+              }
+            }
+          }
+          shuffle(candidates, rng);
+          for (const [r, c, nReg] of candidates) {
+            if (staysConnectedWithout(regions, regions[r][c], r, c)) {
+              regions[r][c] = nReg;
+              tweaked = true;
+              break;
+            }
+          }
         }
 
         if (!tweaked) break;

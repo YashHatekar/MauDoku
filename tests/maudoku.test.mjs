@@ -130,15 +130,15 @@ test('R4: All 930 static levels generate promptly, have 4-connected regions, uni
   }
 
   const elapsedMs = performance.now() - startMs;
-  assert.equal(totalChecked, 930);
-  assert.ok(elapsedMs < 15000, `930-level generation+solve took too long: ${elapsedMs.toFixed(1)} ms`);
+  assert.equal(totalChecked, 2130);
+  assert.ok(elapsedMs < 60000, `2130-level generation+solve took too long: ${elapsedMs.toFixed(1)} ms`);
 });
 
-test('R2: Cat face catalog provides >= 9 distinct self-contained SVGs with no static IDs', () => {
+test('R2: Cat face catalog provides >= 13 distinct self-contained SVGs with no static IDs', () => {
   const { CAT_FACES, getCatSvg, pickUnusedFaceId } = catsApi;
 
-  assert.ok(CAT_FACES.length >= 9, `Expected >= 9 cat faces, got ${CAT_FACES.length}`);
-  assert.equal(CAT_FACES.length, 12);
+  assert.ok(CAT_FACES.length >= 13, `Expected >= 13 cat faces, got ${CAT_FACES.length}`);
+  assert.equal(CAT_FACES.length, 14);
 
   const ids = new Set();
   const svgs = new Set();
