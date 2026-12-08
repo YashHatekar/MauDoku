@@ -1,0 +1,19 @@
+{
+  "name": "MauDoku — Cozy Cat Logic Puzzle",
+  "short_name": "MauDoku",
+  "description": "Ad-free, OS-independent cat placement logic puzzle game.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#FFFBF5",
+  "theme_color": "#FFFBF5",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,0 +1,2661 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="MauDoku" />
+  <meta name="theme-color" content="#FFFBF5" />
+  <title>MauDoku — Cozy Cat Logic Puzzle</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4Ij4KICA8cmVjdCB3aWR0aD0iMTI4IiBoZWlnaHQ9IjEyOCIgcng9IjMwIiBmaWxsPSIjRkZFOEQ2Ii8+CiAgPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTQsIDE2KSI+CiAgICA8IS0tIEVhcnMgLS0+CiAgICA8cGF0aCBkPSJNMTggNDYgTDE0IDE0IEw0MiAzMCBaIiBmaWxsPSIjM0QyQzJFIiBzdHJva2U9IiMzRDJDMkUiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgogICAgPHBhdGggZD0iTTgyIDQ2IEw4NiAxNCBMNTggMzAgWiIgZmlsbD0iIzNEMkMyRSIgc3Ryb2tlPSIjM0QyQzJFIiBzdHJva2Utd2lkdGg9IjUiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICAgIDxwYXRoIGQ9Ik0yMiA0MCBMMjAgMjIgTDM3IDMyIFoiIGZpbGw9IiNGNEEyOUUiLz4KICAgIDxwYXRoIGQ9Ik03OCA0MCBMODAgMjIgTDYzIDMyIFoiIGZpbGw9IiNGNEEyOUUiLz4KICAgIDwhLS0gSGVhZCAtLT4KICAgIDxlbGxpcHNlIGN4PSI1MCIgY3k9IjU4IiByeD0iMzgiIHJ5PSIzMiIgZmlsbD0iIzNEMkMyRSIvPgogICAgPCEtLSBDaGVla3MgLS0+CiAgICA8ZWxsaXBzZSBjeD0iMjciIGN5PSI2NCIgcng9IjYiIHJ5PSIzLjUiIGZpbGw9IiNGNEEyOUUiIG9wYWNpdHk9IjAuNyIvPgogICAgPGVsbGlwc2UgY3g9IjczIiBjeT0iNjQiIHJ4PSI2IiByeT0iMy41IiBmaWxsPSIjRjRBMjlFIiBvcGFjaXR5PSIwLjciLz4KICAgIDwhLS0gRXllcyAtLT4KICAgIDxjaXJjbGUgY3g9IjM1IiBjeT0iNTQiIHI9IjQuOCIgZmlsbD0iI0ZGRkJGNSIvPgogICAgPGNpcmNsZSBjeD0iNjUiIGN5PSI1NCIgcj0iNC44IiBmaWxsPSIjRkZGQkY1Ii8+CiAgICA8Y2lyY2xlIGN4PSIzNi41IiBjeT0iNTIuNSIgcj0iMS44IiBmaWxsPSIjM0QyQzJFIi8+CiAgICA8Y2lyY2xlIGN4PSI2Ni41IiBjeT0iNTIuNSIgcj0iMS44IiBmaWxsPSIjM0QyQzJFIi8+CiAgICA8IS0tIE5vc2UgJiBNb3V0aCAtLT4KICAgIDxwb2x5Z29uIHBvaW50cz0iNDYsNjEgNTQsNjEgNTAsNjUiIGZpbGw9IiNGNEEyOUUiLz4KICAgIDxwYXRoIGQ9Ik00MyA2OCBRNTAgNzQgNTAgNjUgUTUwIDc0IDU3IDY4IiBmaWxsPSJub25lIiBzdHJva2U9IiNGRkZCRjUiIHN0cm9rZS13aWR0aD0iMi44IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICAgIDwhLS0gV2hpc2tlcnMgLS0+CiAgICA8bGluZSB4MT0iOCIgeTE9IjU4IiB4Mj0iMjIiIHkyPSI2MCIgc3Ryb2tlPSIjM0QyQzJFIiBzdHJva2Utd2lkdGg9IjIuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgICA8bGluZSB4MT0iOSIgeTE9IjY3IiB4Mj0iMjIiIHkyPSI2NiIgc3Ryb2tlPSIjM0QyQzJFIiBzdHJva2Utd2lkdGg9IjIuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgICA8bGluZSB4MT0iOTIiIHkxPSI1OCIgeDI9Ijc4IiB5Mj0iNjAiIHN0cm9rZT0iIzNEMkMyRSIgc3Ryb2tlLXdpZHRoPSIyLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogICAgPGxpbmUgeDE9IjkxIiB5MT0iNjciIHgyPSI3OCIgeTI9IjY2IiBzdHJva2U9IiMzRDJDMkUiIHN0cm9rZS13aWR0aD0iMi41IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8L2c+Cjwvc3ZnPgo=" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4Ij4KICA8cmVjdCB3aWR0aD0iMTI4IiBoZWlnaHQ9IjEyOCIgcng9IjMwIiBmaWxsPSIjRkZFOEQ2Ii8+CiAgPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTQsIDE2KSI+CiAgICA8IS0tIEVhcnMgLS0+CiAgICA8cGF0aCBkPSJNMTggNDYgTDE0IDE0IEw0MiAzMCBaIiBmaWxsPSIjM0QyQzJFIiBzdHJva2U9IiMzRDJDMkUiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgogICAgPHBhdGggZD0iTTgyIDQ2IEw4NiAxNCBMNTggMzAgWiIgZmlsbD0iIzNEMkMyRSIgc3Ryb2tlPSIjM0QyQzJFIiBzdHJva2Utd2lkdGg9IjUiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICAgIDxwYXRoIGQ9Ik0yMiA0MCBMMjAgMjIgTDM3IDMyIFoiIGZpbGw9IiNGNEEyOUUiLz4KICAgIDxwYXRoIGQ9Ik03OCA0MCBMODAgMjIgTDYzIDMyIFoiIGZpbGw9IiNGNEEyOUUiLz4KICAgIDwhLS0gSGVhZCAtLT4KICAgIDxlbGxpcHNlIGN4PSI1MCIgY3k9IjU4IiByeD0iMzgiIHJ5PSIzMiIgZmlsbD0iIzNEMkMyRSIvPgogICAgPCEtLSBDaGVla3MgLS0+CiAgICA8ZWxsaXBzZSBjeD0iMjciIGN5PSI2NCIgcng9IjYiIHJ5PSIzLjUiIGZpbGw9IiNGNEEyOUUiIG9wYWNpdHk9IjAuNyIvPgogICAgPGVsbGlwc2UgY3g9IjczIiBjeT0iNjQiIHJ4PSI2IiByeT0iMy41IiBmaWxsPSIjRjRBMjlFIiBvcGFjaXR5PSIwLjciLz4KICAgIDwhLS0gRXllcyAtLT4KICAgIDxjaXJjbGUgY3g9IjM1IiBjeT0iNTQiIHI9IjQuOCIgZmlsbD0iI0ZGRkJGNSIvPgogICAgPGNpcmNsZSBjeD0iNjUiIGN5PSI1NCIgcj0iNC44IiBmaWxsPSIjRkZGQkY1Ii8+CiAgICA8Y2lyY2xlIGN4PSIzNi41IiBjeT0iNTIuNSIgcj0iMS44IiBmaWxsPSIjM0QyQzJFIi8+CiAgICA8Y2lyY2xlIGN4PSI2Ni41IiBjeT0iNTIuNSIgcj0iMS44IiBmaWxsPSIjM0QyQzJFIi8+CiAgICA8IS0tIE5vc2UgJiBNb3V0aCAtLT4KICAgIDxwb2x5Z29uIHBvaW50cz0iNDYsNjEgNTQsNjEgNTAsNjUiIGZpbGw9IiNGNEEyOUUiLz4KICAgIDxwYXRoIGQ9Ik00MyA2OCBRNTAgNzQgNTAgNjUgUTUwIDc0IDU3IDY4IiBmaWxsPSJub25lIiBzdHJva2U9IiNGRkZCRjUiIHN0cm9rZS13aWR0aD0iMi44IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICAgIDwhLS0gV2hpc2tlcnMgLS0+CiAgICA8bGluZSB4MT0iOCIgeTE9IjU4IiB4Mj0iMjIiIHkyPSI2MCIgc3Ryb2tlPSIjM0QyQzJFIiBzdHJva2Utd2lkdGg9IjIuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgICA8bGluZSB4MT0iOSIgeTE9IjY3IiB4Mj0iMjIiIHkyPSI2NiIgc3Ryb2tlPSIjM0QyQzJFIiBzdHJva2Utd2lkdGg9IjIuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgICA8bGluZSB4MT0iOTIiIHkxPSI1OCIgeDI9Ijc4IiB5Mj0iNjAiIHN0cm9rZT0iIzNEMkMyRSIgc3Ryb2tlLXdpZHRoPSIyLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogICAgPGxpbmUgeDE9IjkxIiB5MT0iNjciIHgyPSI3OCIgeTI9IjY2IiBzdHJva2U9IiMzRDJDMkUiIHN0cm9rZS13aWR0aD0iMi41IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8L2c+Cjwvc3ZnPgo=" />
+    <style>
+:root {
+  --bg: #FFFBF5;
+  --surface: #FFFFFF;
+  --surface-soft: #F7EFE5;
+  --ink: #3D2C2E;
+  --ink-muted: #7C6A6C;
+  --border-soft: #E8DDD1;
+  --accent: #E07A5F;
+  --accent-dark: #C8644A;
+  --accent-soft: #FDECE7;
+  --danger: #D94E4E;
+  --danger-bg: rgba(217, 78, 78, 0.22);
+  --success: #4F9A6A;
+  --radius: 16px;
+  --shadow: 0 8px 28px rgba(61, 44, 46, 0.08);
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Rounded", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+
+  /* 9 distinct cozy pastel region colors */
+  --reg-0: #FFD6D6; /* Blush Pink */
+  --reg-1: #FFE4B8; /* Warm Apricot */
+  --reg-2: #FFF5B8; /* Buttercream */
+  --reg-3: #D2F2D4; /* Mint Sage */
+  --reg-4: #CBE9FF; /* Sky Blue */
+  --reg-5: #DFD4FF; /* Lavender */
+  --reg-6: #F9D2F0; /* Rose Lilac */
+  --reg-7: #C9F0EB; /* Seafoam */
+  --reg-8: #E6F0C2; /* Soft Olive */
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font);
+  -webkit-font-smoothing: antialiased;
+  touch-action: manipulation;
+  overscroll-behavior: none;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.app-shell {
+  min-height: 100dvh;
+  max-width: 500px;
+  margin: 0 auto;
+  padding: max(12px, env(safe-area-inset-top)) 14px max(16px, env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Header */
+.top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.brand-icon {
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(61, 44, 46, 0.12);
+}
+
+.brand-name {
+  font-size: 1.3rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.icon-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  border: 1px solid var(--border-soft);
+  background: var(--surface);
+  color: var(--ink);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: transform 0.12s ease, background 0.15s ease;
+}
+
+.icon-btn:active {
+  transform: scale(0.93);
+}
+
+.icon-pill {
+  height: 38px;
+  padding: 0 12px;
+  border-radius: 12px;
+  border: 1px solid var(--border-soft);
+  background: var(--surface);
+  color: var(--ink-muted);
+  font-size: 0.82rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.icon-pill .pill-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--border-soft);
+  transition: background 0.15s ease;
+}
+
+.icon-pill[aria-pressed="true"] {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent-dark);
+}
+
+.icon-pill[aria-pressed="true"] .pill-dot {
+  background: var(--accent);
+}
+
+/* Difficulty Tabs */
+.difficulty-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 5px;
+  background: var(--surface-soft);
+  padding: 4px;
+  border-radius: 14px;
+}
+
+.diff-tab {
+  min-width: 0;
+  border: none;
+  background: transparent;
+  color: var(--ink-muted);
+  font-family: inherit;
+  font-size: 0.84rem;
+  font-weight: 700;
+  padding: 8px 4px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.16s ease;
+  white-space: nowrap;
+}
+
+.diff-tab .diff-size {
+  font-size: 0.72rem;
+  font-weight: 600;
+  opacity: 0.75;
+  margin-left: 2px;
+}
+
+@media (max-width: 420px) {
+  .diff-tab {
+    font-size: 0.78rem;
+    padding: 7px 2px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1px;
+    line-height: 1.15;
+  }
+
+  .diff-tab .diff-size {
+    margin-left: 0;
+    font-size: 0.68rem;
+  }
+}
+
+@media (max-width: 380px) {
+  .app-shell {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+
+  .top-bar {
+    gap: 6px;
+  }
+
+  .brand {
+    gap: 6px;
+    min-width: 0;
+  }
+
+  .brand-icon {
+    width: 28px;
+    height: 28px;
+  }
+
+  .brand-name {
+    font-size: 1.15rem;
+  }
+
+  .header-actions {
+    gap: 4px;
+    flex-shrink: 0;
+  }
+
+  .icon-btn {
+    width: 34px;
+    height: 34px;
+  }
+
+  .icon-pill {
+    height: 34px;
+    padding: 0 9px;
+    font-size: 0.78rem;
+    gap: 5px;
+  }
+}
+
+.diff-tab.active {
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 2px 8px rgba(61, 44, 46, 0.08);
+}
+
+/* Status Strip */
+.status-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.level-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border: 1px solid var(--border-soft);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 0.92rem;
+  font-weight: 800;
+  padding: 6px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.stat-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  padding: 6px 11px;
+  border-radius: 999px;
+  font-size: 0.86rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.mini-cat {
+  width: 16px;
+  height: 16px;
+  background: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4Ij4KICA8cmVjdCB3aWR0aD0iMTI4IiBoZWlnaHQ9IjEyOCIgcng9IjMwIiBmaWxsPSIjRkZFOEQ2Ii8+CiAgPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTQsIDE2KSI+CiAgICA8IS0tIEVhcnMgLS0+CiAgICA8cGF0aCBkPSJNMTggNDYgTDE0IDE0IEw0MiAzMCBaIiBmaWxsPSIjM0QyQzJFIiBzdHJva2U9IiMzRDJDMkUiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgogICAgPHBhdGggZD0iTTgyIDQ2IEw4NiAxNCBMNTggMzAgWiIgZmlsbD0iIzNEMkMyRSIgc3Ryb2tlPSIjM0QyQzJFIiBzdHJva2Utd2lkdGg9IjUiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICAgIDxwYXRoIGQ9Ik0yMiA0MCBMMjAgMjIgTDM3IDMyIFoiIGZpbGw9IiNGNEEyOUUiLz4KICAgIDxwYXRoIGQ9Ik03OCA0MCBMODAgMjIgTDYzIDMyIFoiIGZpbGw9IiNGNEEyOUUiLz4KICAgIDwhLS0gSGVhZCAtLT4KICAgIDxlbGxpcHNlIGN4PSI1MCIgY3k9IjU4IiByeD0iMzgiIHJ5PSIzMiIgZmlsbD0iIzNEMkMyRSIvPgogICAgPCEtLSBDaGVla3MgLS0+CiAgICA8ZWxsaXBzZSBjeD0iMjciIGN5PSI2NCIgcng9IjYiIHJ5PSIzLjUiIGZpbGw9IiNGNEEyOUUiIG9wYWNpdHk9IjAuNyIvPgogICAgPGVsbGlwc2UgY3g9IjczIiBjeT0iNjQiIHJ4PSI2IiByeT0iMy41IiBmaWxsPSIjRjRBMjlFIiBvcGFjaXR5PSIwLjciLz4KICAgIDwhLS0gRXllcyAtLT4KICAgIDxjaXJjbGUgY3g9IjM1IiBjeT0iNTQiIHI9IjQuOCIgZmlsbD0iI0ZGRkJGNSIvPgogICAgPGNpcmNsZSBjeD0iNjUiIGN5PSI1NCIgcj0iNC44IiBmaWxsPSIjRkZGQkY1Ii8+CiAgICA8Y2lyY2xlIGN4PSIzNi41IiBjeT0iNTIuNSIgcj0iMS44IiBmaWxsPSIjM0QyQzJFIi8+CiAgICA8Y2lyY2xlIGN4PSI2Ni41IiBjeT0iNTIuNSIgcj0iMS44IiBmaWxsPSIjM0QyQzJFIi8+CiAgICA8IS0tIE5vc2UgJiBNb3V0aCAtLT4KICAgIDxwb2x5Z29uIHBvaW50cz0iNDYsNjEgNTQsNjEgNTAsNjUiIGZpbGw9IiNGNEEyOUUiLz4KICAgIDxwYXRoIGQ9Ik00MyA2OCBRNTAgNzQgNTAgNjUgUTUwIDc0IDU3IDY4IiBmaWxsPSJub25lIiBzdHJva2U9IiNGRkZCRjUiIHN0cm9rZS13aWR0aD0iMi44IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICAgIDwhLS0gV2hpc2tlcnMgLS0+CiAgICA8bGluZSB4MT0iOCIgeTE9IjU4IiB4Mj0iMjIiIHkyPSI2MCIgc3Ryb2tlPSIjM0QyQzJFIiBzdHJva2Utd2lkdGg9IjIuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgICA8bGluZSB4MT0iOSIgeTE9IjY3IiB4Mj0iMjIiIHkyPSI2NiIgc3Ryb2tlPSIjM0QyQzJFIiBzdHJva2Utd2lkdGg9IjIuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgICA8bGluZSB4MT0iOTIiIHkxPSI1OCIgeDI9Ijc4IiB5Mj0iNjAiIHN0cm9rZT0iIzNEMkMyRSIgc3Ryb2tlLXdpZHRoPSIyLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogICAgPGxpbmUgeDE9IjkxIiB5MT0iNjciIHgyPSI3OCIgeTI9IjY2IiBzdHJva2U9IiMzRDJDMkUiIHN0cm9rZS13aWR0aD0iMi41IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8L2c+Cjwvc3ZnPgo=") center/contain no-repeat;
+  display: inline-block;
+}
+
+/* Toast Banner */
+.toast {
+  min-height: 22px;
+  text-align: center;
+  font-size: 0.83rem;
+  font-weight: 600;
+  color: var(--accent-dark);
+  opacity: 0;
+  transform: translateY(-4px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  pointer-events: none;
+}
+
+.toast.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Board */
+.board-stage {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+
+.board {
+  width: 100%;
+  max-width: min(92vw, 440px, 56dvh);
+  aspect-ratio: 1 / 1;
+  display: grid;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 3px solid var(--ink);
+  background: var(--ink);
+  box-shadow: var(--shadow);
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+}
+
+.cell {
+  position: relative;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  border: 0.5px solid rgba(61, 44, 46, 0.16);
+  transition: filter 0.12s ease;
+}
+
+.cell:active {
+  filter: brightness(0.95);
+}
+
+/* Region colors */
+.cell[data-reg="0"] { background-color: var(--reg-0); }
+.cell[data-reg="1"] { background-color: var(--reg-1); }
+.cell[data-reg="2"] { background-color: var(--reg-2); }
+.cell[data-reg="3"] { background-color: var(--reg-3); }
+.cell[data-reg="4"] { background-color: var(--reg-4); }
+.cell[data-reg="5"] { background-color: var(--reg-5); }
+.cell[data-reg="6"] { background-color: var(--reg-6); }
+.cell[data-reg="7"] { background-color: var(--reg-7); }
+.cell[data-reg="8"] { background-color: var(--reg-8); }
+
+/* Thick region boundaries */
+.cell.b-top    { border-top: 2.5px solid var(--ink); }
+.cell.b-right  { border-right: 2.5px solid var(--ink); }
+.cell.b-bottom { border-bottom: 2.5px solid var(--ink); }
+.cell.b-left   { border-left: 2.5px solid var(--ink); }
+
+/* Marks */
+.cell-mark {
+  width: 72%;
+  height: 72%;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+
+.mark-x {
+  color: rgba(61, 44, 46, 0.5);
+  font-size: clamp(14px, 4.2vw, 22px);
+  font-weight: 800;
+  line-height: 1;
+  animation: popIn 0.14s ease-out;
+}
+
+.board[data-size="9"] .cell-mark {
+  width: 78%;
+  height: 78%;
+}
+
+.board[data-size="9"] .mark-x {
+  font-size: clamp(11px, 3.2vw, 18px);
+}
+
+.mark-cat {
+  width: 100%;
+  height: 100%;
+  animation: catPop 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+  filter: drop-shadow(0 2px 3px rgba(61, 44, 46, 0.18));
+}
+
+/* Conflict state */
+.cell.conflict::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--danger-bg);
+  box-shadow: inset 0 0 0 2.5px var(--danger);
+  pointer-events: none;
+  animation: pulseConflict 0.9s ease-in-out infinite alternate;
+}
+
+/* Hint highlight */
+.cell.hint-flash::before {
+  content: "";
+  position: absolute;
+  inset: 2px;
+  border-radius: 6px;
+  border: 3px solid var(--accent-dark);
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.8);
+  pointer-events: none;
+  z-index: 2;
+  animation: hintPulse 0.6s ease-in-out 3;
+}
+
+@keyframes popIn {
+  from { transform: scale(0.5); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+@keyframes catPop {
+  from { transform: scale(0.4) rotate(-8deg); opacity: 0; }
+  to { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+
+@keyframes pulseConflict {
+  from { opacity: 0.65; }
+  to { opacity: 1; }
+}
+
+@keyframes hintPulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(0.9); opacity: 0.5; }
+}
+
+/* Controls Bar */
+.controls-bar {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+}
+
+.ctrl-btn {
+  border: 1px solid var(--border-soft);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 9px 4px;
+  border-radius: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  cursor: pointer;
+  transition: transform 0.12s ease, background 0.15s ease, opacity 0.15s ease;
+}
+
+.ctrl-btn:active:not(:disabled) {
+  transform: scale(0.94);
+  background: var(--surface-soft);
+}
+
+.ctrl-btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.ctrl-accent {
+  background: var(--accent-soft);
+  border-color: rgba(224, 122, 95, 0.4);
+  color: var(--accent-dark);
+}
+
+.tap-tip {
+  margin: 0;
+  text-align: center;
+  font-size: 0.76rem;
+  color: var(--ink-muted);
+}
+
+/* Modals */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(61, 44, 46, 0.45);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  display: grid;
+  place-items: center;
+  padding: 18px;
+  z-index: 50;
+}
+
+.modal-card {
+  width: 100%;
+  max-width: 400px;
+  max-height: 82dvh;
+  background: var(--surface);
+  border-radius: 22px;
+  padding: 20px;
+  box-shadow: 0 18px 48px rgba(61, 44, 46, 0.22);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  overflow-y: auto;
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+}
+
+.modal-header h2 {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 800;
+}
+
+.modal-close {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: none;
+  background: var(--surface-soft);
+  color: var(--ink);
+  font-size: 1.4rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+/* Levels Grid */
+.levels-progress {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+  flex-shrink: 0;
+}
+
+.levels-ranges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.range-chip {
+  border: 1px solid var(--border-soft);
+  background: var(--bg);
+  color: var(--ink-muted);
+  font-family: inherit;
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 5px 9px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.range-chip:hover {
+  border-color: var(--accent);
+  color: var(--ink);
+}
+
+.range-chip.active {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent-dark);
+}
+
+.levels-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+  max-height: 50dvh;
+  overflow-y: auto;
+  align-content: start;
+  padding-right: 2px;
+}
+
+.level-tile {
+  aspect-ratio: 1 / 1;
+  border-radius: 12px;
+  border: 1.5px solid var(--border-soft);
+  background: var(--bg);
+  color: var(--ink);
+  font-family: inherit;
+  font-weight: 800;
+  font-size: 0.95rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  cursor: pointer;
+}
+
+.level-tile.current {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent-dark);
+}
+
+.level-tile.solved {
+  background: #E9F7EE;
+  border-color: var(--success);
+  color: #2E6D46;
+}
+
+.level-tile .tile-time {
+  font-size: 0.62rem;
+  font-weight: 600;
+  opacity: 0.85;
+}
+
+/* Help Rules */
+.help-content {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.rule-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.rule-num {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent-dark);
+  font-size: 0.82rem;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+  margin-top: 2px;
+}
+
+.rule-item p {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.45;
+  color: var(--ink);
+}
+
+/* Buttons */
+.primary-btn,
+.secondary-btn {
+  width: 100%;
+  padding: 13px 16px;
+  border-radius: 14px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 800;
+  cursor: pointer;
+  border: none;
+  transition: transform 0.12s ease;
+}
+
+.primary-btn {
+  background: var(--accent);
+  color: #FFFFFF;
+}
+
+.primary-btn:active {
+  transform: scale(0.97);
+  background: var(--accent-dark);
+}
+
+.secondary-btn {
+  background: var(--surface-soft);
+  color: var(--ink);
+}
+
+.secondary-btn:active {
+  transform: scale(0.97);
+}
+
+/* Win Modal */
+.win-card {
+  text-align: center;
+  align-items: center;
+  padding: 26px 22px;
+}
+
+.win-badge {
+  width: 78px;
+  height: 78px;
+  border-radius: 24px;
+  background: #FFE8D6;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 6px 18px rgba(224, 122, 95, 0.25);
+}
+
+.win-card h2 {
+  margin: 4px 0 0;
+  font-size: 1.5rem;
+}
+
+.win-subtitle {
+  margin: 0;
+  color: var(--ink-muted);
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.win-actions {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+/* Confetti */
+.confetti-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 60;
+}
+
+</style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="top-bar">
+      <div class="brand">
+        <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4Ij4KICA8cmVjdCB3aWR0aD0iMTI4IiBoZWlnaHQ9IjEyOCIgcng9IjMwIiBmaWxsPSIjRkZFOEQ2Ii8+CiAgPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTQsIDE2KSI+CiAgICA8IS0tIEVhcnMgLS0+CiAgICA8cGF0aCBkPSJNMTggNDYgTDE0IDE0IEw0MiAzMCBaIiBmaWxsPSIjM0QyQzJFIiBzdHJva2U9IiMzRDJDMkUiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgogICAgPHBhdGggZD0iTTgyIDQ2IEw4NiAxNCBMNTggMzAgWiIgZmlsbD0iIzNEMkMyRSIgc3Ryb2tlPSIjM0QyQzJFIiBzdHJva2Utd2lkdGg9IjUiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICAgIDxwYXRoIGQ9Ik0yMiA0MCBMMjAgMjIgTDM3IDMyIFoiIGZpbGw9IiNGNEEyOUUiLz4KICAgIDxwYXRoIGQ9Ik03OCA0MCBMODAgMjIgTDYzIDMyIFoiIGZpbGw9IiNGNEEyOUUiLz4KICAgIDwhLS0gSGVhZCAtLT4KICAgIDxlbGxpcHNlIGN4PSI1MCIgY3k9IjU4IiByeD0iMzgiIHJ5PSIzMiIgZmlsbD0iIzNEMkMyRSIvPgogICAgPCEtLSBDaGVla3MgLS0+CiAgICA8ZWxsaXBzZSBjeD0iMjciIGN5PSI2NCIgcng9IjYiIHJ5PSIzLjUiIGZpbGw9IiNGNEEyOUUiIG9wYWNpdHk9IjAuNyIvPgogICAgPGVsbGlwc2UgY3g9IjczIiBjeT0iNjQiIHJ4PSI2IiByeT0iMy41IiBmaWxsPSIjRjRBMjlFIiBvcGFjaXR5PSIwLjciLz4KICAgIDwhLS0gRXllcyAtLT4KICAgIDxjaXJjbGUgY3g9IjM1IiBjeT0iNTQiIHI9IjQuOCIgZmlsbD0iI0ZGRkJGNSIvPgogICAgPGNpcmNsZSBjeD0iNjUiIGN5PSI1NCIgcj0iNC44IiBmaWxsPSIjRkZGQkY1Ii8+CiAgICA8Y2lyY2xlIGN4PSIzNi41IiBjeT0iNTIuNSIgcj0iMS44IiBmaWxsPSIjM0QyQzJFIi8+CiAgICA8Y2lyY2xlIGN4PSI2Ni41IiBjeT0iNTIuNSIgcj0iMS44IiBmaWxsPSIjM0QyQzJFIi8+CiAgICA8IS0tIE5vc2UgJiBNb3V0aCAtLT4KICAgIDxwb2x5Z29uIHBvaW50cz0iNDYsNjEgNTQsNjEgNTAsNjUiIGZpbGw9IiNGNEEyOUUiLz4KICAgIDxwYXRoIGQ9Ik00MyA2OCBRNTAgNzQgNTAgNjUgUTUwIDc0IDU3IDY4IiBmaWxsPSJub25lIiBzdHJva2U9IiNGRkZCRjUiIHN0cm9rZS13aWR0aD0iMi44IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICAgIDwhLS0gV2hpc2tlcnMgLS0+CiAgICA8bGluZSB4MT0iOCIgeTE9IjU4IiB4Mj0iMjIiIHkyPSI2MCIgc3Ryb2tlPSIjM0QyQzJFIiBzdHJva2Utd2lkdGg9IjIuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgICA8bGluZSB4MT0iOSIgeTE9IjY3IiB4Mj0iMjIiIHkyPSI2NiIgc3Ryb2tlPSIjM0QyQzJFIiBzdHJva2Utd2lkdGg9IjIuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgICA8bGluZSB4MT0iOTIiIHkxPSI1OCIgeDI9Ijc4IiB5Mj0iNjAiIHN0cm9rZT0iIzNEMkMyRSIgc3Ryb2tlLXdpZHRoPSIyLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogICAgPGxpbmUgeDE9IjkxIiB5MT0iNjciIHgyPSI3OCIgeTI9IjY2IiBzdHJva2U9IiMzRDJDMkUiIHN0cm9rZS13aWR0aD0iMi41IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8L2c+Cjwvc3ZnPgo=" alt="" class="brand-icon" width="32" height="32" />
+        <span class="brand-name">MauDoku</span>
+      </div>
+      <div class="header-actions">
+        <button id="btnAutoX" class="icon-pill" type="button" aria-pressed="true" title="Toggle Auto-X">
+          <span class="pill-dot"></span>
+          <span>Auto-X</span>
+        </button>
+        <button id="btnSound" class="icon-btn" type="button" aria-label="Toggle sound" title="Toggle sound">
+          <svg id="iconSoundOn" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+          <svg id="iconSoundOff" class="hidden" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+          </svg>
+        </button>
+        <button id="btnHelp" class="icon-btn" type="button" aria-label="How to play" title="How to play">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+            <line x1="12" y1="17" x2="12.01" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Difficulty Switcher -->
+    <nav class="difficulty-tabs" aria-label="Difficulty">
+      <button class="diff-tab active" data-diff="normal" type="button">
+        Normal <span class="diff-size">6×6</span>
+      </button>
+      <button class="diff-tab" data-diff="hard" type="button">
+        Hard <span class="diff-size">7×7</span>
+      </button>
+      <button class="diff-tab" data-diff="ultra" type="button">
+        Ultra <span class="diff-size">8×8</span>
+      </button>
+      <button class="diff-tab" data-diff="master" type="button">
+        Master <span class="diff-size">9×9</span>
+      </button>
+    </nav>
+
+    <!-- Game Status Strip -->
+    <section class="status-strip" aria-label="Game status">
+      <button id="levelBadge" class="level-badge" type="button" title="Choose level">
+        <span id="levelTitle">Level 1</span>
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="6 9 12 15 18 9"></polyline>
+        </svg>
+      </button>
+
+      <div class="stat-pill" title="Cats placed">
+        <span class="mini-cat" aria-hidden="true"></span>
+        <span id="catCounter">0 / 6</span>
+      </div>
+
+      <div class="stat-pill timer-pill" title="Elapsed time">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="9"></circle>
+          <polyline points="12 7 12 12 15 14"></polyline>
+        </svg>
+        <span id="timerDisplay">00:00</span>
+      </div>
+    </section>
+
+    <!-- Toast / Feedback Banner -->
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <!-- Puzzle Board -->
+    <main class="board-stage">
+      <div id="board" class="board" role="grid" aria-label="MauDoku puzzle grid"></div>
+    </main>
+
+    <!-- Controls Bar -->
+    <footer class="controls-bar">
+      <button id="btnLevels" class="ctrl-btn" type="button">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+          <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+          <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+          <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+        </svg>
+        <span>Levels</span>
+      </button>
+
+      <button id="btnUndo" class="ctrl-btn" type="button" disabled>
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 7v6h6"></path>
+          <path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"></path>
+        </svg>
+        <span>Undo</span>
+      </button>
+
+      <button id="btnHint" class="ctrl-btn ctrl-accent" type="button">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 18h6"></path>
+          <path d="M10 22h4"></path>
+          <path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"></path>
+        </svg>
+        <span>Hint</span>
+      </button>
+
+      <button id="btnRestart" class="ctrl-btn" type="button">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="1 4 1 10 7 10"></polyline>
+          <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+        </svg>
+        <span>Restart</span>
+      </button>
+
+      <button id="btnRandom" class="ctrl-btn" type="button">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="16 3 21 3 21 8"></polyline>
+          <line x1="4" y1="20" x2="21" y2="3"></line>
+          <polyline points="21 16 21 21 16 21"></polyline>
+          <line x1="15" y1="15" x2="21" y2="21"></line>
+          <line x1="4" y1="4" x2="9" y2="9"></line>
+        </svg>
+        <span>Random</span>
+      </button>
+    </footer>
+
+    <p class="tap-tip">Tap once for <strong>✕</strong>, twice for a <strong>cat</strong> — or drag to mark <strong>✕</strong></p>
+  </div>
+
+  <!-- Confetti Canvas -->
+  <canvas id="confettiCanvas" class="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Levels Modal -->
+  <div id="modalLevels" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="levelsModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="levelsModalTitle">Select Level</h2>
+        <button class="modal-close" data-close="modalLevels" type="button" aria-label="Close">&times;</button>
+      </div>
+      <div id="levelsProgress" class="levels-progress"></div>
+      <div id="levelsRanges" class="levels-ranges hidden"></div>
+      <div id="levelsGrid" class="levels-grid"></div>
+    </div>
+  </div>
+
+  <!-- How to Play Modal -->
+  <div id="modalHelp" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="helpModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="helpModalTitle">How to Play</h2>
+        <button class="modal-close" data-close="modalHelp" type="button" aria-label="Close">&times;</button>
+      </div>
+      <div class="help-content">
+        <div class="rule-item">
+          <span class="rule-num">1</span>
+          <p>Place exactly <strong>1 cat</strong> in every <strong>row</strong>, every <strong>column</strong>, and every <strong>colored region</strong>.</p>
+        </div>
+        <div class="rule-item">
+          <span class="rule-num">2</span>
+          <p><strong>No two cats may touch</strong> — not horizontally, vertically, or diagonally.</p>
+        </div>
+        <div class="rule-item">
+          <span class="rule-num">3</span>
+          <p><strong>Tap once</strong> to mark a cell with <strong>✕</strong> (no cat here). <strong>Tap again</strong> to place a cat. <strong>Tap a third time</strong> to clear. You can also <strong>drag</strong> across empty cells to quickly mark ✕.</p>
+        </div>
+        <div class="rule-item">
+          <span class="rule-num">4</span>
+          <p><strong>Auto-X</strong> is enabled by default to automatically cross out impossible cells whenever you place a cat. You can toggle it anytime at the top.</p>
+        </div>
+      </div>
+      <button class="primary-btn" data-close="modalHelp" type="button">Got it, let's play!</button>
+    </div>
+  </div>
+
+  <!-- Victory Modal -->
+  <div id="modalWin" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="winModalTitle">
+    <div class="modal-card win-card">
+      <div class="win-badge">
+        <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4Ij4KICA8cmVjdCB3aWR0aD0iMTI4IiBoZWlnaHQ9IjEyOCIgcng9IjMwIiBmaWxsPSIjRkZFOEQ2Ii8+CiAgPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTQsIDE2KSI+CiAgICA8IS0tIEVhcnMgLS0+CiAgICA8cGF0aCBkPSJNMTggNDYgTDE0IDE0IEw0MiAzMCBaIiBmaWxsPSIjM0QyQzJFIiBzdHJva2U9IiMzRDJDMkUiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgogICAgPHBhdGggZD0iTTgyIDQ2IEw4NiAxNCBMNTggMzAgWiIgZmlsbD0iIzNEMkMyRSIgc3Ryb2tlPSIjM0QyQzJFIiBzdHJva2Utd2lkdGg9IjUiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICAgIDxwYXRoIGQ9Ik0yMiA0MCBMMjAgMjIgTDM3IDMyIFoiIGZpbGw9IiNGNEEyOUUiLz4KICAgIDxwYXRoIGQ9Ik03OCA0MCBMODAgMjIgTDYzIDMyIFoiIGZpbGw9IiNGNEEyOUUiLz4KICAgIDwhLS0gSGVhZCAtLT4KICAgIDxlbGxpcHNlIGN4PSI1MCIgY3k9IjU4IiByeD0iMzgiIHJ5PSIzMiIgZmlsbD0iIzNEMkMyRSIvPgogICAgPCEtLSBDaGVla3MgLS0+CiAgICA8ZWxsaXBzZSBjeD0iMjciIGN5PSI2NCIgcng9IjYiIHJ5PSIzLjUiIGZpbGw9IiNGNEEyOUUiIG9wYWNpdHk9IjAuNyIvPgogICAgPGVsbGlwc2UgY3g9IjczIiBjeT0iNjQiIHJ4PSI2IiByeT0iMy41IiBmaWxsPSIjRjRBMjlFIiBvcGFjaXR5PSIwLjciLz4KICAgIDwhLS0gRXllcyAtLT4KICAgIDxjaXJjbGUgY3g9IjM1IiBjeT0iNTQiIHI9IjQuOCIgZmlsbD0iI0ZGRkJGNSIvPgogICAgPGNpcmNsZSBjeD0iNjUiIGN5PSI1NCIgcj0iNC44IiBmaWxsPSIjRkZGQkY1Ii8+CiAgICA8Y2lyY2xlIGN4PSIzNi41IiBjeT0iNTIuNSIgcj0iMS44IiBmaWxsPSIjM0QyQzJFIi8+CiAgICA8Y2lyY2xlIGN4PSI2Ni41IiBjeT0iNTIuNSIgcj0iMS44IiBmaWxsPSIjM0QyQzJFIi8+CiAgICA8IS0tIE5vc2UgJiBNb3V0aCAtLT4KICAgIDxwb2x5Z29uIHBvaW50cz0iNDYsNjEgNTQsNjEgNTAsNjUiIGZpbGw9IiNGNEEyOUUiLz4KICAgIDxwYXRoIGQ9Ik00MyA2OCBRNTAgNzQgNTAgNjUgUTUwIDc0IDU3IDY4IiBmaWxsPSJub25lIiBzdHJva2U9IiNGRkZCRjUiIHN0cm9rZS13aWR0aD0iMi44IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICAgIDwhLS0gV2hpc2tlcnMgLS0+CiAgICA8bGluZSB4MT0iOCIgeTE9IjU4IiB4Mj0iMjIiIHkyPSI2MCIgc3Ryb2tlPSIjM0QyQzJFIiBzdHJva2Utd2lkdGg9IjIuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgICA8bGluZSB4MT0iOSIgeTE9IjY3IiB4Mj0iMjIiIHkyPSI2NiIgc3Ryb2tlPSIjM0QyQzJFIiBzdHJva2Utd2lkdGg9IjIuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgICA8bGluZSB4MT0iOTIiIHkxPSI1OCIgeDI9Ijc4IiB5Mj0iNjAiIHN0cm9rZT0iIzNEMkMyRSIgc3Ryb2tlLXdpZHRoPSIyLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogICAgPGxpbmUgeDE9IjkxIiB5MT0iNjciIHgyPSI3OCIgeTI9IjY2IiBzdHJva2U9IiMzRDJDMkUiIHN0cm9rZS13aWR0aD0iMi41IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8L2c+Cjwvc3ZnPgo=" alt="Happy cat" width="64" height="64" />
+      </div>
+      <h2 id="winModalTitle">Purrfect!</h2>
+      <p id="winSubtitle" class="win-subtitle">Level 1 solved in 00:42</p>
+      <div class="win-actions">
+        <button id="btnNextLevel" class="primary-btn" type="button">Next Level</button>
+        <button id="btnWinRandom" class="secondary-btn" type="button">New Random Puzzle</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+/**
+ * MauDoku Cat Face Catalog
+ * Provides 12 distinct, self-contained inline SVG cat faces with zero static element IDs
+ * so multiple cats on the same board never collide in the DOM.
+ */
+(function (root) {
+  'use strict';
+
+  const CAT_FACES = [
+    {
+      id: 'cocoa',
+      name: 'Cocoa',
+      svg:
+        '<svg class="mark-cat" viewBox="0 0 100 100" data-cat-face="cocoa" aria-label="Cocoa cat">' +
+        '<path d="M18 44 L14 13 L42 29 Z" fill="#3D2C2E" stroke="#3D2C2E" stroke-width="5" stroke-linejoin="round"/>' +
+        '<path d="M82 44 L86 13 L58 29 Z" fill="#3D2C2E" stroke="#3D2C2E" stroke-width="5" stroke-linejoin="round"/>' +
+        '<path d="M22 38 L20 21 L37 31 Z" fill="#F4A29E"/>' +
+        '<path d="M78 38 L80 21 L63 31 Z" fill="#F4A29E"/>' +
+        '<ellipse cx="50" cy="56" rx="37" ry="31" fill="#3D2C2E"/>' +
+        '<ellipse cx="27" cy="62" rx="6" ry="3.5" fill="#F4A29E" opacity="0.7"/>' +
+        '<ellipse cx="73" cy="62" rx="6" ry="3.5" fill="#F4A29E" opacity="0.7"/>' +
+        '<circle cx="35" cy="52" r="5" fill="#FFFBF5"/>' +
+        '<circle cx="65" cy="52" r="5" fill="#FFFBF5"/>' +
+        '<circle cx="36.5" cy="50.5" r="2" fill="#3D2C2E"/>' +
+        '<circle cx="66.5" cy="50.5" r="2" fill="#3D2C2E"/>' +
+        '<polygon points="46,59 54,59 50,63" fill="#F4A29E"/>' +
+        '<path d="M43 66 Q50 72 50 63 Q50 72 57 66" fill="none" stroke="#FFFBF5" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>' +
+        '<path d="M10 56 L22 58 M10 64 L22 63 M90 56 L78 58 M90 64 L78 63" stroke="#FFFBF5" stroke-width="2" stroke-linecap="round" opacity="0.75"/>' +
+        '</svg>',
+    },
+    {
+      id: 'ginger-tabby',
+      name: 'Ginger Tabby',
+      svg:
+        '<svg class="mark-cat" viewBox="0 0 100 100" data-cat-face="ginger-tabby" aria-label="Ginger Tabby cat">' +
+        '<path d="M17 44 L15 12 L42 29 Z" fill="#F08A3C" stroke="#3D2C2E" stroke-width="3.5" stroke-linejoin="round"/>' +
+        '<path d="M83 44 L85 12 L58 29 Z" fill="#F08A3C" stroke="#3D2C2E" stroke-width="3.5" stroke-linejoin="round"/>' +
+        '<path d="M21 37 L20 20 L36 30 Z" fill="#FAD2B4"/>' +
+        '<path d="M79 37 L80 20 L64 30 Z" fill="#FAD2B4"/>' +
+        '<ellipse cx="50" cy="56" rx="36" ry="30" fill="#F08A3C" stroke="#3D2C2E" stroke-width="3.5"/>' +
+        '<path d="M41 32 L45 41 L50 34 L55 41 L59 32" fill="none" stroke="#B85318" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>' +
+        '<path d="M17 52 L26 53 M16 59 L25 58 M83 52 L74 53 M84 59 L75 58" stroke="#B85318" stroke-width="3" stroke-linecap="round"/>' +
+        '<ellipse cx="50" cy="65" rx="15" ry="11" fill="#FFF3E0"/>' +
+        '<ellipse cx="36" cy="51" rx="5.2" ry="5.6" fill="#6AA84F" stroke="#3D2C2E" stroke-width="2"/>' +
+        '<ellipse cx="64" cy="51" rx="5.2" ry="5.6" fill="#6AA84F" stroke="#3D2C2E" stroke-width="2"/>' +
+        '<ellipse cx="36" cy="51" rx="1.8" ry="3.4" fill="#3D2C2E"/>' +
+        '<ellipse cx="64" cy="51" rx="1.8" ry="3.4" fill="#3D2C2E"/>' +
+        '<circle cx="34.5" cy="49" r="1.2" fill="#FFFBF5"/>' +
+        '<circle cx="62.5" cy="49" r="1.2" fill="#FFFBF5"/>' +
+        '<polygon points="46,59 54,59 50,64" fill="#E87A70"/>' +
+        '<path d="M43 67 Q50 72 50 64 Q50 72 57 67" fill="none" stroke="#3D2C2E" stroke-width="2.6" stroke-linecap="round"/>' +
+        '</svg>',
+    },
+    {
+      id: 'tuxedo',
+      name: 'Tuxedo',
+      svg:
+        '<svg class="mark-cat" viewBox="0 0 100 100" data-cat-face="tuxedo" aria-label="Tuxedo cat">' +
+        '<path d="M18 44 L13 11 L43 29 Z" fill="#2B2528" stroke="#2B2528" stroke-width="4" stroke-linejoin="round"/>' +
+        '<path d="M82 44 L87 11 L57 29 Z" fill="#2B2528" stroke="#2B2528" stroke-width="4" stroke-linejoin="round"/>' +
+        '<path d="M22 37 L19 19 L36 30 Z" fill="#E8A5AE"/>' +
+        '<path d="M78 37 L81 19 L64 30 Z" fill="#E8A5AE"/>' +
+        '<ellipse cx="50" cy="55" rx="36" ry="30" fill="#2B2528"/>' +
+        '<path d="M23 64 Q36 52 50 56 Q64 52 77 64 Q72 85 50 85 Q28 85 23 64 Z" fill="#FFFBF5"/>' +
+        '<circle cx="36" cy="49" r="5.3" fill="#7ED39B"/>' +
+        '<circle cx="64" cy="49" r="5.3" fill="#7ED39B"/>' +
+        '<circle cx="36.5" cy="49" r="2.4" fill="#2B2528"/>' +
+        '<circle cx="64.5" cy="49" r="2.4" fill="#2B2528"/>' +
+        '<circle cx="34.8" cy="47.2" r="1.3" fill="#FFFBF5"/>' +
+        '<circle cx="62.8" cy="47.2" r="1.3" fill="#FFFBF5"/>' +
+        '<polygon points="46,58 54,58 50,62" fill="#F2949C"/>' +
+        '<path d="M43 66 Q50 71 50 62 Q50 71 57 66" fill="none" stroke="#2B2528" stroke-width="2.5" stroke-linecap="round"/>' +
+        '<polygon points="39,81 50,86 39,91" fill="#E05A5A"/>' +
+        '<polygon points="61,81 50,86 61,91" fill="#E05A5A"/>' +
+        '<circle cx="50" cy="86" r="3" fill="#C93B3B"/>' +
+        '</svg>',
+    },
+    {
+      id: 'siamese',
+      name: 'Siamese',
+      svg:
+        '<svg class="mark-cat" viewBox="0 0 100 100" data-cat-face="siamese" aria-label="Siamese cat">' +
+        '<path d="M18 45 L11 11 L43 28 Z" fill="#5A3E36" stroke="#3D2C2E" stroke-width="3.2" stroke-linejoin="round"/>' +
+        '<path d="M82 45 L89 11 L57 28 Z" fill="#5A3E36" stroke="#3D2C2E" stroke-width="3.2" stroke-linejoin="round"/>' +
+        '<ellipse cx="50" cy="56" rx="35" ry="30" fill="#F6E8D5" stroke="#3D2C2E" stroke-width="3.2"/>' +
+        '<ellipse cx="50" cy="57" rx="23" ry="17" fill="#5D4037"/>' +
+        '<ellipse cx="37" cy="53" rx="5.5" ry="4.4" transform="rotate(-10 37 53)" fill="#7EC8F8"/>' +
+        '<ellipse cx="63" cy="53" rx="5.5" ry="4.4" transform="rotate(10 63 53)" fill="#7EC8F8"/>' +
+        '<circle cx="37.5" cy="53" r="2.2" fill="#1E3F66"/>' +
+        '<circle cx="62.5" cy="53" r="2.2" fill="#1E3F66"/>' +
+        '<circle cx="36" cy="51.4" r="1.1" fill="#FFFFFF"/>' +
+        '<circle cx="61" cy="51.4" r="1.1" fill="#FFFFFF"/>' +
+        '<polygon points="46,60 54,60 50,64" fill="#3D2C2E"/>' +
+        '<path d="M44 67 Q50 71 50 64 Q50 71 56 67" fill="none" stroke="#F6E8D5" stroke-width="2.3" stroke-linecap="round"/>' +
+        '<path d="M10 56 L24 58 M10 63 L24 62 M90 56 L76 58 M90 63 L76 62" stroke="#5A3E36" stroke-width="2" stroke-linecap="round"/>' +
+        '</svg>',
+    },
+    {
+      id: 'calico',
+      name: 'Calico',
+      svg:
+        '<svg class="mark-cat" viewBox="0 0 100 100" data-cat-face="calico" aria-label="Calico cat">' +
+        '<path d="M18 44 L15 13 L42 29 Z" fill="#EE8C45" stroke="#3D2C2E" stroke-width="3.5" stroke-linejoin="round"/>' +
+        '<path d="M82 44 L85 13 L58 29 Z" fill="#463532" stroke="#3D2C2E" stroke-width="3.5" stroke-linejoin="round"/>' +
+        '<ellipse cx="50" cy="56" rx="36" ry="30" fill="#FFFDF7" stroke="#3D2C2E" stroke-width="3.5"/>' +
+        '<path d="M17 47 Q28 28 45 34 Q42 52 24 57 Q15 54 17 47 Z" fill="#EE8C45"/>' +
+        '<path d="M58 31 Q77 31 83 49 Q73 57 62 49 Q55 40 58 31 Z" fill="#463532"/>' +
+        '<circle cx="36" cy="52" r="4.8" fill="#F2B143" stroke="#3D2C2E" stroke-width="1.8"/>' +
+        '<circle cx="64" cy="52" r="4.8" fill="#F2B143" stroke="#3D2C2E" stroke-width="1.8"/>' +
+        '<circle cx="36.5" cy="52" r="2.1" fill="#3D2C2E"/>' +
+        '<circle cx="64.5" cy="52" r="2.1" fill="#3D2C2E"/>' +
+        '<circle cx="35" cy="50.3" r="1.1" fill="#FFFDF7"/>' +
+        '<circle cx="63" cy="50.3" r="1.1" fill="#FFFDF7"/>' +
+        '<ellipse cx="73" cy="64" rx="5.5" ry="3.2" fill="#F4A29E" opacity="0.75"/>' +
+        '<polygon points="46,60 54,60 50,64" fill="#F4A29E"/>' +
+        '<path d="M43 67 Q50 73 50 64 Q50 73 57 67" fill="none" stroke="#3D2C2E" stroke-width="2.6" stroke-linecap="round"/>' +
+        '</svg>',
+    },
+    {
+      id: 'misty-grey',
+      name: 'Misty Grey',
+      svg:
+        '<svg class="mark-cat" viewBox="0 0 100 100" data-cat-face="misty-grey" aria-label="Misty Grey cat">' +
+        '<path d="M15 49 Q13 24 34 30 L27 42 Z" fill="#8C99AE" stroke="#3D2C2E" stroke-width="3.5" stroke-linejoin="round"/>' +
+        '<path d="M85 49 Q87 24 66 30 L73 42 Z" fill="#8C99AE" stroke="#3D2C2E" stroke-width="3.5" stroke-linejoin="round"/>' +
+        '<ellipse cx="50" cy="56" rx="37" ry="30" fill="#9AA6BA" stroke="#3D2C2E" stroke-width="3.5"/>' +
+        '<ellipse cx="42" cy="65" rx="9" ry="7" fill="#EAEFF5"/>' +
+        '<ellipse cx="58" cy="65" rx="9" ry="7" fill="#EAEFF5"/>' +
+        '<circle cx="35" cy="51" r="6.2" fill="#F8C65B" stroke="#3D2C2E" stroke-width="2"/>' +
+        '<circle cx="65" cy="51" r="6.2" fill="#F8C65B" stroke="#3D2C2E" stroke-width="2"/>' +
+        '<circle cx="35.5" cy="51" r="3" fill="#3D2C2E"/>' +
+        '<circle cx="65.5" cy="51" r="3" fill="#3D2C2E"/>' +
+        '<circle cx="33.5" cy="49" r="1.6" fill="#FFFFFF"/>' +
+        '<circle cx="63.5" cy="49" r="1.6" fill="#FFFFFF"/>' +
+        '<polygon points="46,59 54,59 50,63" fill="#F29EA6"/>' +
+        '<path d="M43 66 Q47 71 50 64 Q53 71 57 66" fill="none" stroke="#3D2C2E" stroke-width="2.5" stroke-linecap="round"/>' +
+        '<path d="M12 58 L25 60 M12 65 L25 64 M88 58 L75 60 M88 65 L75 64" stroke="#3D2C2E" stroke-width="2" stroke-linecap="round" opacity="0.6"/>' +
+        '</svg>',
+    },
+    {
+      id: 'cream-puff',
+      name: 'Cream Puff',
+      svg:
+        '<svg class="mark-cat" viewBox="0 0 100 100" data-cat-face="cream-puff" aria-label="Cream Puff cat">' +
+        '<path d="M19 42 L18 14 L42 29 Z" fill="#FCE4A6" stroke="#3D2C2E" stroke-width="3.5" stroke-linejoin="round"/>' +
+        '<path d="M81 42 L82 14 L58 29 Z" fill="#FCE4A6" stroke="#3D2C2E" stroke-width="3.5" stroke-linejoin="round"/>' +
+        '<path d="M23 36 L22 21 L36 30 Z" fill="#F7B2AC"/>' +
+        '<path d="M77 36 L78 21 L64 30 Z" fill="#F7B2AC"/>' +
+        '<path d="M14 55 Q10 47 18 42 Q26 26 50 26 Q74 26 82 42 Q90 47 86 55 Q91 63 82 69 Q75 86 50 86 Q25 86 18 69 Q9 63 14 55 Z" fill="#FCE4A6" stroke="#3D2C2E" stroke-width="3.5" stroke-linejoin="round"/>' +
+        '<path d="M28 53 Q35 44 42 53" fill="none" stroke="#3D2C2E" stroke-width="3.4" stroke-linecap="round"/>' +
+        '<path d="M58 53 Q65 44 72 53" fill="none" stroke="#3D2C2E" stroke-width="3.4" stroke-linecap="round"/>' +
+        '<ellipse cx="26" cy="61" rx="6.5" ry="3.8" fill="#F4979C" opacity="0.7"/>' +
+        '<ellipse cx="74" cy="61" rx="6.5" ry="3.8" fill="#F4979C" opacity="0.7"/>' +
+        '<polygon points="46,58 54,58 50,62" fill="#EE8388"/>' +
+        '<path d="M44 65 Q50 75 56 65 Z" fill="#F4979C" stroke="#3D2C2E" stroke-width="2.2" stroke-linejoin="round"/>' +
+        '</svg>',
+    },
+    {
+      id: 'void-gold',
+      name: 'Midnight Gold',
+      svg:
+        '<svg class="mark-cat" viewBox="0 0 100 100" data-cat-face="void-gold" aria-label="Midnight Gold cat">' +
+        '<path d="M17 46 L11 9 L43 28 Z" fill="#231F2E" stroke="#231F2E" stroke-width="4" stroke-linejoin="round"/>' +
+        '<path d="M83 46 L89 9 L57 28 Z" fill="#231F2E" stroke="#231F2E" stroke-width="4" stroke-linejoin="round"/>' +
+        '<path d="M21 38 L18 18 L36 30 Z" fill="#7D6898"/>' +
+        '<path d="M79 38 L82 18 L64 30 Z" fill="#7D6898"/>' +
+        '<ellipse cx="50" cy="56" rx="36" ry="30" fill="#231F2E"/>' +
+        '<ellipse cx="35" cy="52" rx="6" ry="5.5" fill="#FFD15C"/>' +
+        '<ellipse cx="65" cy="52" rx="6" ry="5.5" fill="#FFD15C"/>' +
+        '<ellipse cx="35" cy="52" rx="1.7" ry="4.3" fill="#231F2E"/>' +
+        '<ellipse cx="65" cy="52" rx="1.7" ry="4.3" fill="#231F2E"/>' +
+        '<circle cx="33" cy="49.5" r="1.2" fill="#FFFDF5"/>' +
+        '<circle cx="63" cy="49.5" r="1.2" fill="#FFFDF5"/>' +
+        '<polygon points="47,61 53,61 50,64" fill="#9D87BA"/>' +
+        '<path d="M44 68 Q50 72 50 64 Q50 72 56 68" fill="none" stroke="#DFD4EC" stroke-width="2.4" stroke-linecap="round"/>' +
+        '<path d="M73 39 L75 43 L79 45 L75 47 L73 51 L71 47 L67 45 L71 43 Z" fill="#FFD15C"/>' +
+        '</svg>',
+    },
+    {
+      id: 'cow-wink',
+      name: 'Cow Wink',
+      svg:
+        '<svg class="mark-cat" viewBox="0 0 100 100" data-cat-face="cow-wink" aria-label="Cow Wink cat">' +
+        '<path d="M18 44 L15 13 L42 29 Z" fill="#2E2A2B" stroke="#3D2C2E" stroke-width="3.5" stroke-linejoin="round"/>' +
+        '<path d="M82 44 L85 13 L58 29 Z" fill="#FAF6F0" stroke="#3D2C2E" stroke-width="3.5" stroke-linejoin="round"/>' +
+        '<path d="M78 37 L80 20 L64 30 Z" fill="#F4A29E"/>' +
+        '<ellipse cx="50" cy="56" rx="36" ry="30" fill="#FAF6F0" stroke="#3D2C2E" stroke-width="3.5"/>' +
+        '<path d="M18 46 Q29 29 47 33 Q42 46 27 50 Q19 52 18 46 Z" fill="#2E2A2B"/>' +
+        '<ellipse cx="73" cy="67" rx="8" ry="6" fill="#2E2A2B"/>' +
+        '<circle cx="36" cy="51" r="4.8" fill="#5D4037"/>' +
+        '<circle cx="34.5" cy="49.5" r="1.7" fill="#FFFFFF"/>' +
+        '<path d="M58 47 L68 51 L58 55" fill="none" stroke="#3D2C2E" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>' +
+        '<ellipse cx="27" cy="62" rx="5.5" ry="3.2" fill="#F4A29E" opacity="0.7"/>' +
+        '<polygon points="46,59 54,59 50,63" fill="#F4A29E"/>' +
+        '<path d="M43 66 Q50 72 50 63 Q50 72 57 66" fill="none" stroke="#3D2C2E" stroke-width="2.6" stroke-linecap="round"/>' +
+        '</svg>',
+    },
+    {
+      id: 'tortie',
+      name: 'Tortie',
+      svg:
+        '<svg class="mark-cat" viewBox="0 0 100 100" data-cat-face="tortie" aria-label="Tortie cat">' +
+        '<path d="M18 44 L14 13 L42 29 Z" fill="#633D24" stroke="#3D2C2E" stroke-width="3.5" stroke-linejoin="round"/>' +
+        '<path d="M82 44 L86 13 L58 29 Z" fill="#D4843E" stroke="#3D2C2E" stroke-width="3.5" stroke-linejoin="round"/>' +
+        '<ellipse cx="50" cy="56" rx="36" ry="30" fill="#633D24" stroke="#3D2C2E" stroke-width="3.5"/>' +
+        '<ellipse cx="32" cy="41" rx="10" ry="7" fill="#D4843E"/>' +
+        '<ellipse cx="69" cy="61" rx="9" ry="7" fill="#EBB863"/>' +
+        '<ellipse cx="36" cy="67" rx="8" ry="5" fill="#B56530"/>' +
+        '<circle cx="53" cy="36" r="4.5" fill="#EBB863"/>' +
+        '<circle cx="36" cy="52" r="5" fill="#82D19C" stroke="#3D2C2E" stroke-width="1.8"/>' +
+        '<circle cx="64" cy="52" r="5" fill="#82D19C" stroke="#3D2C2E" stroke-width="1.8"/>' +
+        '<circle cx="36" cy="52" r="2.2" fill="#3D2C2E"/>' +
+        '<circle cx="64" cy="52" r="2.2" fill="#3D2C2E"/>' +
+        '<circle cx="34.5" cy="50.3" r="1.2" fill="#FFFFFF"/>' +
+        '<circle cx="62.5" cy="50.3" r="1.2" fill="#FFFFFF"/>' +
+        '<polygon points="46,60 54,60 50,64" fill="#3D2C2E"/>' +
+        '<path d="M43 67 Q50 72 50 64 Q50 72 57 67" fill="none" stroke="#F8E2C4" stroke-width="2.5" stroke-linecap="round"/>' +
+        '</svg>',
+    },
+    {
+      id: 'lilac',
+      name: 'Lilac Lynx',
+      svg:
+        '<svg class="mark-cat" viewBox="0 0 100 100" data-cat-face="lilac" aria-label="Lilac Lynx cat">' +
+        '<path d="M18 44 L12 10 L42 29 Z" fill="#C9B7DB" stroke="#3D2C2E" stroke-width="3.5" stroke-linejoin="round"/>' +
+        '<path d="M82 44 L88 10 L58 29 Z" fill="#C9B7DB" stroke="#3D2C2E" stroke-width="3.5" stroke-linejoin="round"/>' +
+        '<path d="M12 10 L9 4 M12 10 L16 5 M88 10 L91 4 M88 10 L84 5" stroke="#3D2C2E" stroke-width="2.4" stroke-linecap="round"/>' +
+        '<path d="M22 37 L19 19 L36 30 Z" fill="#9D85BA"/>' +
+        '<path d="M78 37 L81 19 L64 30 Z" fill="#9D85BA"/>' +
+        '<ellipse cx="50" cy="56" rx="36" ry="30" fill="#C9B7DB" stroke="#3D2C2E" stroke-width="3.5"/>' +
+        '<ellipse cx="50" cy="64" rx="14" ry="10" fill="#F4EFFA"/>' +
+        '<path d="M29 52 Q36 58 43 52" fill="none" stroke="#3D2C2E" stroke-width="3.2" stroke-linecap="round"/>' +
+        '<path d="M57 52 Q64 58 71 52" fill="none" stroke="#3D2C2E" stroke-width="3.2" stroke-linecap="round"/>' +
+        '<ellipse cx="26" cy="60" rx="5" ry="3" fill="#E89CB4" opacity="0.65"/>' +
+        '<ellipse cx="74" cy="60" rx="5" ry="3" fill="#E89CB4" opacity="0.65"/>' +
+        '<polygon points="46,59 54,59 50,63" fill="#D988A6"/>' +
+        '<path d="M44 66 Q50 70 50 63 Q50 70 56 66" fill="none" stroke="#3D2C2E" stroke-width="2.4" stroke-linecap="round"/>' +
+        '<path d="M11 56 L23 58 M11 63 L23 62 M89 56 L77 58 M89 63 L77 62" stroke="#6E5A82" stroke-width="2" stroke-linecap="round"/>' +
+        '</svg>',
+    },
+    {
+      id: 'mocha-blaze',
+      name: 'Mocha Blaze',
+      svg:
+        '<svg class="mark-cat" viewBox="0 0 100 100" data-cat-face="mocha-blaze" aria-label="Mocha Blaze cat">' +
+        '<path d="M18 44 L14 13 L42 29 Z" fill="#9D6A4E" stroke="#3D2C2E" stroke-width="3.5" stroke-linejoin="round"/>' +
+        '<path d="M82 44 L86 13 L58 29 Z" fill="#9D6A4E" stroke="#3D2C2E" stroke-width="3.5" stroke-linejoin="round"/>' +
+        '<path d="M22 37 L20 20 L36 30 Z" fill="#F2B8B0"/>' +
+        '<path d="M78 37 L80 20 L64 30 Z" fill="#F2B8B0"/>' +
+        '<ellipse cx="50" cy="55" rx="36" ry="30" fill="#9D6A4E" stroke="#3D2C2E" stroke-width="3.5"/>' +
+        '<path d="M50 28 L56 51 Q66 57 63 71 Q50 78 37 71 Q34 57 44 51 Z" fill="#FFF4E4"/>' +
+        '<circle cx="35" cy="51" r="5" fill="#70B8F0" stroke="#3D2C2E" stroke-width="1.8"/>' +
+        '<circle cx="65" cy="51" r="5" fill="#F2B649" stroke="#3D2C2E" stroke-width="1.8"/>' +
+        '<circle cx="35" cy="51" r="2.2" fill="#3D2C2E"/>' +
+        '<circle cx="65" cy="51" r="2.2" fill="#3D2C2E"/>' +
+        '<circle cx="33.5" cy="49.3" r="1.2" fill="#FFFFFF"/>' +
+        '<circle cx="63.5" cy="49.3" r="1.2" fill="#FFFFFF"/>' +
+        '<polygon points="46,59 54,59 50,63" fill="#E88488"/>' +
+        '<path d="M44 66 Q50 71 50 63 Q50 71 56 66" fill="none" stroke="#3D2C2E" stroke-width="2.4" stroke-linecap="round"/>' +
+        '<circle cx="50" cy="86" r="5.5" fill="#F7C948" stroke="#3D2C2E" stroke-width="2.2"/>' +
+        '<circle cx="50" cy="87" r="1.3" fill="#3D2C2E"/>' +
+        '</svg>',
+    },
+  ];
+
+  const FACE_BY_ID = new Map(CAT_FACES.map((face) => [face.id, face]));
+
+  function getCatSvg(faceId) {
+    const face = FACE_BY_ID.get(faceId);
+    return face ? face.svg : CAT_FACES[0].svg;
+  }
+
+  function pickUnusedFaceId(usedFaceIds, seedHint) {
+    const used =
+      usedFaceIds instanceof Set
+        ? usedFaceIds
+        : new Set(usedFaceIds ? Array.from(usedFaceIds) : []);
+    const count = CAT_FACES.length;
+    const start = Math.abs((seedHint || 0) | 0) % count;
+
+    for (let i = 0; i < count; i++) {
+      const candidate = CAT_FACES[(start + i) % count];
+      if (!used.has(candidate.id)) {
+        return candidate.id;
+      }
+    }
+
+    return CAT_FACES[start].id;
+  }
+
+  const api = {
+    CAT_FACES,
+    getCatSvg,
+    pickUnusedFaceId,
+  };
+
+  if (typeof module !== 'undefined' && module.exports) {
+    module.exports = api;
+  } else {
+    root.MauDokuCats = api;
+  }
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
+  <script>
+/**
+ * MauDoku Puzzle Engine
+ * Generates guaranteed unique-solution cat-placement logic puzzles (Star Battle / Queens variant).
+ *
+ * Rules:
+ *  - Place exactly 1 cat in each row, each column, and each colored region.
+ *  - No two cats may touch orthogonally or diagonally.
+ */
+(function (root) {
+  'use strict';
+
+  const DIFFICULTIES = {
+    normal: { id: 'normal', label: 'Normal', size: 6, levels: 30, seedBase: 10000 },
+    hard: { id: 'hard', label: 'Hard', size: 7, levels: 300, seedBase: 20000 },
+    ultra: { id: 'ultra', label: 'Ultra', size: 8, levels: 300, seedBase: 30000 },
+    master: { id: 'master', label: 'Master', size: 9, levels: 300, seedBase: 40000 },
+  };
+
+  // Seeded PRNG (Mulberry32)
+  function createRng(seed) {
+    let a = seed >>> 0;
+    return function () {
+      a |= 0;
+      a = (a + 0x6d2b79f5) | 0;
+      let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  function shuffle(arr, rng) {
+    for (let i = arr.length - 1; i > 0; i--) {
+      const j = Math.floor(rng() * (i + 1));
+      const tmp = arr[i];
+      arr[i] = arr[j];
+      arr[j] = tmp;
+    }
+    return arr;
+  }
+
+  /**
+   * Generates a random valid non-attacking placement of N cats on an N x N grid.
+   * Returns array `cols` where `cols[row] = col`.
+   */
+  function generateValidPlacement(n, rng) {
+    const cols = new Array(n).fill(-1);
+    const usedCol = new Array(n).fill(false);
+
+    function backtrack(row) {
+      if (row === n) return true;
+      const candidates = [];
+      for (let c = 0; c < n; c++) {
+        if (usedCol[c]) continue;
+        if (row > 0 && Math.abs(c - cols[row - 1]) <= 1) continue;
+        candidates.push(c);
+      }
+      shuffle(candidates, rng);
+      for (const c of candidates) {
+        cols[row] = c;
+        usedCol[c] = true;
+        if (backtrack(row + 1)) return true;
+        usedCol[c] = false;
+        cols[row] = -1;
+      }
+      return false;
+    }
+
+    backtrack(0);
+    return cols;
+  }
+
+  /**
+   * Partitions the N x N grid into N contiguous regions, each containing one cat from `solutionCols`.
+   */
+  function growRegions(n, solutionCols, rng) {
+    const grid = Array.from({ length: n }, () => new Array(n).fill(-1));
+    const regionCells = Array.from({ length: n }, () => []);
+    const frontiers = Array.from({ length: n }, () => []);
+
+    const dirs = [
+      [-1, 0],
+      [1, 0],
+      [0, -1],
+      [0, 1],
+    ];
+
+    // Seed each region with its cat cell
+    for (let r = 0; r < n; r++) {
+      const c = solutionCols[r];
+      grid[r][c] = r;
+      regionCells[r].push([r, c]);
+    }
+
+    function addNeighborsToFrontier(reg, r, c) {
+      for (const [dr, dc] of dirs) {
+        const nr = r + dr;
+        const nc = c + dc;
+        if (nr >= 0 && nr < n && nc >= 0 && nc < n && grid[nr][nc] === -1) {
+          frontiers[reg].push([nr, nc]);
+        }
+      }
+    }
+
+    for (let r = 0; r < n; r++) {
+      addNeighborsToFrontier(r, r, solutionCols[r]);
+    }
+
+    let remaining = n * n - n;
+
+    // Assign random target weights to create varied, organic region sizes
+    const weights = Array.from({ length: n }, () => 0.4 + rng() * 1.4);
+
+    while (remaining > 0) {
+      // Collect regions with valid unassigned frontier cells
+      const active = [];
+      let totalWeight = 0;
+      for (let reg = 0; reg < n; reg++) {
+        // Prune already-assigned cells from frontier
+        const f = frontiers[reg];
+        let writeIdx = 0;
+        for (let i = 0; i < f.length; i++) {
+          const [fr, fc] = f[i];
+          if (grid[fr][fc] === -1) {
+            f[writeIdx++] = f[i];
+          }
+        }
+        f.length = writeIdx;
+        if (f.length > 0) {
+          // Slightly favor smaller regions to avoid extreme 1-cell degeneracy while keeping variety
+          const w = weights[reg] / (1 + regionCells[reg].length * 0.25);
+          active.push({ reg, w });
+          totalWeight += w;
+        }
+      }
+
+      if (active.length === 0) break;
+
+      let pick = rng() * totalWeight;
+      let chosenReg = active[0].reg;
+      for (const item of active) {
+        pick -= item.w;
+        if (pick <= 0) {
+          chosenReg = item.reg;
+          break;
+        }
+      }
+
+      const f = frontiers[chosenReg];
+      const idx = Math.floor(rng() * f.length);
+      const [nr, nc] = f[idx];
+      f.splice(idx, 1);
+
+      if (grid[nr][nc] === -1) {
+        grid[nr][nc] = chosenReg;
+        regionCells[chosenReg].push([nr, nc]);
+        addNeighborsToFrontier(chosenReg, nr, nc);
+        remaining--;
+      }
+    }
+
+    return grid;
+  }
+
+  /**
+   * Exact solver using MRV (Minimum Remaining Values) over regions.
+   * Stops once `maxSolutions` are found.
+   * Returns array of solutions, where each solution is an array `cols[row] = col`.
+   */
+  function solvePuzzle(regions, maxSolutions = 2) {
+    const n = regions.length;
+    const regionCells = Array.from({ length: n }, () => []);
+    for (let r = 0; r < n; r++) {
+      for (let c = 0; c < n; c++) {
+        regionCells[regions[r][c]].push([r, c]);
+      }
+    }
+
+    const rowUsed = new Array(n).fill(false);
+    const colUsed = new Array(n).fill(false);
+    const regUsed = new Array(n).fill(false);
+    const placedColByRow = new Array(n).fill(-1);
+    const solutions = [];
+
+    function canPlace(r, c) {
+      if (rowUsed[r] || colUsed[c]) return false;
+      if (r > 0 && placedColByRow[r - 1] !== -1 && Math.abs(placedColByRow[r - 1] - c) <= 1) {
+        return false;
+      }
+      if (r < n - 1 && placedColByRow[r + 1] !== -1 && Math.abs(placedColByRow[r + 1] - c) <= 1) {
+        return false;
+      }
+      return true;
+    }
+
+    function backtrack(placedCount) {
+      if (solutions.length >= maxSolutions) return;
+      if (placedCount === n) {
+        solutions.push(placedColByRow.slice());
+        return;
+      }
+
+      // MRV: pick unplaced region with fewest valid cells
+      let bestReg = -1;
+      let bestCells = null;
+      let bestCount = Infinity;
+
+      for (let reg = 0; reg < n; reg++) {
+        if (regUsed[reg]) continue;
+        const valid = [];
+        for (const [r, c] of regionCells[reg]) {
+          if (canPlace(r, c)) valid.push([r, c]);
+        }
+        if (valid.length === 0) return; // Dead end
+        if (valid.length < bestCount) {
+          bestCount = valid.length;
+          bestReg = reg;
+          bestCells = valid;
+          if (bestCount === 1) break;
+        }
+      }
+
+      regUsed[bestReg] = true;
+      for (const [r, c] of bestCells) {
+        rowUsed[r] = true;
+        colUsed[c] = true;
+        placedColByRow[r] = c;
+
+        backtrack(placedCount + 1);
+
+        placedColByRow[r] = -1;
+        colUsed[c] = false;
+        rowUsed[r] = false;
+
+        if (solutions.length >= maxSolutions) break;
+      }
+      regUsed[bestReg] = false;
+    }
+
+    backtrack(0);
+    return solutions;
+  }
+
+  /**
+   * Checks whether all cells of region `targetReg` remain 4-connected
+   * if cell `(skipR, skipC)` is removed from it.
+   */
+  function staysConnectedWithout(regions, targetReg, skipR, skipC) {
+    const n = regions.length;
+    const cells = [];
+    for (let r = 0; r < n; r++) {
+      for (let c = 0; c < n; c++) {
+        if (regions[r][c] === targetReg && !(r === skipR && c === skipC)) {
+          cells.push([r, c]);
+        }
+      }
+    }
+    if (cells.length === 0) return false;
+    if (cells.length === 1) return true;
+
+    const visited = new Set();
+    const queue = [cells[0]];
+    visited.add(`${cells[0][0]},${cells[0][1]}`);
+    const dirs = [
+      [-1, 0],
+      [1, 0],
+      [0, -1],
+      [0, 1],
+    ];
+
+    while (queue.length > 0) {
+      const [r, c] = queue.shift();
+      for (const [dr, dc] of dirs) {
+        const nr = r + dr;
+        const nc = c + dc;
+        if (
+          nr >= 0 &&
+          nr < n &&
+          nc >= 0 &&
+          nc < n &&
+          regions[nr][nc] === targetReg &&
+          !(nr === skipR && nc === skipC)
+        ) {
+          const key = `${nr},${nc}`;
+          if (!visited.has(key)) {
+            visited.add(key);
+            queue.push([nr, nc]);
+          }
+        }
+      }
+    }
+
+    return visited.size === cells.length;
+  }
+
+  /**
+   * Generates a guaranteed unique-solution puzzle for size `n` using `seed`.
+   * Uses organic region growth + targeted boundary refinement to eliminate
+   * alternate solutions quickly while keeping every region 4-connected.
+   */
+  function generatePuzzle(n, seed) {
+    const rng = createRng(seed);
+    const dirs = [
+      [-1, 0],
+      [1, 0],
+      [0, -1],
+      [0, 1],
+    ];
+    let attempts = 0;
+    const maxAttempts = 200;
+
+    while (attempts < maxAttempts) {
+      attempts++;
+      const solutionCols = generateValidPlacement(n, rng);
+      const regions = growRegions(n, solutionCols, rng);
+
+      // Iteratively eliminate alternate solutions by nudging region boundaries
+      for (let refine = 0; refine < 60; refine++) {
+        const solutions = solvePuzzle(regions, 2);
+        if (solutions.length === 1) {
+          // Verify region sizes aren't overly trivial (too many 1-cell regions)
+          const sizes = new Array(n).fill(0);
+          for (let r = 0; r < n; r++) {
+            for (let c = 0; c < n; c++) {
+              sizes[regions[r][c]]++;
+            }
+          }
+          const singletons = sizes.filter((s) => s === 1).length;
+          const maxSingletons = n === 6 ? 1 : 1;
+          if (singletons > maxSingletons && attempts < maxAttempts - 20) {
+            break; // Try another board for richer puzzle shapes
+          }
+
+          // Permute region color indices randomly for visual variety
+          const colorPerm = shuffle(
+            Array.from({ length: n }, (_, i) => i),
+            rng
+          );
+          const remapped = regions.map((row) => row.map((reg) => colorPerm[reg]));
+
+          return {
+            size: n,
+            seed,
+            regions: remapped,
+            solution: solutions[0], // solution[row] = col
+            attempts,
+          };
+        }
+
+        if (solutions.length < 2) break;
+
+        // Pick the alternate solution that differs from our seeded solution
+        const alt =
+          solutions[0].every((c, r) => c === solutionCols[r]) ? solutions[1] : solutions[0];
+
+        // Collect candidate cells from `alt` that are NOT in `solutionCols`
+        const diffCells = [];
+        for (let r = 0; r < n; r++) {
+          const c = alt[r];
+          if (solutionCols[r] !== c) {
+            diffCells.push([r, c]);
+          }
+        }
+        shuffle(diffCells, rng);
+
+        let tweaked = false;
+        for (const [r, c] of diffCells) {
+          const oldReg = regions[r][c];
+          // Find neighboring regions that differ from oldReg
+          const neighborRegs = [];
+          for (const [dr, dc] of dirs) {
+            const nr = r + dr;
+            const nc = c + dc;
+            if (nr >= 0 && nr < n && nc >= 0 && nc < n) {
+              const nReg = regions[nr][nc];
+              if (nReg !== oldReg && !neighborRegs.includes(nReg)) {
+                neighborRegs.push(nReg);
+              }
+            }
+          }
+          if (neighborRegs.length === 0) continue;
+          if (!staysConnectedWithout(regions, oldReg, r, c)) continue;
+
+          shuffle(neighborRegs, rng);
+          regions[r][c] = neighborRegs[0];
+          tweaked = true;
+          break;
+        }
+
+        if (!tweaked) break;
+      }
+    }
+
+    throw new Error(`Failed to generate unique ${n}x${n} puzzle for seed ${seed}`);
+  }
+
+  /**
+   * Generates a deterministic numbered level for a given difficulty.
+   */
+  function getLevelPuzzle(difficultyId, levelNumber) {
+    if (!Object.prototype.hasOwnProperty.call(DIFFICULTIES, difficultyId)) {
+      throw new Error(`Unknown difficulty: ${difficultyId}`);
+    }
+    const diff = DIFFICULTIES[difficultyId];
+    if (!Number.isInteger(levelNumber) || levelNumber < 1 || levelNumber > diff.levels) {
+      throw new RangeError(
+        `Invalid level ${levelNumber} for ${difficultyId} (expected 1..${diff.levels})`
+      );
+    }
+    const seed = diff.seedBase + levelNumber * 97 + diff.size * 7919;
+    const puzzle = generatePuzzle(diff.size, seed);
+    return {
+      ...puzzle,
+      difficulty: diff.id,
+      level: levelNumber,
+    };
+  }
+
+  /**
+   * Validates the current board state (0 = empty, 1 = X, 2 = cat).
+   * Returns { conflicts: Set<"r,c">, catCount, isComplete, isSolved }.
+   */
+  function evaluateBoard(board, regions) {
+    const n = regions.length;
+    const cats = [];
+    for (let r = 0; r < n; r++) {
+      for (let c = 0; c < n; c++) {
+        if (board[r][c] === 2) {
+          cats.push([r, c]);
+        }
+      }
+    }
+
+    const conflicts = new Set();
+
+    for (let i = 0; i < cats.length; i++) {
+      const [r1, c1] = cats[i];
+      const reg1 = regions[r1][c1];
+      for (let j = i + 1; j < cats.length; j++) {
+        const [r2, c2] = cats[j];
+        const reg2 = regions[r2][c2];
+
+        const sameRow = r1 === r2;
+        const sameCol = c1 === c2;
+        const sameReg = reg1 === reg2;
+        const touching = Math.abs(r1 - r2) <= 1 && Math.abs(c1 - c2) <= 1;
+
+        if (sameRow || sameCol || sameReg || touching) {
+          conflicts.add(`${r1},${c1}`);
+          conflicts.add(`${r2},${c2}`);
+        }
+      }
+    }
+
+    const isComplete = cats.length === n;
+    const isSolved = isComplete && conflicts.size === 0;
+
+    return {
+      conflicts,
+      catCount: cats.length,
+      isComplete,
+      isSolved,
+    };
+  }
+
+  /**
+   * Computes a helpful hint for the player:
+   *  1. If any placed cat is wrong (not in the unique solution), point it out.
+   *  2. If any solution cat cell is mistakenly marked with X, point it out.
+   *  3. Otherwise, reveal one unplaced cat cell from the unique solution.
+   */
+  function getHint(board, regions, solution) {
+    const n = regions.length;
+
+    // 1. Check for misplaced cats
+    for (let r = 0; r < n; r++) {
+      for (let c = 0; c < n; c++) {
+        if (board[r][c] === 2 && solution[r] !== c) {
+          return {
+            type: 'remove-cat',
+            row: r,
+            col: c,
+            message: 'This cat is in the wrong spot — try removing it!',
+          };
+        }
+      }
+    }
+
+    // 2. Check for solution cells marked with X
+    for (let r = 0; r < n; r++) {
+      const c = solution[r];
+      if (board[r][c] === 1) {
+        return {
+          type: 'place-cat',
+          row: r,
+          col: c,
+          message: 'A cat actually belongs in this cell marked with X!',
+        };
+      }
+    }
+
+    // 3. Find an unplaced cat (prefer smallest remaining region)
+    const regSizes = new Array(n).fill(0);
+    for (let r = 0; r < n; r++) {
+      for (let c = 0; c < n; c++) {
+        regSizes[regions[r][c]]++;
+      }
+    }
+
+    let best = null;
+    for (let r = 0; r < n; r++) {
+      const c = solution[r];
+      if (board[r][c] !== 2) {
+        const size = regSizes[regions[r][c]];
+        if (!best || size < best.size) {
+          best = { row: r, col: c, size };
+        }
+      }
+    }
+
+    if (best) {
+      return {
+        type: 'place-cat',
+        row: best.row,
+        col: best.col,
+        message: 'Here is a cat placement to help you move forward!',
+      };
+    }
+
+    return null;
+  }
+
+  const api = {
+    DIFFICULTIES,
+    generatePuzzle,
+    getLevelPuzzle,
+    solvePuzzle,
+    evaluateBoard,
+    getHint,
+  };
+
+  if (typeof module !== 'undefined' && module.exports) {
+    module.exports = api;
+  } else {
+    root.MauDokuPuzzle = api;
+  }
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
+  <script>
+(function () {
+  'use strict';
+
+  const P = window.MauDokuPuzzle;
+  const C = window.MauDokuCats;
+  const STORAGE_KEY = 'maudoku_state_v1';
+  const LEGACY_STORAGE_KEY = 'mewdoku_state_v1';
+
+  // DOM elements
+  const boardEl = document.getElementById('board');
+  const levelTitleEl = document.getElementById('levelTitle');
+  const catCounterEl = document.getElementById('catCounter');
+  const timerEl = document.getElementById('timerDisplay');
+  const toastEl = document.getElementById('toast');
+  const btnAutoX = document.getElementById('btnAutoX');
+  const btnSound = document.getElementById('btnSound');
+  const iconSoundOn = document.getElementById('iconSoundOn');
+  const iconSoundOff = document.getElementById('iconSoundOff');
+  const btnHelp = document.getElementById('btnHelp');
+  const btnLevels = document.getElementById('btnLevels');
+  const levelBadge = document.getElementById('levelBadge');
+  const btnUndo = document.getElementById('btnUndo');
+  const btnHint = document.getElementById('btnHint');
+  const btnRestart = document.getElementById('btnRestart');
+  const btnRandom = document.getElementById('btnRandom');
+  const diffTabs = document.querySelectorAll('.diff-tab');
+
+  const modalLevels = document.getElementById('modalLevels');
+  const levelsModalTitle = document.getElementById('levelsModalTitle');
+  const levelsProgress = document.getElementById('levelsProgress');
+  const levelsRanges = document.getElementById('levelsRanges');
+  const levelsGrid = document.getElementById('levelsGrid');
+
+  const modalHelp = document.getElementById('modalHelp');
+  const modalWin = document.getElementById('modalWin');
+  const winSubtitle = document.getElementById('winSubtitle');
+  const btnNextLevel = document.getElementById('btnNextLevel');
+  const btnWinRandom = document.getElementById('btnWinRandom');
+  const confettiCanvas = document.getElementById('confettiCanvas');
+
+  // Persistent state
+  function buildDefaultLevelByDiff() {
+    return { normal: 1, hard: 1, ultra: 1, master: 1 };
+  }
+
+  function sanitizeSavedState(rawObj, forceAutoX) {
+    const obj = rawObj && typeof rawObj === 'object' && !Array.isArray(rawObj) ? rawObj : {};
+    const difficulty =
+      typeof obj.difficulty === 'string' &&
+      Object.prototype.hasOwnProperty.call(P.DIFFICULTIES, obj.difficulty)
+        ? obj.difficulty
+        : 'normal';
+    const levelByDiff = buildDefaultLevelByDiff();
+    const rawLevels =
+      obj.levelByDiff && typeof obj.levelByDiff === 'object' && !Array.isArray(obj.levelByDiff)
+        ? obj.levelByDiff
+        : {};
+
+    for (const diffId of Object.keys(P.DIFFICULTIES)) {
+      const maxLvl = P.DIFFICULTIES[diffId].levels;
+      const val = Number(rawLevels[diffId]);
+      if (Number.isFinite(val)) {
+        const intVal = Math.floor(val);
+        levelByDiff[diffId] = Math.min(maxLvl, Math.max(1, intVal));
+      } else {
+        levelByDiff[diffId] = 1;
+      }
+    }
+
+    const solved =
+      obj.solved && typeof obj.solved === 'object' && !Array.isArray(obj.solved)
+        ? obj.solved
+        : {};
+
+    return {
+      difficulty,
+      levelByDiff,
+      solved,
+      sound: typeof obj.sound === 'boolean' ? obj.sound : true,
+      autoX: forceAutoX ? true : typeof obj.autoX === 'boolean' ? obj.autoX : true,
+      seenHelp: typeof obj.seenHelp === 'boolean' ? obj.seenHelp : false,
+    };
+  }
+
+  function loadSaved() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
+          return sanitizeSavedState(parsed, false);
+        }
+      }
+    } catch (_) {}
+
+    try {
+      const legacyRaw = localStorage.getItem(LEGACY_STORAGE_KEY);
+      if (legacyRaw) {
+        const parsedLegacy = JSON.parse(legacyRaw);
+        if (parsedLegacy && typeof parsedLegacy === 'object' && !Array.isArray(parsedLegacy)) {
+          return sanitizeSavedState(parsedLegacy, true);
+        }
+      }
+    } catch (_) {}
+
+    return sanitizeSavedState(null, true);
+  }
+
+  function saveState() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(saved));
+    } catch (_) {}
+  }
+
+  const saved = loadSaved();
+
+  // Active game state
+  let currentPuzzle = null; // { size, regions, solution, difficulty, level, isRandom }
+  let board = []; // 0 = empty, 1 = X, 2 = cat
+  let catFaces = []; // string | null matching board[r][c] === 2
+  let undoStack = [];
+  let elapsedSec = 0;
+  let timerHandle = null;
+  let timerRunning = false;
+  let hasWon = false;
+  let toastTimer = null;
+
+  // Pointer drag state for smooth touch/mouse X-painting
+  let pointerState = {
+    active: false,
+    pointerId: null,
+    startCell: null,
+    movedAcrossCells: false,
+    dragMode: null, // 1 = paint X, 0 = erase X
+    visited: new Set(),
+    snapshotBeforeDrag: null,
+  };
+
+  // --- Synthesized Web Audio (zero external assets) ---
+  let audioCtx = null;
+  function getAudioCtx() {
+    if (!saved.sound) return null;
+    if (!audioCtx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (AC) audioCtx = new AC();
+    }
+    if (audioCtx && audioCtx.state === 'suspended') {
+      audioCtx.resume().catch(() => {});
+    }
+    return audioCtx;
+  }
+
+  function playTone(freq, duration, type = 'sine', gainVal = 0.08, delay = 0) {
+    const ctx = getAudioCtx();
+    if (!ctx) return;
+    const now = ctx.currentTime + delay;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, now);
+    gain.gain.setValueAtTime(0.001, now);
+    gain.gain.exponentialRampToValueAtTime(gainVal, now + 0.015);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(now);
+    osc.stop(now + duration + 0.02);
+  }
+
+  function sfxMarkX() {
+    playTone(520, 0.06, 'triangle', 0.05);
+  }
+
+  function sfxPlaceCat() {
+    playTone(587, 0.09, 'sine', 0.08, 0);
+    playTone(784, 0.12, 'sine', 0.08, 0.05);
+  }
+
+  function sfxClear() {
+    playTone(360, 0.06, 'sine', 0.04);
+  }
+
+  function sfxConflict() {
+    playTone(210, 0.14, 'sawtooth', 0.04);
+  }
+
+  function sfxWin() {
+    const notes = [523.25, 659.25, 783.99, 1046.5];
+    notes.forEach((f, i) => playTone(f, 0.24, 'sine', 0.09, i * 0.09));
+  }
+
+  // --- Formatting & Toast ---
+  function formatTime(sec) {
+    const m = Math.floor(sec / 60);
+    const s = sec % 60;
+    return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+  }
+
+  function showToast(msg, duration = 2600) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('visible');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      toastEl.classList.remove('visible');
+    }, duration);
+  }
+
+  // --- Timer ---
+  function stopTimer() {
+    if (timerHandle) {
+      clearInterval(timerHandle);
+      timerHandle = null;
+    }
+    timerRunning = false;
+  }
+
+  function startTimer() {
+    if (timerRunning || hasWon) return;
+    timerRunning = true;
+    timerHandle = setInterval(() => {
+      if (!document.hidden && !hasWon) {
+        elapsedSec++;
+        timerEl.textContent = formatTime(elapsedSec);
+      }
+    }, 1000);
+  }
+
+  function resetTimer() {
+    stopTimer();
+    elapsedSec = 0;
+    timerEl.textContent = '00:00';
+  }
+
+  // --- Board Helpers ---
+  function cloneGrid(g) {
+    return g.map((row) => row.slice());
+  }
+
+  function makeSnapshot() {
+    return {
+      board: cloneGrid(board),
+      catFaces: cloneGrid(catFaces),
+    };
+  }
+
+  function restoreSnapshot(snap) {
+    if (!snap) return;
+    board = cloneGrid(snap.board);
+    if (snap.catFaces) {
+      catFaces = cloneGrid(snap.catFaces);
+    } else {
+      const n = currentPuzzle.size;
+      catFaces = Array.from({ length: n }, () => new Array(n).fill(null));
+    }
+  }
+
+  function collectUsedFaces(excludeR = -1, excludeC = -1, extraUsed = null) {
+    const used = new Set(extraUsed || []);
+    const n = currentPuzzle.size;
+    for (let rr = 0; rr < n; rr++) {
+      for (let cc = 0; cc < n; cc++) {
+        if (rr === excludeR && cc === excludeC) continue;
+        if (board[rr][cc] === 2 && catFaces[rr][cc]) {
+          used.add(catFaces[rr][cc]);
+        }
+      }
+    }
+    return used;
+  }
+
+  function assignCatFace(r, c, extraUsed = null) {
+    const n = currentPuzzle.size;
+    const used = collectUsedFaces(r, c, extraUsed);
+    const seedHint = ((currentPuzzle.seed || 0) + r * n + c) >>> 0;
+    catFaces[r][c] = C.pickUnusedFaceId(used, seedHint);
+  }
+
+  function pushUndo(snapshot) {
+    undoStack.push(snapshot);
+    if (undoStack.length > 200) undoStack.shift();
+    btnUndo.disabled = undoStack.length === 0;
+  }
+
+  function applyAutoX(r, c) {
+    const n = currentPuzzle.size;
+    const reg = currentPuzzle.regions[r][c];
+    for (let i = 0; i < n; i++) {
+      for (let j = 0; j < n; j++) {
+        if (i === r && j === c) continue;
+        if (board[i][j] !== 0) continue;
+        const sameRow = i === r;
+        const sameCol = j === c;
+        const sameReg = currentPuzzle.regions[i][j] === reg;
+        const touching = Math.abs(i - r) <= 1 && Math.abs(j - c) <= 1;
+        if (sameRow || sameCol || sameReg || touching) {
+          board[i][j] = 1;
+        }
+      }
+    }
+  }
+
+  // --- Load Puzzle ---
+  function loadLevel(diffId, levelNum) {
+    saved.difficulty = diffId;
+    saved.levelByDiff[diffId] = levelNum;
+    saveState();
+
+    currentPuzzle = {
+      ...P.getLevelPuzzle(diffId, levelNum),
+      isRandom: false,
+    };
+    initBoardForCurrentPuzzle();
+  }
+
+  function loadRandomPuzzle(diffId) {
+    const diff = P.DIFFICULTIES[diffId] || P.DIFFICULTIES.normal;
+    const randomSeed = (Date.now() ^ Math.floor(Math.random() * 1e9)) >>> 0;
+    currentPuzzle = {
+      ...P.generatePuzzle(diff.size, randomSeed),
+      difficulty: diff.id,
+      level: null,
+      isRandom: true,
+    };
+    initBoardForCurrentPuzzle();
+    showToast('Fresh random puzzle generated!');
+  }
+
+  function initBoardForCurrentPuzzle() {
+    const n = currentPuzzle.size;
+    board = Array.from({ length: n }, () => new Array(n).fill(0));
+    catFaces = Array.from({ length: n }, () => new Array(n).fill(null));
+    undoStack = [];
+    hasWon = false;
+    btnUndo.disabled = true;
+    resetTimer();
+
+    // Update difficulty tabs
+    diffTabs.forEach((tab) => {
+      tab.classList.toggle('active', tab.dataset.diff === currentPuzzle.difficulty);
+    });
+
+    // Update level label
+    if (currentPuzzle.isRandom) {
+      levelTitleEl.textContent = 'Random';
+    } else {
+      levelTitleEl.textContent = `Level ${currentPuzzle.level}`;
+    }
+
+    buildBoardDOM();
+    renderBoardState();
+  }
+
+  function buildBoardDOM() {
+    const n = currentPuzzle.size;
+    const regions = currentPuzzle.regions;
+    boardEl.dataset.size = String(n);
+    boardEl.style.gridTemplateColumns = `repeat(${n}, minmax(0, 1fr))`;
+    boardEl.style.gridTemplateRows = `repeat(${n}, minmax(0, 1fr))`;
+    boardEl.innerHTML = '';
+
+    for (let r = 0; r < n; r++) {
+      for (let c = 0; c < n; c++) {
+        const cell = document.createElement('div');
+        cell.className = 'cell';
+        cell.dataset.r = r;
+        cell.dataset.c = c;
+        cell.dataset.reg = regions[r][c];
+        cell.setAttribute('role', 'gridcell');
+
+        // Region boundary borders
+        if (r > 0 && regions[r - 1][c] !== regions[r][c]) cell.classList.add('b-top');
+        if (r < n - 1 && regions[r + 1][c] !== regions[r][c]) cell.classList.add('b-bottom');
+        if (c > 0 && regions[r][c - 1] !== regions[r][c]) cell.classList.add('b-left');
+        if (c < n - 1 && regions[r][c + 1] !== regions[r][c]) cell.classList.add('b-right');
+
+        const markWrap = document.createElement('div');
+        markWrap.className = 'cell-mark';
+        cell.appendChild(markWrap);
+        boardEl.appendChild(cell);
+      }
+    }
+  }
+
+  function renderBoardState() {
+    const n = currentPuzzle.size;
+    // Sync and heal catFaces invariant before rendering DOM
+    const seenFaces = new Set();
+    for (let r = 0; r < n; r++) {
+      for (let c = 0; c < n; c++) {
+        if (board[r][c] !== 2) {
+          catFaces[r][c] = null;
+        } else {
+          const curFace = catFaces[r][c];
+          if (!curFace || seenFaces.has(curFace)) {
+            assignCatFace(r, c, seenFaces);
+          }
+          seenFaces.add(catFaces[r][c]);
+        }
+      }
+    }
+
+    const evalRes = P.evaluateBoard(board, currentPuzzle.regions);
+
+    catCounterEl.textContent = `${evalRes.catCount} / ${n}`;
+
+    const cells = boardEl.children;
+    for (let i = 0; i < cells.length; i++) {
+      const cell = cells[i];
+      const r = Number(cell.dataset.r);
+      const c = Number(cell.dataset.c);
+      const val = board[r][c];
+      const faceId = val === 2 ? catFaces[r][c] : null;
+      const markWrap = cell.firstElementChild;
+
+      if (cell.dataset.val !== String(val) || (val === 2 && cell.dataset.catFace !== faceId)) {
+        cell.dataset.val = String(val);
+        if (val === 0) {
+          delete cell.dataset.catFace;
+          markWrap.innerHTML = '';
+        } else if (val === 1) {
+          delete cell.dataset.catFace;
+          markWrap.innerHTML = '<span class="mark-x" aria-label="Excluded">✕</span>';
+        } else if (val === 2) {
+          cell.dataset.catFace = faceId;
+          markWrap.innerHTML = C.getCatSvg(faceId);
+        }
+      }
+
+      const isConflict = evalRes.conflicts.has(`${r},${c}`);
+      cell.classList.toggle('conflict', isConflict);
+    }
+
+    if (evalRes.isSolved && !hasWon) {
+      handleWin();
+    }
+
+    return evalRes;
+  }
+
+  // --- Win Flow ---
+  function handleWin() {
+    hasWon = true;
+    stopTimer();
+    sfxWin();
+    launchConfetti();
+
+    const diffLabel = P.DIFFICULTIES[currentPuzzle.difficulty].label;
+    if (!currentPuzzle.isRandom) {
+      const key = `${currentPuzzle.difficulty}-${currentPuzzle.level}`;
+      const prevBest = saved.solved[key];
+      if (prevBest === undefined || elapsedSec < prevBest) {
+        saved.solved[key] = elapsedSec;
+        saveState();
+      }
+      winSubtitle.textContent = `${diffLabel} Level ${currentPuzzle.level} solved in ${formatTime(elapsedSec)}`;
+      btnNextLevel.classList.remove('hidden');
+    } else {
+      winSubtitle.textContent = `${diffLabel} random puzzle solved in ${formatTime(elapsedSec)}`;
+      btnNextLevel.classList.add('hidden');
+    }
+
+    setTimeout(() => {
+      openModal(modalWin);
+    }, 450);
+  }
+
+  // --- Pointer / Touch Interaction ---
+  function getCellFromPoint(clientX, clientY) {
+    const el = document.elementFromPoint(clientX, clientY);
+    if (!el) return null;
+    const cell = el.closest('.cell');
+    if (!cell || !boardEl.contains(cell)) return null;
+    return { r: Number(cell.dataset.r), c: Number(cell.dataset.c), el: cell };
+  }
+
+  boardEl.addEventListener('pointerdown', (e) => {
+    if (hasWon) return;
+    if (e.button !== undefined && e.button !== 0) return;
+
+    const hit = getCellFromPoint(e.clientX, e.clientY);
+    if (!hit) return;
+
+    e.preventDefault();
+    startTimer();
+
+    const startVal = board[hit.r][hit.c];
+    pointerState = {
+      active: true,
+      pointerId: e.pointerId,
+      startCell: hit,
+      movedAcrossCells: false,
+      dragMode: startVal === 1 ? 0 : startVal === 0 ? 1 : null,
+      visited: new Set([`${hit.r},${hit.c}`]),
+      snapshotBeforeDrag: makeSnapshot(),
+    };
+
+    if (boardEl.setPointerCapture) {
+      try {
+        boardEl.setPointerCapture(e.pointerId);
+      } catch (_) {}
+    }
+  });
+
+  boardEl.addEventListener('pointermove', (e) => {
+    if (!pointerState.active || e.pointerId !== pointerState.pointerId) return;
+    if (pointerState.dragMode === null) return;
+
+    const hit = getCellFromPoint(e.clientX, e.clientY);
+    if (!hit) return;
+
+    const key = `${hit.r},${hit.c}`;
+    if (pointerState.visited.has(key)) return;
+
+    // First time entering a second cell -> commit start cell to dragMode too
+    if (!pointerState.movedAcrossCells) {
+      pointerState.movedAcrossCells = true;
+      const sr = pointerState.startCell.r;
+      const sc = pointerState.startCell.c;
+      if (
+        (pointerState.dragMode === 1 && board[sr][sc] === 0) ||
+        (pointerState.dragMode === 0 && board[sr][sc] === 1)
+      ) {
+        board[sr][sc] = pointerState.dragMode;
+      }
+    }
+
+    pointerState.visited.add(key);
+    const curVal = board[hit.r][hit.c];
+    if (pointerState.dragMode === 1 && curVal === 0) {
+      board[hit.r][hit.c] = 1;
+      sfxMarkX();
+      renderBoardState();
+    } else if (pointerState.dragMode === 0 && curVal === 1) {
+      board[hit.r][hit.c] = 0;
+      sfxClear();
+      renderBoardState();
+    }
+  });
+
+  function endPointer(e) {
+    if (!pointerState.active || e.pointerId !== pointerState.pointerId) return;
+    const ps = pointerState;
+    pointerState.active = false;
+
+    if (ps.movedAcrossCells) {
+      pushUndo(ps.snapshotBeforeDrag);
+      renderBoardState();
+      return;
+    }
+
+    // Single tap cycle: 0 (empty) -> 1 (X) -> 2 (cat) -> 0 (empty)
+    const { r, c } = ps.startCell;
+    const prev = board[r][c];
+    const next = (prev + 1) % 3;
+    pushUndo(ps.snapshotBeforeDrag);
+    board[r][c] = next;
+
+    if (next === 2) {
+      assignCatFace(r, c);
+      if (saved.autoX) {
+        applyAutoX(r, c);
+      }
+    } else {
+      catFaces[r][c] = null;
+    }
+
+    const evalRes = renderBoardState();
+    if (next === 1) {
+      sfxMarkX();
+    } else if (next === 2) {
+      if (evalRes.conflicts.has(`${r},${c}`)) {
+        sfxConflict();
+      } else {
+        sfxPlaceCat();
+      }
+    } else {
+      sfxClear();
+    }
+  }
+
+  boardEl.addEventListener('pointerup', endPointer);
+  boardEl.addEventListener('pointercancel', endPointer);
+
+  // --- Controls ---
+  btnUndo.addEventListener('click', () => {
+    if (undoStack.length === 0 || hasWon) return;
+    restoreSnapshot(undoStack.pop());
+    btnUndo.disabled = undoStack.length === 0;
+    sfxClear();
+    renderBoardState();
+  });
+
+  btnRestart.addEventListener('click', () => {
+    const hasAnyMark = board.some((row) => row.some((v) => v !== 0));
+    if (!hasAnyMark) return;
+    pushUndo(makeSnapshot());
+    const n = currentPuzzle.size;
+    board = Array.from({ length: n }, () => new Array(n).fill(0));
+    catFaces = Array.from({ length: n }, () => new Array(n).fill(null));
+    hasWon = false;
+    sfxClear();
+    renderBoardState();
+    showToast('Board cleared');
+  });
+
+  btnHint.addEventListener('click', () => {
+    if (hasWon) return;
+    startTimer();
+    const hint = P.getHint(board, currentPuzzle.regions, currentPuzzle.solution);
+    if (!hint) return;
+
+    pushUndo(makeSnapshot());
+    const action = hint.action || hint.type;
+    if (action === 'remove-cat') {
+      board[hint.row][hint.col] = 1;
+      catFaces[hint.row][hint.col] = null;
+      sfxClear();
+    } else if (action === 'place-cat') {
+      board[hint.row][hint.col] = 2;
+      assignCatFace(hint.row, hint.col);
+      if (saved.autoX) applyAutoX(hint.row, hint.col);
+      sfxPlaceCat();
+    }
+
+    renderBoardState();
+    showToast(hint.message, 3000);
+
+    // Flash the hinted cell
+    const idx = hint.row * currentPuzzle.size + hint.col;
+    const cellEl = boardEl.children[idx];
+    if (cellEl) {
+      cellEl.classList.remove('hint-flash');
+      void cellEl.offsetWidth;
+      cellEl.classList.add('hint-flash');
+      setTimeout(() => cellEl.classList.remove('hint-flash'), 1900);
+    }
+  });
+
+  btnRandom.addEventListener('click', () => {
+    loadRandomPuzzle(currentPuzzle.difficulty);
+  });
+
+  diffTabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const diffId = tab.dataset.diff;
+      if (diffId === currentPuzzle.difficulty && !currentPuzzle.isRandom) return;
+      const lvl = saved.levelByDiff[diffId] || 1;
+      loadLevel(diffId, lvl);
+    });
+  });
+
+  // Auto-X & Sound toggles
+  function syncHeaderToggles() {
+    btnAutoX.setAttribute('aria-pressed', String(saved.autoX));
+    iconSoundOn.classList.toggle('hidden', !saved.sound);
+    iconSoundOff.classList.toggle('hidden', saved.sound);
+  }
+
+  btnAutoX.addEventListener('click', () => {
+    saved.autoX = !saved.autoX;
+    saveState();
+    syncHeaderToggles();
+    showToast(saved.autoX ? 'Auto-X enabled' : 'Auto-X disabled', 1600);
+  });
+
+  btnSound.addEventListener('click', () => {
+    saved.sound = !saved.sound;
+    saveState();
+    syncHeaderToggles();
+    if (saved.sound) sfxMarkX();
+  });
+
+  // --- Modals ---
+  function openModal(el) {
+    el.classList.remove('hidden');
+  }
+
+  function closeModal(el) {
+    el.classList.add('hidden');
+  }
+
+  document.querySelectorAll('[data-close]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const target = document.getElementById(btn.dataset.close);
+      if (target) closeModal(target);
+    });
+  });
+
+  [modalLevels, modalHelp, modalWin].forEach((backdrop) => {
+    backdrop.addEventListener('click', (e) => {
+      if (e.target === backdrop) closeModal(backdrop);
+    });
+  });
+
+  function openLevelsModal() {
+    const diff = P.DIFFICULTIES[currentPuzzle.difficulty];
+    levelsModalTitle.textContent = `${diff.label} Levels (${diff.size}×${diff.size})`;
+    levelsGrid.innerHTML = '';
+    levelsRanges.innerHTML = '';
+
+    const activeLvl =
+      !currentPuzzle.isRandom && currentPuzzle.level
+        ? currentPuzzle.level
+        : saved.levelByDiff[diff.id] || 1;
+
+    if (diff.levels > 50) {
+      levelsRanges.classList.remove('hidden');
+      const chunkSize = 50;
+      for (let start = 1; start <= diff.levels; start += chunkSize) {
+        const end = Math.min(diff.levels, start + chunkSize - 1);
+        const chip = document.createElement('button');
+        chip.type = 'button';
+        chip.className = 'range-chip';
+        chip.dataset.start = String(start);
+        chip.dataset.end = String(end);
+        chip.textContent = `${start}–${end}`;
+        if (activeLvl >= start && activeLvl <= end) {
+          chip.classList.add('active');
+        }
+        chip.addEventListener('click', () => {
+          levelsRanges.querySelectorAll('.range-chip').forEach((c) => {
+            c.classList.toggle('active', c === chip);
+          });
+          const targetTile = levelsGrid.querySelector(`.level-tile[data-level="${start}"]`);
+          if (targetTile) {
+            targetTile.scrollIntoView({ block: 'start', behavior: 'smooth' });
+          }
+        });
+        levelsRanges.appendChild(chip);
+      }
+    } else {
+      levelsRanges.classList.add('hidden');
+    }
+
+    let solvedCount = 0;
+    for (let lvl = 1; lvl <= diff.levels; lvl++) {
+      const key = `${diff.id}-${lvl}`;
+      const bestTime = saved.solved[key];
+      const isSolved = bestTime !== undefined;
+      if (isSolved) solvedCount++;
+
+      const tile = document.createElement('button');
+      tile.type = 'button';
+      tile.className = 'level-tile';
+      tile.dataset.level = String(lvl);
+      if (isSolved) tile.classList.add('solved');
+      if (!currentPuzzle.isRandom && currentPuzzle.level === lvl) {
+        tile.classList.add('current');
+      }
+
+      tile.innerHTML = `
+        <span>${lvl}</span>
+        ${isSolved ? `<span class="tile-time">${formatTime(bestTime)}</span>` : ''}
+      `;
+
+      tile.addEventListener('click', () => {
+        closeModal(modalLevels);
+        loadLevel(diff.id, lvl);
+      });
+
+      levelsGrid.appendChild(tile);
+    }
+
+    levelsProgress.textContent = `${solvedCount} of ${diff.levels} levels completed`;
+    openModal(modalLevels);
+
+    const currentTile = levelsGrid.querySelector('.level-tile.current');
+    if (currentTile) {
+      currentTile.scrollIntoView({ block: 'center' });
+    }
+  }
+
+  btnLevels.addEventListener('click', openLevelsModal);
+  levelBadge.addEventListener('click', openLevelsModal);
+  btnHelp.addEventListener('click', () => openModal(modalHelp));
+
+  btnNextLevel.addEventListener('click', () => {
+    closeModal(modalWin);
+    const diff = P.DIFFICULTIES[currentPuzzle.difficulty];
+    const nextLvl = currentPuzzle.level < diff.levels ? currentPuzzle.level + 1 : 1;
+    loadLevel(diff.id, nextLvl);
+  });
+
+  btnWinRandom.addEventListener('click', () => {
+    closeModal(modalWin);
+    loadRandomPuzzle(currentPuzzle.difficulty);
+  });
+
+  // --- Confetti ---
+  function launchConfetti() {
+    const ctx = confettiCanvas.getContext('2d');
+    if (!ctx) return;
+    const dpr = window.devicePixelRatio || 1;
+    confettiCanvas.width = window.innerWidth * dpr;
+    confettiCanvas.height = window.innerHeight * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    const colors = ['#E07A5F', '#F2CC8F', '#81B29A', '#A8DADC', '#CDB4DB', '#FFAFCC'];
+    const pieces = Array.from({ length: 70 }, () => ({
+      x: Math.random() * window.innerWidth,
+      y: -20 - Math.random() * 120,
+      w: 6 + Math.random() * 6,
+      h: 4 + Math.random() * 5,
+      vx: (Math.random() - 0.5) * 3.5,
+      vy: 2.5 + Math.random() * 4.5,
+      rot: Math.random() * Math.PI * 2,
+      vrot: (Math.random() - 0.5) * 0.25,
+      color: colors[Math.floor(Math.random() * colors.length)],
+    }));
+
+    let frame = 0;
+    function tick() {
+      ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+      let alive = false;
+      for (const p of pieces) {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.08;
+        p.rot += p.vrot;
+        if (p.y < window.innerHeight + 30) alive = true;
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        ctx.restore();
+      }
+      frame++;
+      if (alive && frame < 150) {
+        requestAnimationFrame(tick);
+      } else {
+        ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+      }
+    }
+    requestAnimationFrame(tick);
+  }
+
+  // --- Boot ---
+  syncHeaderToggles();
+  const initialDiff = saved.difficulty || 'normal';
+  const initialLvl = (saved.levelByDiff && saved.levelByDiff[initialDiff]) || 1;
+  loadLevel(initialDiff, initialLvl);
+
+  if (!saved.seenHelp) {
+    saved.seenHelp = true;
+    saveState();
+    openModal(modalHelp);
+  }
+
+  // Register Service Worker for offline PWA playback
+  if (
+    'serviceWorker' in navigator &&
+    (location.protocol === 'https:' ||
+      location.hostname === 'localhost' ||
+      location.hostname === '127.0.0.1')
+  ) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    });
+  }
+})();
+
+</script>
+</body>
+</html>

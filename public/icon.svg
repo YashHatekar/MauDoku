@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <rect width="128" height="128" rx="30" fill="#FFE8D6"/>
+  <g transform="translate(14, 16)">
+    <!-- Ears -->
+    <path d="M18 46 L14 14 L42 30 Z" fill="#3D2C2E" stroke="#3D2C2E" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M82 46 L86 14 L58 30 Z" fill="#3D2C2E" stroke="#3D2C2E" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M22 40 L20 22 L37 32 Z" fill="#F4A29E"/>
+    <path d="M78 40 L80 22 L63 32 Z" fill="#F4A29E"/>
+    <!-- Head -->
+    <ellipse cx="50" cy="58" rx="38" ry="32" fill="#3D2C2E"/>
+    <!-- Cheeks -->
+    <ellipse cx="27" cy="64" rx="6" ry="3.5" fill="#F4A29E" opacity="0.7"/>
+    <ellipse cx="73" cy="64" rx="6" ry="3.5" fill="#F4A29E" opacity="0.7"/>
+    <!-- Eyes -->
+    <circle cx="35" cy="54" r="4.8" fill="#FFFBF5"/>
+    <circle cx="65" cy="54" r="4.8" fill="#FFFBF5"/>
+    <circle cx="36.5" cy="52.5" r="1.8" fill="#3D2C2E"/>
+    <circle cx="66.5" cy="52.5" r="1.8" fill="#3D2C2E"/>
+    <!-- Nose & Mouth -->
+    <polygon points="46,61 54,61 50,65" fill="#F4A29E"/>
+    <path d="M43 68 Q50 74 50 65 Q50 74 57 68" fill="none" stroke="#FFFBF5" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Whiskers -->
+    <line x1="8" y1="58" x2="22" y2="60" stroke="#3D2C2E" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="9" y1="67" x2="22" y2="66" stroke="#3D2C2E" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="92" y1="58" x2="78" y2="60" stroke="#3D2C2E" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="91" y1="67" x2="78" y2="66" stroke="#3D2C2E" stroke-width="2.5" stroke-linecap="round"/>
+  </g>
+</svg>
