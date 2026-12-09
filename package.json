@@ -1,11 +1,13 @@
 {
   "name": "maudoku",
-  "version": "1.6.0",
+  "version": "1.7.0",
   "description": "Ad-free, OS-independent cat placement logic puzzle web app and offline PWA.",
   "private": true,
   "scripts": {
     "start": "node server.js",
-    "build:offline": "node build-offline.js",
+    "sync:version": "node scripts/sync-version.js",
+    "build:offline": "node scripts/sync-version.js && node build-offline.js",
+    "version": "npm run build:offline",
     "test": "node --test tests/maudoku.test.mjs tests/challenger.test.mjs"
   }
 }

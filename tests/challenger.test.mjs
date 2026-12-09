@@ -21,7 +21,7 @@ const MIME_TYPES = {
   '.png': 'image/png',
 };
 
-function startDualMountServer() {
+function startDualMountServer({ publicDir = PUBLIC_DIR, cacheControl = 'no-cache' } = {}) {
   const responses = [];
   const server = http.createServer((req, res) => {
     const pathname = decodeURIComponent(new URL(req.url, 'http://localhost').pathname);
@@ -37,19 +37,19 @@ function startDualMountServer() {
     }
     if (rel === '/') rel = '/index.html';
 
-    const resolved = path.resolve(PUBLIC_DIR, '.' + rel);
-    if (!resolved.startsWith(PUBLIC_DIR + path.sep) || !fs.existsSync(resolved) || !fs.statSync(resolved).isFile()) {
-      responses.push({ pathname, status: 404 });
+    const resolved = path.resolve(publicDir, '.' + rel);
+    if (!resolved.startsWith(publicDir + path.sep) || !fs.existsSync(resolved) || !fs.statSync(resolved).isFile()) {
+      responses.push({ pathname, url: req.url, status: 404 });
       res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
       res.end('Not Found');
       return;
     }
 
     const ext = path.extname(resolved).toLowerCase();
-    responses.push({ pathname, status: 200 });
+    responses.push({ pathname, url: req.url, status: 200 });
     res.writeHead(200, {
       'Content-Type': MIME_TYPES[ext] || 'application/octet-stream',
-      'Cache-Control': 'no-cache',
+      'Cache-Control': cacheControl,
     });
     fs.createReadStream(resolved).pipe(res);
   });
@@ -77,6 +77,7 @@ async function launchHeadlessEdge(initialUrl) {
       '--no-default-browser-check',
       '--remote-debugging-port=0',
       `--user-data-dir=${userDataDir}`,
+      '--window-size=430,900',
       initialUrl,
     ],
     { stdio: ['ignore', 'pipe', 'pipe'] }
@@ -121,6 +122,8 @@ async function launchHeadlessEdge(initialUrl) {
   const pending = new Map();
   const exceptions = [];
   const consoleErrors = [];
+  let navigationCount = 0;
+  let loadCount = 0;
 
   ws.addEventListener('message', (ev) => {
     const msg = JSON.parse(ev.data);
@@ -133,6 +136,10 @@ async function launchHeadlessEdge(initialUrl) {
       exceptions.push(msg.params);
     } else if (msg.method === 'Runtime.consoleAPICalled' && msg.params.type === 'error') {
       consoleErrors.push(msg.params);
+    } else if (msg.method === 'Page.frameNavigated' && !msg.params?.frame?.parentId) {
+      navigationCount++;
+    } else if (msg.method === 'Page.loadEventFired') {
+      loadCount++;
     }
   });
 
@@ -189,7 +196,17 @@ async function launchHeadlessEdge(initialUrl) {
   await cdp('Network.enable');
   await waitForReady();
 
-  return { cdp, evaluate, reload, waitForReady, close, exceptions, consoleErrors };
+  return {
+    cdp,
+    evaluate,
+    reload,
+    waitForReady,
+    close,
+    exceptions,
+    consoleErrors,
+    getNavigationCount: () => navigationCount,
+    getLoadCount: () => loadCount,
+  };
 }
 
 test('1. Undo, pointer-drag, Hint, Restart, and collision-healing cat face invariants on 9x9', async () => {
@@ -883,5 +900,267 @@ test('6. 3-lives system, wrong-cat red-X/skull animation, game-over restart, cho
   } finally {
     await edge.close();
     server.close();
+  }
+});
+
+test('7. Version sync & ?v= contract across package.json, public/, README.md, and isolated sync-version/build-offline', () => {
+  const pkg = JSON.parse(fs.readFileSync(path.join(ROOT_DIR, 'package.json'), 'utf8'));
+  const ver = pkg.version;
+  assert.equal(ver, '1.7.0');
+
+  const indexHtml = fs.readFileSync(path.join(PUBLIC_DIR, 'index.html'), 'utf8');
+  const expectedAssets = [
+    'icon.svg',
+    'apple-touch-icon.png',
+    'manifest.json',
+    'styles.css',
+    'cats.js',
+    'puzzle.js',
+    'app.js',
+  ];
+  for (const asset of expectedAssets) {
+    const escaped = asset.replace(/\./g, '\\.');
+    const matches = [...indexHtml.matchAll(new RegExp(`(?:href|src)="(${escaped}(?:\\?v=[^"]*)?)"`, 'g'))];
+    assert.ok(matches.length >= 1, `index.html should reference ${asset}`);
+    for (const m of matches) {
+      assert.equal(m[1], `${asset}?v=${ver}`, `index.html reference for ${asset} must carry ?v=${ver}`);
+    }
+  }
+  const appVersionMatch = indexHtml.match(/<span class="version-tag" id="appVersion">(v[^<]+)<\/span>/);
+  assert.ok(appVersionMatch, 'index.html should contain #appVersion badge');
+  assert.equal(appVersionMatch[1], `v${ver}`);
+
+  const stylesCss = fs.readFileSync(path.join(PUBLIC_DIR, 'styles.css'), 'utf8');
+  const cssIconMatches = [...stylesCss.matchAll(/url\("(icon\.svg(?:\?v=[^"]*)?)"\)/g)];
+  assert.equal(cssIconMatches.length, 1, 'styles.css should contain one icon.svg url(...)');
+  assert.equal(cssIconMatches[0][1], `icon.svg?v=${ver}`);
+
+  const swJs = fs.readFileSync(path.join(PUBLIC_DIR, 'sw.js'), 'utf8');
+  const swCacheMatch = swJs.match(/const CACHE_NAME = '([^']+)';/);
+  assert.ok(swCacheMatch, 'sw.js should define CACHE_NAME');
+  assert.equal(swCacheMatch[1], `maudoku-offline-v${ver}`);
+
+  const readme = fs.readFileSync(path.join(ROOT_DIR, 'README.md'), 'utf8');
+  assert.match(readme, new RegExp(`\\*\\*Current Version:\\*\\* \`v${ver.replace(/\./g, '\\.')}\``));
+
+  // Isolated temp-dir check of scripts/sync-version.js + build-offline.js with synthetic version 9.9.9
+  const tempRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'maudoku-sync-ver-'));
+  try {
+    const tempPublic = path.join(tempRoot, 'public');
+    const tempScripts = path.join(tempRoot, 'scripts');
+    fs.mkdirSync(tempPublic, { recursive: true });
+    fs.mkdirSync(tempScripts, { recursive: true });
+
+    for (const file of fs.readdirSync(PUBLIC_DIR)) {
+      const src = path.join(PUBLIC_DIR, file);
+      if (fs.statSync(src).isFile()) {
+        fs.copyFileSync(src, path.join(tempPublic, file));
+      }
+    }
+    fs.copyFileSync(path.join(ROOT_DIR, 'scripts', 'sync-version.js'), path.join(tempScripts, 'sync-version.js'));
+    fs.copyFileSync(path.join(ROOT_DIR, 'build-offline.js'), path.join(tempRoot, 'build-offline.js'));
+    fs.copyFileSync(path.join(ROOT_DIR, 'README.md'), path.join(tempRoot, 'README.md'));
+
+    const synthPkg = { ...pkg, version: '9.9.9' };
+    fs.writeFileSync(path.join(tempRoot, 'package.json'), JSON.stringify(synthPkg, null, 2), 'utf8');
+
+    execFileSync(process.execPath, [path.join(tempScripts, 'sync-version.js')], { cwd: tempRoot });
+
+    const syncedIndex = fs.readFileSync(path.join(tempPublic, 'index.html'), 'utf8');
+    const syncedCss = fs.readFileSync(path.join(tempPublic, 'styles.css'), 'utf8');
+    const syncedSw = fs.readFileSync(path.join(tempPublic, 'sw.js'), 'utf8');
+    const syncedReadme = fs.readFileSync(path.join(tempRoot, 'README.md'), 'utf8');
+
+    assert.ok(!syncedIndex.includes(`?v=${ver}`), 'synced index.html must not retain old ?v=');
+    for (const asset of expectedAssets) {
+      assert.ok(syncedIndex.includes(`${asset}?v=9.9.9`), `synced index.html missing ${asset}?v=9.9.9`);
+    }
+    assert.ok(syncedIndex.includes('<span class="version-tag" id="appVersion">v9.9.9</span>'));
+    assert.ok(syncedCss.includes('url("icon.svg?v=9.9.9")'));
+    assert.ok(syncedSw.includes("const CACHE_NAME = 'maudoku-offline-v9.9.9';"));
+    assert.ok(syncedReadme.includes('**Current Version:** `v9.9.9`'));
+
+    execFileSync(process.execPath, [path.join(tempRoot, 'build-offline.js')], { cwd: tempRoot });
+    const builtOffline = fs.readFileSync(path.join(tempRoot, 'maudoku-offline.html'), 'utf8');
+    assert.ok(builtOffline.includes('<span class="version-tag" id="appVersion">v9.9.9</span>'));
+    assert.ok(!/<script\s+src=/i.test(builtOffline));
+    assert.ok(!/<link[^>]+rel=["']stylesheet["']/i.test(builtOffline));
+    assert.ok(!/manifest\.json/i.test(builtOffline));
+    assert.ok(!/icon\.svg/i.test(builtOffline));
+
+    // Verify fail-fast when an expected pattern is missing
+    const brokenIndex = syncedIndex.replace('id="appVersion"', 'id="missingAppVersion"');
+    fs.writeFileSync(path.join(tempPublic, 'index.html'), brokenIndex, 'utf8');
+    assert.throws(
+      () => execFileSync(process.execPath, [path.join(tempScripts, 'sync-version.js')], { cwd: tempRoot, stdio: 'pipe' }),
+      /Status|Command failed/
+    );
+  } finally {
+    fs.rmSync(tempRoot, { recursive: true, force: true });
+  }
+});
+
+test('8. Normal-refresh SW update & ?v= cache-busting under aggressive Cache-Control (Headless Edge)', async () => {
+  const tempPublic = fs.mkdtempSync(path.join(os.tmpdir(), 'maudoku-sw-refresh-'));
+  for (const file of fs.readdirSync(PUBLIC_DIR)) {
+    const src = path.join(PUBLIC_DIR, file);
+    if (fs.statSync(src).isFile()) {
+      fs.copyFileSync(src, path.join(tempPublic, file));
+    }
+  }
+
+  const { server, baseUrl } = await startDualMountServer({
+    publicDir: tempPublic,
+    cacheControl: 'public, max-age=3600',
+  });
+  const edge = await launchHeadlessEdge(`${baseUrl}/MauDoku/`);
+
+  try {
+    // Wait for initial SW activation & controller claim + v1.7.0 cache population
+    const initialState = await edge.evaluate(`(async () => {
+      const reg = await navigator.serviceWorker.ready;
+      if (!navigator.serviceWorker.controller) {
+        await new Promise((resolve, reject) => {
+          const t = setTimeout(() => reject(new Error('Timed out waiting for initial SW controller')), 8000);
+          navigator.serviceWorker.addEventListener('controllerchange', () => {
+            if (navigator.serviceWorker.controller) {
+              clearTimeout(t);
+              resolve();
+            }
+          }, { once: true });
+        });
+      }
+      // Wait for initial cache keys to settle
+      for (let i = 0; i < 40; i++) {
+        const keys = await caches.keys();
+        if (keys.includes('maudoku-offline-v1.7.0')) break;
+        await new Promise((r) => setTimeout(r, 50));
+      }
+      return {
+        scope: new URL(reg.scope).pathname,
+        hasController: Boolean(navigator.serviceWorker.controller),
+        appVersion: document.getElementById('appVersion')?.textContent?.trim(),
+        cacheKeys: await caches.keys(),
+      };
+    })()`);
+
+    assert.equal(initialState.scope, '/MauDoku/');
+    assert.equal(initialState.hasController, true);
+    assert.equal(initialState.appVersion, 'v1.7.0');
+    assert.ok(initialState.cacheKeys.includes('maudoku-offline-v1.7.0'));
+
+    // Mutate temp public/ to v1.8.0 (sw.js CACHE_NAME, index.html ?v= & #appVersion, app.js & styles.css markers)
+    const oldSw = fs.readFileSync(path.join(tempPublic, 'sw.js'), 'utf8');
+    fs.writeFileSync(
+      path.join(tempPublic, 'sw.js'),
+      oldSw.replace("const CACHE_NAME = 'maudoku-offline-v1.7.0';", "const CACHE_NAME = 'maudoku-offline-v1.8.0';"),
+      'utf8'
+    );
+
+    const oldIndex = fs.readFileSync(path.join(tempPublic, 'index.html'), 'utf8');
+    fs.writeFileSync(
+      path.join(tempPublic, 'index.html'),
+      oldIndex.replace(/\?v=1\.7\.0/g, '?v=1.8.0').replace('>v1.7.0<', '>v1.8.0<'),
+      'utf8'
+    );
+
+    const oldApp = fs.readFileSync(path.join(tempPublic, 'app.js'), 'utf8');
+    const updatedApp = oldApp.replace(
+      /\n\}\)\(\);\s*$/,
+      `\n  window.__MAUDOKU_UPDATE_MARKER__ = 'v1.8.0';\n})();\n`
+    );
+    assert.notEqual(updatedApp, oldApp, 'app.js marker injection should succeed');
+    fs.writeFileSync(path.join(tempPublic, 'app.js'), updatedApp, 'utf8');
+
+    fs.appendFileSync(path.join(tempPublic, 'styles.css'), '\nbody { --maudoku-update-marker: "v1.8.0"; }\n', 'utf8');
+
+    const navBeforeReload = edge.getNavigationCount();
+    const loadBeforeReload = edge.getLoadCount();
+
+    // Perform normal refresh (ignoreCache: false)
+    await edge.cdp('Page.reload', { ignoreCache: false });
+
+    // Wait for normal refresh load AND controllerchange reload + SW cache switch to settle
+    const deadline = Date.now() + 15000;
+    let settled = null;
+    while (Date.now() < deadline) {
+      if (edge.getLoadCount() >= loadBeforeReload + 2) {
+        try {
+          const probe = await edge.evaluate(`(async () => {
+            if (document.readyState !== 'complete') return null;
+            if (document.querySelectorAll('#board .cell').length === 0) return null;
+            const cacheKeys = await caches.keys();
+            const hasNewCache = cacheKeys.includes('maudoku-offline-v1.8.0');
+            const hasOldCache = cacheKeys.includes('maudoku-offline-v1.7.0');
+            if (!hasNewCache || hasOldCache) return null;
+            const cache = await caches.open('maudoku-offline-v1.8.0');
+            const reqs = await cache.keys();
+            const searchParams = reqs.map((r) => new URL(r.url).search).filter(Boolean);
+            return {
+              appVersion: document.getElementById('appVersion')?.textContent?.trim(),
+              jsMarker: window.__MAUDOKU_UPDATE_MARKER__ || null,
+              cssMarker: getComputedStyle(document.body).getPropertyValue('--maudoku-update-marker').trim(),
+              cacheKeys,
+              duplicateQueryEntries: searchParams,
+              cells: document.querySelectorAll('#board .cell').length,
+            };
+          })()`);
+          if (probe && probe.appVersion === 'v1.8.0' && probe.jsMarker === 'v1.8.0') {
+            settled = probe;
+            break;
+          }
+        } catch {
+          // Ignore transient execution context destruction while controllerchange reload completes
+        }
+      }
+      await new Promise((r) => setTimeout(r, 80));
+    }
+
+    assert.ok(settled, 'Normal refresh should activate v1.8.0 SW, delete old cache, and render updated assets');
+    assert.equal(settled.appVersion, 'v1.8.0');
+    assert.equal(settled.jsMarker, 'v1.8.0');
+    assert.equal(settled.cssMarker, '"v1.8.0"');
+    assert.deepEqual(settled.cacheKeys, ['maudoku-offline-v1.8.0']);
+    assert.deepEqual(settled.duplicateQueryEntries, [], 'SW cache must not store duplicate ?v= entries');
+    assert.equal(settled.cells, 36);
+
+    // Confirm no reload loop occurs after settling
+    const navAfterUpdate = edge.getNavigationCount();
+    await new Promise((r) => setTimeout(r, 500));
+    const navAfterSettle = edge.getNavigationCount();
+    assert.equal(navAfterSettle, navAfterUpdate, 'No additional reloads should occur after SW update settles');
+    assert.ok(
+      navAfterSettle - navBeforeReload <= 2,
+      `Expected at most 2 navigations (normal refresh + controllerchange reload), got ${navAfterSettle - navBeforeReload}`
+    );
+
+    // Subsequent offline normal reload serves v1.8.0 cleanly
+    await edge.cdp('Network.emulateNetworkConditions', {
+      offline: true,
+      latency: 0,
+      downloadThroughput: 0,
+      uploadThroughput: 0,
+    });
+    await edge.cdp('Page.reload', { ignoreCache: false });
+    await edge.waitForReady();
+
+    const offlineUpdated = await edge.evaluate(`(() => ({
+      appVersion: document.getElementById('appVersion')?.textContent?.trim(),
+      jsMarker: window.__MAUDOKU_UPDATE_MARKER__ || null,
+      cssMarker: getComputedStyle(document.body).getPropertyValue('--maudoku-update-marker').trim(),
+      cells: document.querySelectorAll('#board .cell').length,
+    }))()`);
+
+    assert.equal(offlineUpdated.appVersion, 'v1.8.0');
+    assert.equal(offlineUpdated.jsMarker, 'v1.8.0');
+    assert.equal(offlineUpdated.cssMarker, '"v1.8.0"');
+    assert.equal(offlineUpdated.cells, 36);
+
+    assert.equal(edge.exceptions.length, 0);
+    assert.equal(edge.consoleErrors.length, 0);
+  } finally {
+    await edge.close();
+    server.close();
+    fs.rmSync(tempPublic, { recursive: true, force: true });
   }
 });

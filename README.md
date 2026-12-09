@@ -3,7 +3,7 @@
 An original, ad-free, OS-independent cat placement logic puzzle web app and offline PWA built for iOS Safari, Android, and desktop browsers.
 
 **Play Live:** https://yashhatekar.github.io/MauDoku/  
-**Current Version:** `v1.6.0`
+**Current Version:** `v1.7.0`
 
 ## Rules
 1. Place exactly **1 cat** in every **row**, every **column**, and every **colored region**.

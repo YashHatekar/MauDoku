@@ -369,7 +369,7 @@ body {
 .mini-cat {
   width: 16px;
   height: 16px;
-  background: url("icon.svg") center/contain no-repeat;
+  background: url("icon.svg?v=1.7.0") center/contain no-repeat;
   display: inline-block;
 }
 

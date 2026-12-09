@@ -27,42 +27,42 @@ function replaceRequired(source, pattern, replacer, label) {
   return result;
 }
 
-css = replaceRequired(css, /url\("icon\.svg"\)/g, () => `url("${svgDataUri}")`, 'styles.css icon.svg');
-html = replaceRequired(html, /href="icon\.svg"/g, () => `href="${svgDataUri}"`, 'index.html href="icon.svg"');
+css = replaceRequired(css, /url\("icon\.svg(?:\?v=[^"]*)?"\)/g, () => `url("${svgDataUri}")`, 'styles.css icon.svg');
+html = replaceRequired(html, /href="icon\.svg(?:\?v=[^"]*)?"/g, () => `href="${svgDataUri}"`, 'index.html href="icon.svg"');
 html = replaceRequired(
   html,
-  /href="apple-touch-icon\.png"/g,
+  /href="apple-touch-icon\.png(?:\?v=[^"]*)?"/g,
   () => `href="${touchPngDataUri}"`,
   'index.html href="apple-touch-icon.png"'
 );
-html = replaceRequired(html, /src="icon\.svg"/g, () => `src="${svgDataUri}"`, 'index.html src="icon.svg"');
+html = replaceRequired(html, /src="icon\.svg(?:\?v=[^"]*)?"/g, () => `src="${svgDataUri}"`, 'index.html src="icon.svg"');
 html = replaceRequired(
   html,
-  /<link rel="manifest" href="manifest\.json" \/>\r?\n?/,
+  /<link rel="manifest" href="manifest\.json(?:\?v=[^"]*)?" \/>\r?\n?/,
   () => '',
   'manifest.json'
 );
 html = replaceRequired(
   html,
-  '<link rel="stylesheet" href="styles.css" />',
+  /<link rel="stylesheet" href="styles\.css(?:\?v=[^"]*)?" \/>/,
   () => `<style>\n${css}\n</style>`,
   'styles.css'
 );
 html = replaceRequired(
   html,
-  '<script src="cats.js"></script>',
+  /<script src="cats\.js(?:\?v=[^"]*)?"><\/script>/,
   () => `<script>\n${catsJs}\n</script>`,
   'cats.js'
 );
 html = replaceRequired(
   html,
-  '<script src="puzzle.js"></script>',
+  /<script src="puzzle\.js(?:\?v=[^"]*)?"><\/script>/,
   () => `<script>\n${puzzleJs}\n</script>`,
   'puzzle.js'
 );
 html = replaceRequired(
   html,
-  '<script src="app.js"></script>',
+  /<script src="app\.js(?:\?v=[^"]*)?"><\/script>/,
   () => `<script>\n${appJs}\n</script>`,
   'app.js'
 );

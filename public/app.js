@@ -1309,15 +1309,39 @@
     openModal(modalHelp);
   }
 
-  // Register Service Worker for offline PWA playback
+  // Register Service Worker for offline PWA playback + automatic freshness checks
   if (
     'serviceWorker' in navigator &&
     (location.protocol === 'https:' ||
       location.hostname === 'localhost' ||
       location.hostname === '127.0.0.1')
   ) {
+    let hadController = Boolean(navigator.serviceWorker.controller);
+    let reloadingForUpdate = false;
+
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      if (!hadController) {
+        hadController = true;
+        return;
+      }
+      if (!reloadingForUpdate) {
+        reloadingForUpdate = true;
+        window.location.reload();
+      }
+    });
+
     window.addEventListener('load', () => {
-      navigator.serviceWorker.register('./sw.js').catch(() => {});
+      navigator.serviceWorker
+        .register('./sw.js', { updateViaCache: 'none' })
+        .then((reg) => {
+          reg.update().catch(() => {});
+          document.addEventListener('visibilitychange', () => {
+            if (!document.hidden) {
+              reg.update().catch(() => {});
+            }
+          });
+        })
+        .catch(() => {});
     });
   }
 })();
